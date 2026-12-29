@@ -91,7 +91,7 @@ canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:non
 #hnOnly.on{outline:1px solid var(--green)}
 #desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
 #desk .check input{flex:none;margin:0;width:23px;height:23px}
-header select{max-width:100%}.panel{margin-bottom:12px}</style><header><strong>数境</strong><select aria-label="切换知识点"></select></header><main><article></article></main><script>const rad=Math.PI/180,fmt=x=>+x.toFixed(2),C='var(--green)',H='var(--orange)',I='var(--ink)',B='#518edf',xy=(a,r=120)=>[Math.sin(a*rad)*r,-Math.cos(a*rad)*r];function triangle(h){
+header select{max-width:100%}.panel{margin-bottom:12px}header{justify-content:space-between}header select{min-width:0;max-width:100%}footer small{text-align:center}@media(max-width:480px){footer small{order:3;width:100%}} </style><header><strong>数境</strong><select aria-label="切换知识点"></select></header><main><article></article></main><script>const rad=Math.PI/180,fmt=x=>+x.toFixed(2),C='var(--green)',H='var(--orange)',I='var(--ink)',B='#518edf',xy=(a,r=120)=>[Math.sin(a*rad)*r,-Math.cos(a*rad)*r];function triangle(h){
  const offset=h?(9-h*h)/(2*h):0
  const s=Math.min(32,112/(Math.hypot(3,offset)+offset))
  return {s,cy:50+offset*s,top:50-h*s}
@@ -185,4 +185,33 @@ header select{max-width:100%}.panel{margin-bottom:12px}</style><header><strong>�
   pause();draw();scrollTo(0,0)
  }
  list.onchange=display;display()
-})([{"id":0,"title":"一根绳，怎样画出圆？","question":"把绳的一端固定在 O，另一端系上粉笔。拉紧后绕一圈，什么在变，什么不变？","range":["转过角度",0,360,122],"rule":["定点 O 决定位置，定长 r 决定大小。","平面内，到 O 的距离等于 r（r > 0）的所有点组成圆。轨迹只有边界。"],"example":["绳长 2 m，固定端向右移 1 m，再画出的圆有什么变化？","分别找出变了的量和不变的量。","圆心右移 1 m，半径仍是 2 m。两个圆大小相同，位置不同。","绳子松弛时，粉笔到 O 的距离可能小于绳长。"],"review":[]}])</script></html>
+})([{"id":0,"title":"一根绳，怎样画出圆？","question":"把绳的一端固定在 O，另一端系上粉笔。拉紧后绕一圈，什么在变，什么不变？","range":["转过角度",0,360,122],"rule":["定点 O 决定位置，定长 r 决定大小。","平面内，到 O 的距离等于 r（r > 0）的所有点组成圆。轨迹只有边界。"],"example":["绳长 2 m，固定端向右移 1 m，再画出的圆有什么变化？","分别找出变了的量和不变的量。","圆心右移 1 m，半径仍是 2 m。两个圆大小相同，位置不同。","绳子松弛时，粉笔到 O 的距离可能小于绳长。"],"review":[]},{"id":1,"title":"点在圆内，还是圆外？","question":"拖动橙色点 P 穿过圆周。半径是 5，在哪一刻 P 恰好落在圆上？","range":["距离 OP",0,7,3,0.1],"rule":["OP \u003c r 在圆内，OP = r 在圆上，OP > r 在圆外。","比较的是点到圆心的距离与半径。拖到边界附近会吸附到圆上。"],"example":["O 为原点，P(3, 4)，半径为 5。P 在哪里？","把横、纵坐标看作两条直角边。","OP² = 3² + 4² = 25，所以 OP = 5。P 在圆上。","不能把 OP² 直接与半径比较。"],"review":[]},{"id":2,"title":"弦是直的，弧是弯的","question":"沿圆周移动 B，观察实线 AB 和橙色弧。哪一条弦最长？","range":["圆心角",25,180,108],"rule":["直径是经过圆心的弦，也是最长的弦。","弦连接圆上两点，弧沿圆周延伸。非直径的弦对应优弧和劣弧，直径分圆成两个半圆。"],"example":["半径 6 的圆里，能画出长 13 的弦吗？","连接 OA 和 OB，比较 AB 和 OA + OB。","AB ≤ OA + OB = 12，等号只在 AB 是直径时成立，故不能。","一条弦对应两条弧，指明要研究哪一条。"],"review":[]},{"id":3,"title":"沿直径对折，弦会怎样？","question":"直径垂直于弦 AB。把右半圆向左折，观察 B 最后落在哪里。","range":["折叠角度",0,180,42],"rule":["垂直于弦的直径平分弦，也平分弦所对的两条弧。","任一直径所在直线都是对称轴。折叠后圆和弦各自重合，A 与 B 互换。由此 AM = BM。"],"example":["圆半径 5，圆心到弦的距离为 3，求弦长。","连接 OA。垂足 M 把弦分成几份？","在直角三角形 OMA 中，AM = √(25 − 9) = 4，所以 AB = 8。","反过来使用时，平分的弦不能是直径。两条直径可以互相平分而不垂直。"],"review":[]},{"id":4,"title":"角、弧、弦一起变化","question":"改变 ∠AOB。角越来越大时，弦和劣弧如何变化？","range":["圆心角",20,175,72],"rule":["同圆或等圆中，相等的圆心角所对的弧相等，弦也相等。","把一个角绕圆心旋转到另一个角上，两端点分别重合。对劣弧而言，角、弧、弦三者任一相等可推出其余相等。"],"example":["圆上 A、B、C 依次排列，劣弧 AB 和 BC 相等，劣弧 ABC 为 136°，求 ∠AOB。","先求每段弧的度数。","两段等弧各为 68°，所对圆心角也为 68°。","在不同半径的圆中，相同圆心角不保证弦长相同。"],"review":[]},{"id":5,"title":"换个位置，视角会变吗？","question":"固定 A、B，沿蓝绿色圆周拖动 P。比较顶点在 P 和在 O 的两个角。","range":["观察点位置",72,288,208],"rule":["同一条弧所对的圆周角等于它所对圆心角的一半。","连接 OP 并延长到 Q。用等腰三角形的底角和外角关系，∠AOQ 是 ∠APQ 的两倍。对 B 同理，两式相加或相减即可。若 OP 与一边重合，直接用另一边即可。"],"example":["劣弧 AB 为 100°，P 在优弧上，Q 在劣弧上。∠APB 和 ∠AQB 分别是多少？","先找不含角顶点的那一段弧。","∠APB = 50°，∠AQB = (360° − 100°) ÷ 2 = 130°。","同弦未必同弧。直径所对的圆周角一定是 90°，反过来也成立。"],"review":[]},{"id":6,"title":"三点如何找回一个圆？","question":"一块碎瓷盘上保留了 A、B、C 三点。调整 C 的高度，看看两条垂直平分线在哪里相遇。","range":["C 的高度",0,5,4,0.5],"rule":["不在同一直线上的三点确定一个圆。","AB 的垂直平分线上的点到 A、B 等距。再与 AC 的垂直平分线相交，就找到了到三点等距的外心。"],"example":["A(−3,0)、B(3,0)、C(0,3)，求外心和半径。","先找 AB 的中垂线，再试原点。","原点到三点距离都是 3，由唯一性可知外心是 (0,0)，半径是 3。","三点共线时中垂线平行。外心也可能落在三角形外部。"],"review":[]},{"id":7,"title":"一条路能碰到圆几次？","question":"让直线从圆心慢慢向外移动。交点从两个变成一个，再变成零个。","range":["圆心距直线 d",0,7,3,0.1],"rule":["d \u003c r 相交，d = r 相切，d > r 相离。","d 是圆心到直线的垂线段长度。相切时，垂足就是切点。"],"example":["半径 4，直线上一点距圆心 5。这条直线一定与圆相离吗？","这个点一定是直线上离圆心最近的点吗？","不一定。过这个点和圆心的直线就与圆相交。必须知道垂距才能分类。","任意连线的长度不能代替垂距。"],"review":[]},{"id":8,"title":"怎样让直线恰好相切？","question":"固定圆上的 T，让直线绕 T 转动。什么时候第二个交点消失？","range":["与半径的夹角",20,90,60],"rule":["过圆上一点且垂直于该点半径的直线是圆的切线。","切线也一定垂直于过切点的半径。证明相切常用两步，先连半径，再证垂直。"],"example":["从圆外 P 作切线 PT，半径 6，OP = 10。求 PT。","找出直角在哪里。","OT ⊥ PT，故 PT = √(10² − 6²) = 8。","同一点 P 引出的两条切线段等长，可用斜边和一条直角边对应相等证明两个直角三角形全等。"],"review":[]},{"id":9,"title":"一段弧有多长？","question":"跑道弯道半径为 6 m。沿弯道跑过 n°，相当于跑了几圈？","range":["圆心角",0,360,120],"rule":["弧长 ℓ = nπr / 180","一周长 2πr，取其中 n / 360。角度翻倍，半径不变，弧长也翻倍。"],"example":["钟表分针长 9 cm，20 分钟内针尖走了多远？","20 分钟是完整一圈的几分之几？","一圈的三分之一，针尖走过 2π × 9 ÷ 3 = 6π cm。","针尖走过的路程是弧长，不是起终点之间的直线距离。"],"review":[]},{"id":10,"title":"扇面展开有多大？","question":"一把半径 6 cm 的折扇慢慢打开，面积和弧长之间有什么关系？","range":["展开角度",0,360,90],"rule":["S = nπr² / 360 = ℓr / 2","扇形面积占整个圆面积的 n / 360。把弧长公式代入 ℓr / 2 就得到同一个式子。"],"example":["扇形半径 8，周长 28，求面积。","先把周长里的两条半径扣掉。","弧长为 28 − 16 = 12，面积为 12 × 8 ÷ 2 = 48。","周长不等于弧长，面积要用平方单位。"],"review":[]},{"id":11,"title":"把圆周平分成 n 份","question":"逐步增加边数，观察正多边形怎样逼近圆。每一块三角形的顶角变成多少？","range":["边数 n",3,24,6],"rule":["中心角 = 360° / n","等分点依次连接得到正多边形。连接各顶点与圆心，分成 n 个全等三角形。边心距是圆心到一条边的距离。"],"example":["外接圆半径为 4，求正六边形的周长。","中心角是 60°，两条半径相等。","每块都是等边三角形，边长为 4，周长为 24。","中心角和内角不同。正 n 边形每个内角为 180° − 360° / n。"],"review":[]}])</script><script>(function guide(topics){
+ const select=document.querySelector('select'),buttons=document.createElement('footer')
+ const options=Array.from(select.options)
+ let group
+ for(const [i,o] of options.entries()){
+  if(!group||group.label!==topics[i]){
+   group=document.createElement('optgroup')
+   group.label=topics[i];select.append(group)
+  }
+  group.append(o)
+ }
+ buttons.innerHTML='<button class="soft" id="last">上一节</button><small id="progress"></small><button class="primary" id="next">下一节</button>'
+ document.body.append(buttons)
+ const prev=document.querySelector('#last'),next=document.querySelector('#next')
+ function label(){
+  const i=select.selectedIndex
+  prev.disabled=i===0
+  next.textContent=i===topics.length-1?'回到开头':'下一节'
+  document.querySelector('#progress').textContent=(i+1)+' / '+topics.length+'　'+topics[i]
+ }
+ function go(i){
+  select.selectedIndex=i
+  select.dispatchEvent(new Event('change'))
+ }
+ prev.onclick=()=>go(select.selectedIndex-1)
+ next.onclick=()=>go((select.selectedIndex+1)%topics.length)
+ select.addEventListener('change',()=>{label();history.replaceState(null,'','#lesson-'+(select.selectedIndex+1))})
+ const initial=Number(location.hash.match(/^#lesson-(\d+)$/)?.[1])
+ go(initial>0&&initial<=topics.length?initial-1:0)
+})(["圆与对称性","圆与对称性","圆与对称性","圆与对称性","圆心角与圆周角","圆心角与圆周角","三点定圆","直线与圆","直线与圆","弧长与扇形面积","弧长与扇形面积","正多边形与圆"])</script></html>
