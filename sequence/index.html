@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数境 · 高二数学 · 等比数列</title>
+<style>*{box-sizing:border-box}
+body{--bg:#f2f5f4;--card:white;--ink:#173243;--mut:#57707c;--green:#057669;--pale:#ddf4ec;--border:#dbe5e4;--orange:#c45523;--grid:#e0ebe8;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Microsoft YaHei",sans-serif}
+.dark{--bg:#10212c;--card:#192f3b;--ink:#e5f4f6;--mut:#b0cad2;--green:#63dbbc;--pale:#164943;--border:#385060;--orange:#ffac71;--grid:#25424c;color-scheme:dark}
+header,footer,.row,nav,strong{display:flex;align-items:center;gap:9px}
+header{padding:12px 3vw;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+strong{font-size:23px;margin-right:1vw}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid transparent;border-radius:12px;background:transparent;padding:6px 14px;min-height:45px;touch-action:manipulation}
+button:hover,select,.soft{border-color:var(--border);background:var(--bg)}
+button:disabled{opacity:.38;cursor:default}
+nav{margin:auto;background:var(--bg);padding:4px;border-radius:15px}
+.on,button.on:hover{background:var(--pale);color:var(--green);font-weight:bold}
+.primary,button.primary:hover{background:#09786a;color:white}
+main,footer{width:min(94%,1420px);margin:20px auto;display:flex;gap:16px}
+article,aside{min-width:0;flex:1}
+aside,.panel,dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:22px;padding:clamp(16px,2vw,32px)}
+aside{position:sticky;top:12px;height:80vh;overflow:hidden;padding:12px}
+canvas,.grid{background:radial-gradient(var(--grid) 1.2px,transparent 1.3px) 0 0/18px 18px}
+canvas{touch-action:none;width:100%;height:calc(100% - 100px)}
+.row{flex-wrap:wrap}
+footer{align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(26px,2.6vw,42px);line-height:1.35;margin:6px 0 16px}
+h2{font-size:25px;line-height:1.55;margin:12px 0}
+small,#crumb{color:var(--mut);font-size:15px}
+.tag{color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.grid{border-radius:16px;position:relative;overflow:hidden}
+.grid svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
+output{color:var(--green);font-size:20px;font-weight:600}
+input{accent-color:var(--green);height:42px;flex:1;min-width:65px}
+summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:bold}
+details{border-top:1px solid var(--border);margin-top:12px}
+p{margin:8px 0 14px}
+.fact{font-size:clamp(21px,1.8vw,30px);font-weight:bold;background:var(--pale);padding:16px;border-radius:14px;margin:14px 0}
+dialog{max-height:88vh;width:min(540px,96vw)}
+dialog::backdrop{background:#12273985}
+section button,.option{text-align:left;display:block;width:100%;margin:7px 0;border-color:var(--border)}
+.option{padding:14px;font-size:20px}
+.quiz{max-width:900px;margin:auto}
+.bad{color:var(--orange)}
+.focus #crumb,.focus strong{display:none}
+main:has(aside:not([hidden])) .split{grid-template-columns:1fr}
+@media(max-width:1000px){#crumb{display:none}button,select{padding:5px 9px}main,footer{width:96%;margin:12px auto}.split{gap:10px}header{padding:8px;gap:4px}}
+@media(max-width:760px){.split{grid-template-columns:1fr}main{flex-direction:column}nav{order:5;width:100%;justify-content:center}aside{position:relative;flex:auto;height:60vh}strong{font-size:18px}body{font-size:16px}#full{margin-left:auto}}
+
+#markBar:not([hidden]){display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 3vw;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:5}
+#markBar button{font-size:16px;padding:5px 12px}
+#markBar i{display:inline-block;background:#347af0;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#markBar [data-tool=high] i{background:#fff526;box-shadow:0 0 5px #ff9800;border:1px solid #ffa000;width:17px;height:4px;border-radius:3px;transform:skew(-15deg)}
+#backMark{border-left:1px solid var(--border)}
+.markZone{position:relative}
+canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:none;pointer-events:none;z-index:1;touch-action:none}
+.marking canvas.markLayer{pointer-events:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.marking .markZone{user-select:none}
+@media(max-width:630px){#markBar button{font-size:14px;padding:3px 6px}#markBar{padding:3px;gap:1px}}
+
+
+#teacher{max-width:9em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#warning{background:#fff2cf;padding:10px;color:#913d0c;text-align:center}
+#desk{width:min(840px,96vw);height:min(780px,94vh);max-height:94vh;overflow:auto}
+#desk .bar{justify-content:space-between}
+#desk .tabs{border-bottom:1px solid var(--border);padding:10px 0;margin-bottom:15px}
+#desk h2{margin-top:16px}
+#desk label{display:block;color:var(--mut);font-size:15px}
+#desk input,#desk textarea,#desk select{display:block;width:100%;padding:8px 12px;font:inherit;font-size:17px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);margin:5px 0 14px}
+#desk textarea{min-height:82px;resize:vertical}
+#desk .pair{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#desk .entry{border:1px solid var(--border);padding:14px;border-radius:14px;margin:12px 0}
+#desk .entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+#desk .entry b{overflow-wrap:anywhere}
+#desk .datum{background:var(--pale);color:var(--green);padding:14px;border-radius:14px;flex:1;min-width:115px}
+#desk .datum b{display:block;font-size:26px}
+#desk .targets button{font-size:16px;margin:4px}
+@media(max-width:1120px){#crumb{display:none}}
+@media(max-width:560px){#desk .pair{display:block}#desk .tabs{gap:0}#desk .tabs button{font-size:15px;padding:4px 7px}}
+#desk.wide{width:min(1140px,97vw);height:94vh}
+#desk .hero{background:linear-gradient(125deg,var(--pale),var(--card));padding:20px;border-radius:20px;margin-top:10px}
+#desk .hero .datum{background:var(--card)}
+#desk .month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;background:var(--bg);padding:10px;border-radius:14px}
+#desk .month button{padding:2px;min-width:0}
+#desk .courseCols{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:20px}
+#desk .courseCols button[data-lab]{display:block;width:100%;text-align:left;margin:5px 0}
+#courseBody{margin-top:14px}
+#desk li{padding:6px 0}
+@media(max-width:750px){#desk .courseCols{display:block}#desk .month{padding:2px;gap:0}}
+.coach{margin:16px 0;padding:14px;border-radius:16px;background:var(--bg)}
+.coach .row{margin:12px 0}
+#desk .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#poolList a,.quiz a{color:var(--green)}
+@media(max-width:680px){#desk .filters{grid-template-columns:1fr 1fr}}
+.diagram{display:block;width:min(100%,340px);height:196px;margin:8px auto}
+#hnOnly.on{outline:1px solid var(--green)}
+#desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
+#desk .check input{flex:none;margin:0;width:23px;height:23px}
+.grid svg{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.fact{overflow-wrap:anywhere;line-height:1.55}
+.panel h2{font-size:clamp(20px,1.9vw,27px)}
+output{display:block;font-weight:600;text-align:center;min-height:2em}
+#examOnly.on{outline:1px solid var(--green)}
+</style>
+<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#097e72"/><circle cx="17" cy="19" r="10" stroke="white" fill="none" stroke-width="2"/><path d="M9 26L26 9" stroke="white" stroke-width="2"/><circle cx="25" cy="10" r="4" fill="#ffc76c"/></svg>数境</strong>
+<button id="menu">☰ 目录</button><button id="teacher" class="soft">教师首页</button><span id="crumb"></span>
+<nav><button id="learn">知识学习</button><button id="practice">课堂练习</button></nav>
+<button id="board">✎ 板书</button><button id="theme" aria-label="切换深浅色">◐</button><button id="full">⛶ 全屏</button></header>
+<div id="markBar" hidden role="toolbar" aria-label="学习页批注">
+<button data-tool="move">操作</button>
+<button data-tool="pen"><i></i>手写</button>
+<button data-tool="high"><i></i>荧光笔</button>
+<button data-tool="erase">橡皮</button>
+<button id="backMark">撤销</button>
+<button id="cleanMark">清空本页</button>
+</div>
+<div id="warning" role="alert" hidden></div><main><article></article><aside hidden><div class="row"><b>演算板</b><button id="ink" class="on">笔</button><button id="rub">擦</button><button id="undo">撤销</button><button id="clearBoard">清空</button></div><canvas></canvas></aside></main>
+<footer></footer><dialog><button onclick="this.parentElement.close()">关闭目录</button><section></section></dialog>
+<dialog id="desk" aria-label="教师工作台"></dialog><script>const $=s=>document.querySelector(s), el=id=>$('#'+id)
+const bind=(id,fn)=>el(id).onclick=fn
+const notes={},canvas=$('canvas'),ctx=canvas.getContext('2d')
+let key='',pen=true,line=null
+function repaint(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio
+ ctx.scale(devicePixelRatio,devicePixelRatio)
+ ctx.lineCap=ctx.lineJoin='round'
+ for(const l of notes[key]||[]){
+  ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
+  ctx.strokeStyle='#277ecd';ctx.lineWidth=l.pen?3:24;ctx.beginPath()
+  for(const [x,y] of l.p)ctx.lineTo(x*w,y*h)
+  ctx.stroke()
+ }
+}
+function pageKey(k){key=k;line=null;notes[k]??=[];repaint()}
+new ResizeObserver(repaint).observe(canvas)
+function add(e){
+ if(line?.id!==e.pointerId)return
+ let r=canvas.getBoundingClientRect()
+ line.p.push([(e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height]);repaint()
+}
+canvas.onpointerdown=e=>{
+ if(line)return
+ canvas.setPointerCapture(e.pointerId);line={pen,id:e.pointerId,p:[]}
+ notes[key].push(line);add(e);add(e)
+}
+canvas.onpointermove=add
+canvas.onlostpointercapture=e=>{if(line?.id===e.pointerId)line=null}
+bind('board',()=>{const a=$('aside');a.hidden=!a.hidden;el('board').classList.toggle('on',!a.hidden)})
+for(const id of ['ink','rub'])bind(id,()=>{pen=id==='ink';el('ink').classList.toggle('on',pen);el('rub').classList.toggle('on',!pen)})
+bind('undo',()=>{notes[key].pop();repaint()})
+bind('clearBoard',()=>{if(confirm('清空当前页板书？')){notes[key]=[];repaint()}})
+bind('theme',()=>document.body.classList.toggle('dark'))
+bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focus')}})
+bind('menu',()=>$('dialog').showModal())
+</script><script>const chapters=['认识等比数列','通项与性质','前 n 项和','错位相减与应用']
+const labs=[
+[0,'折一次，厚度增加多少？','一张厚 0.1 mm 的纸，每次对折后层数翻倍。折 5 次，是 5 层、10 层，还是更多？',['对折次数',0,9,3],'后一项 ÷ 前一项 = 同一个非零常数 q','从第 2 项起，相邻两项的比始终相等，才是等比数列。每一项都不能为 0。实验是理想模型，不考虑实际折叠限制。','数列 6，−3，1.5，−0.75，…（以后每项都是前一项的 −0.5 倍）是否等比？','注意比较顺序，用后一项除以前一项。','各相邻比值都是 −0.5，且递推规则始终成立，所以公比为 −0.5。','有限几个数的规律不能替代对后续各项的说明。非零常数列的公比为 1。'],
+[0,'公比决定了什么？','固定首项为 4。试着把 q 拖到 −2、−1、−0.5 和 1，先预测每一项的符号和大小。',['公比 q',-2,2,-1.5,0.25],'符号看 q 的正负，绝对值看 |q| 与 1 的大小。','q 为负时正负交替。|q| 大于 1 时绝对值增长，小于 1 时绝对值衰减。图上各点对应整数项，纵轴随数据缩放。','若首项为 −8，公比为 1/2，数列怎样变化？','写出前四项，区分数值与绝对值。','−8，−4，−2，−1，… 各项逐渐增大并趋近于 0，绝对值逐渐减小。','q = 0 会让后续比值无意义。q = −1 时绝对值不变，但数列并非常数列。'],
+[1,'第 n 项要乘几次公比？','首项为 3，每次乘 2。从第 1 项走到第 6 项，要经过几次乘法？',['项号 n',1,8,4],'aₙ = a₁ · qⁿ⁻¹','从第 1 项到第 n 项共有 n − 1 个间隔。更一般地，aₙ = aₘ · qⁿ⁻ᵐ。','已知 a₃ = 12，a₆ = −96，求 a₁。','跳过首项，先把第 6 项与第 3 项直接比较。','q³ = −96/12 = −8，故 q = −2。再用 a₃ = a₁q² 得 a₁ = 3。','若间隔为偶数，求公比时可能有两个实数解。先看题目是否限制了符号。'],
+[1,'等比中项为何可能有两个？','在 2 和 18 之间插入一个数 G。只要两段的倍数相同，G 一定是正数吗？',['中间项 G',-9,9,6],'G² = ab，且 a、G、b 都不为 0','由 G/a = b/G 得 G² = ab。实数中 a、b 同号时有两个等比中项，异号时没有。试试 G = −6。','在 −4 和 −9 之间插入等比中项，若要求公比为负，应取哪个值？','先找出所有可能的中项，再检查公比。','G² = 36，可取 ±6。要求 G/(−4) < 0，故 G = 6。','正数的几何平均数只取正根；题目问等比中项时应检查正负两个根。'],
+[1,'下标和不变，乘积会变吗？','在 1，2，4，…，256 中移动两个端点，让它们始终关于第 5 项对称。两项乘积怎样变化？',['距中项的步数',0,4,2],'m + n = p + k 时，aₘaₙ = aₚaₖ','两项乘积都可写成首项的平方乘以 q 的幂，指数等于两下标之和减 2。下标为正整数。','已知 a₂a₈ = 12，求 a₃a₇ + a₄a₆。','比较三对下标的和。','2 + 8 = 3 + 7 = 4 + 6 = 10，两个乘积都等于 12，和为 24。','等比数列这里保持不变的是乘积，不能照搬等差数列的两项和。'],
+[2,'一直取剩下的一半','第一块占整个长条的一半，第二块占四分之一。连续取 n 块，离填满还差多少？',['取块数 n',1,9,4],'Sₙ = a₁(1 − qⁿ) / (1 − q)　(q ≠ 1)','取前 n 项的和记作 Sₙ。本实验里首项和公比都是 1/2，剩余部分为 1/2ⁿ。若 q = 1，直接用 Sₙ = na₁。','首项是 5，公比为参数 t（t ≠ 0）。求前 4 项和。','先写 5 + 5t + 5t² + 5t³，再检查是否能用分式。','t = 1 时 S₄ = 20；t ≠ 1 时 S₄ = 5(1 − t⁴)/(1 − t)。多项式对两种情况都成立。','有限次取块都还留有空隙。不要把越来越接近 1 写成已经等于 1。'],
+[2,'把整行乘 q，为什么会消掉？','观察 S₅ = 1 + 2 + 4 + 8 + 16。把每一项乘 2 后，哪些数可以上下抵消？',['推导步骤',0,3,0],'(1 − q)Sₙ = a₁ − a₁qⁿ','写出 Sₙ，乘 q，按相同幂次对齐，再作差。原式中的第 2 项到第 n 项与下一行的前 n − 1 项相消。','若 a₁ = 2，q = −2，求 S₅。','相减时末项的符号最容易出错。','S₅ = 2[1 − (−2)⁵] / [1 − (−2)] = 22。验算 2 − 4 + 8 − 16 + 32 = 22。','当 q = 1 时等式变成 0 = 0，不能继续除以 1 − q。'],
+[2,'把连续几项打成一包','首项为 1，公比为 2。将连续数列按相同项数分成三组。第二组与第一组相差多少倍？',['每组项数 m',1,4,2],'后一组的和 = 前一组的和 × qᵐ','后一组每一项都由前一组对应项乘 qᵐ 得到。若第一组和为 0，所有组和都是 0，此时不能称为等比数列。','已知 S₃ = 7，S₆ = 63，求 S₉。','分成三组，前两组的和分别是 7 和 56。','第二组是第一组的 8 倍，第三组为 56 × 8 = 448，所以 S₉ = 511。','S₆ 是前两组的总和，第二组本身为 S₆ − S₃。'],
+[3,'系数也在变，怎么错位相减？','1，4，12，32，80 的倍数不固定。把各项写成序号乘 2 的幂，整体乘 2 再相减会留下什么？',['推导步骤',0,3,0],'Tₙ = 1 + 2·2 + … + n·2ⁿ⁻¹','令 Tₙ 的每项系数依次为 1 至 n。减去 2Tₙ 后，相同幂次的系数差为 1，剩下等比和与末项。','证明 Tₙ = (n − 1)·2ⁿ + 1。','留意第一项没有配对，最后一项也没有配对。','−Tₙ = (1 + 2 + … + 2ⁿ⁻¹) − n·2ⁿ = 2ⁿ − 1 − n·2ⁿ。两边变号即可。','当 n = 1 时右式为 1。错位相减要先认准等比因子，不能按系数去乘。'],
+[3,'弹球到落地一共走了多远？','球从 8 米高处落下，每次反弹到前一次高度的一半。第 n 次落地前，哪些高度走了两遍？',['落地次数 n',1,6,3],'总路程 = 首次下落 + 2 × 前 n − 1 次反弹高度之和','第一次只下落，之后每次完整的反弹都有上升和下降。先明确统计的终点，再写等比和。','若每次回到上一高度的 3/4，从 16 米开始，到第 4 次落地共走多少米？','在第 4 次落地时已经完成了 3 次反弹。','依次反弹 12、9、6.75 米。路程为 16 + 2 × (12 + 9 + 6.75) = 71.5 米。','第 n 次落地和第 n 次反弹至最高点是两个不同的时刻。轨迹图的横向间隔仅用来区分各次运动。']]
+const parentLab=[-1,0,0,2,2,2,5,6,6,5]
+
+const sources=[],families=[],bank=[],levels=['基础','进阶','挑战']
+function registerQuestion(topic,diff,method,question,choices,answer,hint,solution,src){
+ const row=[topic,diff,question,choices.split('|'),answer,hint,solution]
+ if(src)row.push(sources.push([src,'https://www.gcyls.cn/file/upload/202605/02/095133161.pdf'])-1)
+ families.push(method);bank.push(row)
+}
+registerQuestion(0,0,'零项辨析','以下哪个数列是等比数列？','0，0，0，…|−3，−3，−3，…|1，0，0，…',1,'相邻两项的比必须有意义。','非零常数列的公比为 1。其余两列都要用 0 作分母。')
+registerQuestion(0,1,'递推平移','a₁ = 4，aₙ₊₁ = 3aₙ − 2。以下哪个数列是公比为 3 的等比数列？','aₙ + 1|aₙ − 2|aₙ − 1',2,'令 aₙ₊₁ − c = 3(aₙ − c)。','解得 c = 1。首项为 4 − 1 = 3 ≠ 0，所以成立。')
+registerQuestion(0,2,'组合递推','a₁ = 2，a₂ = −1，aₙ₊₂ = 6aₙ − aₙ₊₁。令 bₙ = aₙ₊₁ + 3aₙ，求 b₄。','40|20|80',0,'将 bₙ₊₁ 中的 aₙ₊₂ 替换掉。','bₙ₊₁ = 6aₙ + 2aₙ₊₁ = 2bₙ，b₁ = 5，故 b₄ = 5 × 2³ = 40。','2023 长沙模拟')
+registerQuestion(1,0,'符号与绝对值','a₁ = 5，q = −1/3，以下说法正确的是？','各项递减|各项绝对值递减|所有偶数项为正',1,'先写出前三项的符号。','正负交替，绝对值每次变为上一次的三分之一。')
+registerQuestion(1,1,'由局部判断单调','实数等比数列满足 a₁ < a₂ < a₃。以下哪个结论一定成立？','q > 1|a₁ > 0|数列严格递增',2,'比较相邻两次差值的比。','a₃ − a₂ = q(a₂ − a₁)，故 q > 0。正的差乘以正数仍为正，后续各项继续递增。','2023 太原模拟')
+registerQuestion(1,2,'前项积最值','a₁ = 16，q = 1/2。前 n 项的积在哪些正整数 n 处取最大值？','仅 n = 4|n = 4 或 5|仅 n = 5',1,'乘以大于 1、等于 1、小于 1 的正数会怎样？','前四项大于 1，第五项为 1，此后各项小于 1，故前四项积与前五项积并列最大。')
+registerQuestion(2,0,'指数识别','aₙ = 5 × 3ⁿ，n 从 1 开始。首项与公比分别是多少？','15 和 3|5 和 3|15 和 5',0,'先代入 n = 1，再做商。','a₁ = 5 × 3 = 15，相邻比为 3。')
+registerQuestion(2,1,'已知邻项反推','等比数列中 a₄ = 6，a₅ = −12，a₂ 是多少？','−3|3|1.5',2,'先确定公比，再倒退两次。','q = −2，a₂ = a₄/q² = 1.5。')
+registerQuestion(2,2,'隔项双解','等比数列中 a₂ = 2，a₆ = 32。所有可能的 a₅ 的值之和是多少？','0|16|32',0,'q⁴ = 16 有几个实根？','q = ±2，a₅ = 2q³，可能为 16 或 −16，和为 0。')
+registerQuestion(3,0,'中项存在性','哪对实数之间不存在实数等比中项？','−2 与 −8|−3 与 12|4 与 9',1,'中项的平方不能为负。','−3 × 12 < 0，没有实数解。')
+registerQuestion(3,1,'中项方程','若 x − 1、x、x + 2 依次成等比数列，则 x 为多少？','1|−2|2',2,'写出中项平方等式。','x² = (x − 1)(x + 2) = x² + x − 2，故 x = 2。代回为 1、2、4。')
+registerQuestion(3,2,'交叉等差等比','正数 x、y、z 依次成等比数列，且 x + z = 10，y = 3。求 |x − z|。','4|8|6',1,'用和与积表示差的平方。','xz = y² = 9，(x − z)² = 100 − 36 = 64，故差的绝对值为 8。')
+registerQuestion(4,0,'中心对称符号','等比数列中 a₃ = 2，a₇ = 32，则 a₅ 是多少？','8|−8|8 或 −8',0,'a₅ 与 a₃ 隔了偶数步。','a₅² = 64，且 a₅ = 2q² > 0，故只能取 8。','2023 太原模拟 · 隔项符号')
+registerQuestion(4,1,'倒数配对','等比数列的第 2、4、6、8 项之和为 20，且 a₂a₈ = 2。求这四项倒数之和。','5|20|10',2,'把每个倒数改写成对称项除以公共乘积。','a₄a₆ = a₂a₈ = 2，倒数和等于原来四项和的一半。','2024 南昌模拟')
+registerQuestion(4,2,'幂次消元','等比数列满足 a₂a₄a₅ = a₃a₆，且 a₉a₁₀ = −8。求 a₇。','−2|2|−4',0,'先用下标和消去两对乘积。','a₄a₅ = a₃a₆，故 a₂ = 1。a₉a₁₀ = q¹⁵ = −8，所以 a₇ = q⁵ = −2。','2023 全国乙卷')
+registerQuestion(5,0,'由部分和求项','数列前 n 项和 Sₙ = 3ⁿ − 1。第 3 项是多少？','26|18|9',1,'第 3 项是两个部分和之差。','a₃ = S₃ − S₂ = 26 − 8 = 18。')
+registerQuestion(5,1,'由和求项数','首项为 2，以后每项都加倍。前 n 项和为 126，第 n 项是多少？','32|128|64',2,'先由和确定 n。','2(2ⁿ − 1) = 126，所以 n = 6，a₆ = 64。','2023 济宁模拟')
+registerQuestion(5,2,'常数项约束','等比数列的部分和满足 Sₙ = 3ⁿ + r，r 为常数。求 r。','−1|0|1',0,'先算第 2 和第 3 项，别把 n = 0 擅自代入。','a₂ = 6，a₃ = 18，故 q = 3，a₁ = 2。由 3 + r = 2 得 r = −1。','2023 太原模拟 · 部分和')
+registerQuestion(6,0,'末项辨析','将 Sₙ = 1 + q + … + qⁿ⁻¹ 的每项乘 q，所得式子的最后一项是？','qⁿ⁻¹|qⁿ|qⁿ⁺¹',1,'乘以 q 后指数加 1。','最后一项由 qⁿ⁻¹ 变成 qⁿ。')
+registerQuestion(6,1,'首尾留项','S = 1 + 3 + … + 3⁷。把 3S 放在上面，减去 S，右端剩下什么？','3⁷ − 1|1 − 3⁸|3⁸ − 1',2,'检查最左端和最右端的符号。','3S 比 S 多出 3⁸，少了首项 1，所以 2S = 3⁸ − 1。')
+registerQuestion(6,2,'移项构造公比','各项为正的等比数列首项为 1，满足 S₅ = 5S₃ − 4。求 S₄。','15|40|8',0,'把 S₅ − S₃ 写成 a₄ + a₅。','a₄ + a₅ = 4(a₂ + a₃)，又等于 q²(a₂ + a₃)。正数条件给出 q = 2，所以 S₄ = 15。','2023 全国甲卷 · 正项数列')
+registerQuestion(7,0,'组和零陷阱','公比为 −1，首项为 7。每两项一组，各组的和构成等比数列吗？','是，公比为 1|否，各组和均为 0|是，公比为 −1',1,'检查第一组的和是否为零。','每组都是 7 − 7 = 0，无法定义相邻组和之比。')
+registerQuestion(7,1,'组和反求公比','等比数列满足 8S₆ = 7S₃。求公比。','1/2|−1/8|−1/2',2,'S₆ − S₃ 是 S₃ 的 q³ 倍。','实数下 1 + q + q² > 0，所以 S₃ ≠ 0。q³ = 7/8 − 1 = −1/8，q = −1/2。','2023 全国甲卷 · 分组')
+registerQuestion(7,2,'偶数分组递推','等比数列满足 S₄ = −5，S₆ = 21S₂。求 S₈。','−85|−105|−80',0,'令 t = q²，先用三组和求 t。','S₂ ≠ 0，否则 S₄ = 0。1 + t + t² = 21，t > 0，故 t = 4。S₈ = (1 + q⁴)S₄ = −85。','2023 新高考全国Ⅱ卷')
+registerQuestion(8,0,'识别错位因子','要求 1 + 2×3 + 3×3² + … + n×3ⁿ⁻¹ 的和，整行乘哪个数最便于错位？','2|3|n',1,'辨认指数部分的公比。','乘 3 后同次幂的系数相差 1。')
+registerQuestion(8,1,'系数差非一','T = 1 + 3×2 + 5×2² + 7×2³。在 T − 2T 中，2² 的系数为多少？','5|1|2',2,'两个式子中含 2² 的系数原来各是多少？','两系数为 5 和 3，差为 2。')
+registerQuestion(8,2,'衰减加权和','求 1/2 + 2/4 + 3/8 + 4/16 + 5/32。','57/32|31/32|59/32',0,'用原式减去它的一半，记住最末一项。','设和为 T，T/2 = 31/32 − 5/64，得到 T = 57/32。')
+registerQuestion(9,0,'增长期数','培养箱里开始有 100 个虚拟光点，每轮数量增加 20%。经过 3 轮，理论数量的表达式是哪一个？','100×1.2²|100×1.2³|100×0.2³',1,'起始状态是第 0 轮。','每轮变成原来的 1.2 倍，共乘 3 次。')
+registerQuestion(9,1,'分层计数','一座石窟有七层浮雕，从下往上每层数量加倍，共 1016 个。最高一层有多少个？','128|256|512',2,'先算底层数量。','首层数量为 1016 ÷ (2⁷ − 1) = 8，最高层是 8 × 2⁶ = 512。','2023 青岛模拟')
+registerQuestion(9,2,'行程分段','一段 378 里的行程共走六天，每天路程为前一天的一半。最后三天共走多少里？','42|54|63',0,'后三天之和比前三天之和少几个倍乘步骤？','后三天与前三天之比为 (1/2)³ = 1/8，故占总里程的 1/9，即 42 里。','2024 揭阳模拟')
+
+
+const isExam=q=>q[7]!=null&&!sources[q[7]][0].includes('模拟')
+// Rotate answer positions deterministically so each question is stable across sessions.
+bank.forEach((q,i)=>{
+ const shift=(i*i+Math.floor(i/3)+1)%3
+ q[3]=q[3].slice(shift).concat(q[3].slice(0,shift));q[4]=(q[4]+3-shift)%3
+})
+</script><script>const causes=['概念不清','漏看条件','思路受阻','计算失误','前置知识薄弱']
+const advice=['复述定义，再操作一次实验。','圈出限制条件，尝试举反例。','从例题第一步出发，自己补出后续推理。','逐项复算，核对单位和数量级。','先回顾前置知识并进行口头检测。']
+const exampleFamilies=[];function stem(s){
+ return s.normalize('NFKC').replace(/[B-RT-Zb-rt-z]+/g,'@').replace(/\d+(?:\.\d+)?/g,'#').replace(/[\s，。、,？?：:！!]/g,'')
+}
+function similar(a,b,fa,fb){
+ if(fa&&fa===fb)return true
+ const x=stem(a),y=stem(b)
+ if(x===y)return true
+ if(Math.min(x.length,y.length)<13)return false
+ const pairs=s=>new Set([...s].slice(1).map((_,i)=>s.slice(i,i+2)))
+ const m=pairs(x),n=pairs(y)
+ return 2*[...m].filter(z=>n.has(z)).length/(m.size+n.size)>=.86
+}
+
+const conflicts=bank.map((q,i)=>({
+ example:labs.some((l,j)=>similar(q[2],l[6],families[i],exampleFamilies[j])),
+ ids:bank.flatMap((r,j)=>j!==i&&similar(q[2],r[2],families[i],families[j])?[j]:[])
+}))
+function blocked(id){
+ if(answers[id])return answers[id].skip?'本课跳过':'本课已答'
+ if(seenBefore(id))return '历史已答'
+ if(conflicts[id].example)return '与例题相似'
+ if(conflicts[id].ids.some(j=>answers[j]||seenBefore(j)))return '近似题已答'
+ return ''
+}
+function eligible(id){return !blocked(id)}
+function failCount(topic){
+ return history.filter(j=>bank[j][0]===topic).slice(-3).filter(j=>answers[j].choice!==bank[j][4]).length
+}
+function reviewLab(id,a){
+ const lab=bank[id][0]
+ return a?.cause===4&&parentLab[lab]>=0?parentLab[lab]:lab
+}
+function diagnostics(id,a){
+ if(!a||a.choice===bank[id][4])return ''
+ return `<div class="coach"><b>刚才卡在哪里？</b> <small>可选，由师生确认</small><div class="row">${causes.map((c,i)=>'<button class="'+(a.cause===i?'on':'soft')+'" data-cause="'+i+'" onclick="noteCause('+i+')">'+c+'</button>').join('')}</div>
+ <p>${a.cause!=null?advice[a.cause]:'先说说自己的第一步，再对照上面的解析。'}</p>
+ ${failCount(bank[id][0])>=2?'<b>最近三次同知识点练习中至少两次答错，建议先回看实验。</b>':''}
+ <button class="soft" onclick="jump(${reviewLab(id,a)})">回顾 · ${labs[reviewLab(id,a)][1]}</button></div>`
+}
+function noteCause(i){
+ const a=answers[current]
+ if(a.cause===i)delete a.cause
+ else a.cause=i
+ showQuiz();queueSave()
+}
+function causeSummary(t){
+ const tags=causes.map((c,i)=>[c,t.history.filter(j=>t.answers[j].cause===i).length]).filter(x=>x[1])
+ return tags.length?'<div class="coach"><b>已确认的错因</b><p>'+tags.map(([c,n])=>c+' × '+n).join('　')+'</p></div>':''
+}
+function poolView(){
+ html('#inside',`<div class="row bar"><h2>等比数列 · 课堂题库</h2><span class="tag">${bank.length} 道 · 高考及模拟改编 ${bank.filter(q=>q[7]!=null).length} 道</span></div>
+ <div class="filters"><select aria-label="专题" id="topicFilter">${opts(chapters,-1,'全部专题')}</select><select aria-label="难度" id="hardFilter">${opts(levels,-1,'全部难度')}</select><select aria-label="题源" id="sourceFilter">${opts(['高考改编','原创','模拟改编'],-1,'全部题源')}</select><select aria-label="状态" id="statusFilter">${opts(['可练','已过滤'],-1,'全部状态')}</select></div>
+ <input id="wordFilter" placeholder="搜索题干、知识点、题型或地区" aria-label="搜索题库"><div id="poolList"></div>`)
+ function refresh(){
+  const out=[],word=el('wordFilter').value.trim().toLowerCase()
+  let count=0
+  bank.forEach((q,i)=>{
+   const reason=blocked(i),src=sources[q[7]],tag=src?'改编自 '+src[0]:'原创'
+   if(![labs[q[0]][1],q[2],families[i],tag].join(' ').toLowerCase().includes(word))return
+   if([['topic',labs[q[0]][0]],['hard',q[1]],['source',src?isExam(q)?0:2:1],['status',reason?1:0]].some(([f,v])=>+el(f+'Filter').value>=0&&+el(f+'Filter').value!==v))return
+   if(!reason)count++
+   out.push(`<details><summary>${num(i)} · ${families[i]}　${levels[q[1]]}　<small>${tag}　${reason||'可练'}</small></summary><p>${q[2]}</p><p>${q[3].map((v,j)=>'ABC'[j]+'　'+v).join('　　')}</p><details><summary>教师解析</summary>${q[6]}</details><div class="row">${src?'<a target="_blank" rel="noopener" href="'+src[1]+'">题源汇编 ↗</a>':''}${reason?'':'<button class="primary" data-question="'+i+'">选用这道题</button>'}</div></details>`)
+  })
+  html('#poolList','<small>筛选结果 '+out.length+' 道，可练 '+count+' 道。手动选题后恢复整章智能推荐。</small>'+out.join(''))
+  desk.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{
+   const id=+b.dataset.question
+   if(!eligible(id))return
+   desk.close();examOnly=false;scope=level=-1;quiz=true;current=id;active=0;render()
+  })
+ }
+ for(const e of desk.querySelectorAll('#inside select,#wordFilter'))e.oninput=refresh
+ refresh()
+}
+
+</script><script>const C='var(--green)',I='var(--ink)',H='var(--orange)',M='var(--mut)',F='var(--card)',P='var(--pale)'
+function figure(k,v){
+ let g='',out=''
+ const t=(x,y,str,c=I,size=18,w=500)=>g+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="middle" dominant-baseline="middle">'+str+'</text>'
+ const line=(x,y,a,b,c=M,w=2)=>g+='<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+ const box=(x,y,w,h,c,r=6)=>g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+ const dot=(x,y,c=C,r=6)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const f=x=>+x.toFixed(3)
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
+ if(k===0){
+  const n=2**v,h=28+v*18
+  t(0,-154,'纸张横截面 · 示意图',M)
+  box(-120,100-h,240,h,C,4)
+  for(let i=1;i<Math.min(n,64);i++)line(-118,100-h+i*h/Math.min(n,64),118,100-h+i*h/Math.min(n,64),F,1)
+  g+='<path fill="#75ccb3" d="M-120 '+(100-h)+'l44 -30h240l-44 30Z"/>'
+  g+='<path fill="#429187" d="M120 '+(100-h)+'l44 -30v'+h+'l-44 30Z"/>'
+  t(0,139,n+' 层',C,29,700);out='对折 '+v+' 次　·　厚度 '+f(n/10)+' mm'+(v>6?'（层线简化）':'')
+ }
+ if(k===1||k===2){
+  const a=k===1?seq(6,i=>4*v**i):seq(8,i=>3*2**i),max=Math.max(...a.map(Math.abs)),y=k===1?0:95
+  t(0,-156,k===1?'a₁ = 4      q = '+v:'每跨一格 × 2',M,20)
+  line(-195,y,195,y)
+  a.forEach((z,i)=>{
+   const x=-190+380*(i+.5)/a.length,h=z/max*(k===1?102:180),c=k===2?(i+1===v?H:i+1<v?C:M):z<0?H:C
+   if(k===1&&v===0&&i>0){t(x,y-24,'×',H);return}
+   box(x-14,Math.min(y,y-h),28,Math.max(2,Math.abs(h)),c,3)
+   t(x,y-h+(z<0?19:-16),f(z),c,15,700);t(x,155,'第'+(i+1)+'项',M,14)
+  })
+  out=k===2?'a'+String(v).replace(/./,x=>'₀₁₂₃₄₅₆₇₈₉'[x])+' = 3 × 2^'+(v-1)+' = '+a[v-1]:v===0?'q 不能为 0，后续会出现除以零。':'q = '+v+'　·　'+(v<0?'正负交替':'各项同号')+'，绝对值'+(Math.abs(v)===1?'不变':Math.abs(v)>1?'增大':'减小')
+ }
+ if(k===3){
+  const ok=Math.abs(v)===6
+  t(0,-140,'两次乘的倍数相等吗？',M,20)
+  line(-146,0,146,0)
+  ;[2,v,18].forEach((z,i)=>{dot((i-1)*150,0,i===1&&!ok?H:C,41);t((i-1)*150,0,z,'white',27,700)})
+  t(-75,-64,'× '+f(v/2),C);t(75,-64,v?'× '+f(18/v):'未定义',ok?C:H)
+  t(0,98,'G² = '+v*v+'　'+(ok?'=':'≠')+'　2 × 18',ok?C:H,23)
+  out=ok?'成立！公比为 '+v/2:v?'还不相等，试试另一个 G。':'G = 0 时无法计算 18 ÷ G。'
+ }
+ if(k===4){
+  t(0,-148,'关于第 5 项对称',M,20)
+  const x=44*v
+  if(x)g+='<path d="M-'+x+' 0 Q0 -190 '+x+' 0" fill="none" stroke="'+H+'" stroke-width="3"/>'
+  line(-188,0,188,0)
+  seq(9,i=>{const a=44*(i-4),sel=Math.abs(a)===x;dot(a,0,sel?H:C,sel?10:5);t(a,33,2**i,sel?H:I,17,700);t(a,63,'a'+'₁₂₃₄₅₆₇₈₉'[i],M,15)})
+  t(0,127,(2**(4-v))+' × '+2**(4+v)+' = 256',C,26,700);out='下标和 '+(5-v)+' + '+(5+v)+' = 10'
+ }
+ if(k===5){
+  t(0,-148,'每次取走剩余面积的一半',M,19)
+  let x=-124,y=-112,w=248,h=248;box(x,y,w,h,'#f8d19f',0)
+  seq(v,i=>{if(i%2===0)w/=2;else h/=2;box(x,y,w-1,h-1,i%2?'#206783':'#067868',0);if(w>25&&h>18)t(x+w/2,y+h/2,'1/'+2**(i+1),'white',w<55?12:18);if(i%2===0)x+=w;else y+=h})
+  out='已取 '+(2**v-1)+'/'+2**v+'　·　剩余 1/'+2**v
+ }
+ if(k===6||k===8){
+  const weighted=k===8
+  t(0,-154,['① 写出原式','② 乘 2 并向右错一位','③ 两行相减','④ 变号得到结果'][v],M,20)
+  const row=(y,arr,c)=>arr.forEach((a,i)=>{if(a!==null){box(-168+i*57,y-22,52,44,P);t(-142+i*57,y,a,c,18,700)}})
+  t(-190,-81,'S',I);row(-81,weighted?[1,4,12,32,80]:[1,2,4,8,16],I)
+  if(v>=1){t(-190,-19,'2S',H);row(-19,weighted?[null,2,8,24,64,160]:[null,2,4,8,16,32],H)}
+  if(v>=2){line(-205,20,180,20);t(-190,64,'−S',C);row(64,weighted?[1,2,4,8,16,-160]:[1,0,0,0,0,-32],C)}
+  if(v===3)t(0,134,weighted?'S = 160 − 31 = 129':'S = 32 − 1 = 31',C,24,700)
+  out=weighted?'S 表示本例 T₅　·　同列系数相差 1':'对齐同次幂　·　注意末项符号'
+ }
+ if(k===7){
+  t(0,-156,'每组 '+v+' 项，观察对应位置',M)
+  seq(3,j=>{const y=-98+j*95;box(-197,y-28,394,56,P)
+   seq(v,i=>{t(-152+i*65,y,2**(j*v+i),I,17,600);if(i>0)t(-184+i*65,y,'+',M,14)})
+   t(127,y,'= '+(2**v-1)*2**(j*v),C,19,700)
+   if(j<2)t(128,y+48,'× '+2**v,H,17)
+  });out='相邻组和之比 = 2^'+v+' = '+2**v
+ }
+ if(k===9){
+  line(-189,112,194,112)
+  t(0,-150,'从 8 m 高处自由下落',M,21);line(-165,-103,-165,112,C,4)
+  dot(-165,-103,H,8)
+  for(let j=1;j<v;j++){
+   const x=-165+(j-1)*68,h=215/2**j
+   g+='<path d="M'+x+' 112 q34 '+(-2*h)+' 68 0" fill="none" stroke="'+C+'" stroke-width="3"/>'
+   t(x+34,92-h,8/2**j,H,15)
+  }
+  seq(v,j=>{dot(-165+68*j,112,H);t(-165+68*j,140,'第'+(j+1)+'次',M,15)})
+  out='累计路程 '+(24-16/2**(v-1))+' m　·　已反弹 '+(v-1)+' 次'
+ }
+ return [g,out]
+}
+
+</script><script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
+const markPages=new Map(), markBar=el('markBar')
+let markMode='move',markList=[],markLayers=[],drawing=null
+const markObserver=new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)paintMarks(target)
+})
+function finishMark(){
+ const l=drawing
+ drawing=null
+ if(l?.mode!=='high')return
+ const list=markList
+ setTimeout(()=>{
+  const start=performance.now()
+  function fade(){
+   const i=list.indexOf(l)
+   if(i<0)return
+   l.alpha=Math.max(0,1-(performance.now()-start)/650)
+   if(!l.alpha)list.splice(i,1)
+   if(list===markList&&markLayers[l.zone]){
+    paintMarks(markLayers[l.zone])
+    markButtons()
+   }
+   if(l.alpha)requestAnimationFrame(fade)
+  }
+  fade()
+ },1500)
+}
+function detachMarks(){
+ finishMark()
+ markObserver.disconnect()
+ markLayers=[];drawing=null;markBar.hidden=true
+ $('article').classList.remove('marking')
+}
+function markButtons(){
+ el('backMark').disabled=el('cleanMark').disabled=!markList.length
+}
+function chooseMark(mode){
+ finishMark();markMode=mode
+ if(mode!=='move')stop()
+ $('article').classList.toggle('marking',mode!=='move')
+ for(const b of markBar.querySelectorAll('[data-tool]')){
+  b.classList.toggle('on',b.dataset.tool===mode)
+  b.setAttribute('aria-pressed',String(b.dataset.tool===mode))
+ }
+}
+for(const b of markBar.querySelectorAll('[data-tool]'))b.onclick=()=>chooseMark(b.dataset.tool)
+bind('backMark',()=>{finishMark();markList.pop();markLayers.forEach(paintMarks);markButtons()})
+bind('cleanMark',()=>{
+ if(confirm('清空本知识点的手写和荧光笔批注？分屏板书会保留。')){
+  drawing=null;markList.length=0;markLayers.forEach(paintMarks);markButtons()
+ }
+})
+function markFrame(c){
+ const w=c.clientWidth,h=c.clientHeight
+ if(!c.diagram)return [0,0,w,h]
+ const unit=Math.min(w/432,h/380)
+ return [w/2,h/2,unit,unit]
+}
+function paintMarks(c){
+ const w=c.clientWidth,h=c.clientHeight
+ if(!w||!h)return
+ const ratio=Math.min(devicePixelRatio,2)
+ if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){
+  c.width=Math.round(w*ratio);c.height=Math.round(h*ratio)
+ }
+ const d=c.getContext('2d'),[ox,oy,sx,sy]=markFrame(c)
+ d.setTransform(ratio,0,0,ratio,0,0);d.clearRect(0,0,w,h)
+ d.lineCap=d.lineJoin='round'
+ for(const l of markList){
+  if(l.zone!==c.zone)continue
+  d.globalCompositeOperation=l.mode==='erase'?'destination-out':'source-over'
+    const glow=l.mode==='high'
+  d.globalAlpha=l.alpha??1
+  d.shadowColor='#ff9b00'
+  d.shadowBlur=glow?6*ratio:0
+  d.lineWidth=l.mode==='pen'?3:glow?2.5:31
+  d.strokeStyle=glow?'#ffed00':'#347af0'
+  d.beginPath()
+  for(const [x,y] of l.points)d.lineTo(ox+x*sx,oy+y*sy)
+  if(glow){d.strokeStyle="#ff9700";d.lineWidth=4;d.stroke();d.shadowBlur=0;d.lineWidth=2.5;d.strokeStyle="#fff526"}
+  d.stroke()
+ }
+}
+function attachMarks(id){
+ markBar.hidden=false
+ if(!markPages.has(id))markPages.set(id,[])
+ markList=markPages.get(id)
+ // Give the explanations their own anchors so opening an example does not stretch ink.
+ for(const d of document.querySelectorAll('article details')){
+  for(const n of [...d.childNodes])if(n.nodeType===3&&n.textContent.trim()){
+   const p=document.createElement('p');p.className='explanation';n.replaceWith(p);p.append(n)
+  }
+ }
+ document.querySelectorAll('article h1,article .grid,article h2,article .fact,article .explanation').forEach((block,zone)=>{
+  const c=document.createElement('canvas')
+  c.className='markLayer';c.zone=zone;c.diagram=block.classList.contains('grid')
+  c.setAttribute('aria-hidden','true')
+  block.classList.add('markZone');block.append(c);markLayers.push(c);markObserver.observe(c)
+  function record(e){
+   if(!drawing||drawing.pointer!==e.pointerId||drawing.zone!==zone)return
+   const r=c.getBoundingClientRect(),[ox,oy,sx,sy]=markFrame(c)
+   const points=e.getCoalescedEvents?.()
+   for(const pt of points?.length?points:[e])drawing.points.push([(pt.clientX-r.left-ox)/sx,(pt.clientY-r.top-oy)/sy])
+   paintMarks(c)
+  }
+  c.onpointerdown=e=>{
+   if(drawing||markMode==='move'||e.button!==0)return
+   e.preventDefault();stop();c.setPointerCapture(e.pointerId)
+   drawing={zone,pointer:e.pointerId,points:[],mode:markMode}
+   markList.push(drawing);record(e);record(e);markButtons()
+  }
+  c.onpointermove=record
+  c.onpointerup=e=>{record(e);if(drawing?.pointer===e.pointerId)finishMark()}
+  c.onlostpointercapture=e=>{if(drawing?.pointer===e.pointerId)finishMark()}
+  c.oncontextmenu=e=>e.preventDefault()
+ })
+ chooseMark(markMode);markButtons()
+}
+
+</script><script>let examOnly=false,k=0,quiz=false,timer=0,scope=-1,level=-1,current=-1,history=[],answers={},active=0
+const states=labs.map(x=>({v:x[3][3],a:50,open:[]}))
+const num=i=>String(i+1).padStart(2,'0')
+const html=(s,t)=>$(s).innerHTML=t
+function jump(i){k=i;quiz=false;render()}
+function stop(){clearInterval(timer);timer=0;if(el('play'))el('play').textContent='▶ 演示'}
+function render(){
+ stop();$('dialog').close()
+ el('learn').classList.toggle('on',!quiz);el('practice').classList.toggle('on',quiz)
+ el('crumb').textContent='高二数学　/　等比数列'
+ html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')">'+l[1]+'</button>':'').join('')).join(''))
+ detachMarks();if(quiz)showQuiz();else{lesson();attachMarks(k)}
+ pageKey(quiz?'q'+current:'l'+k);scrollTo(0,0);if(typeof trackLesson==="function")trackLesson()
+}
+function lesson(){
+ const [ch,title,question,[label,min,max,init,step=1],fact,explain,problem,hint,solution,trap]=labs[k],s=states[k]
+ const detail=(t,d,i)=>'<details '+(s.open[i]?'open':'')+'><summary>'+t+'</summary>'+d+'</details>'
+ html('article',`<div class="tag">第 ${num(ch)} 单元　/　${chapters[ch]}　 ·　探索 ${num(k)} / ${labs.length}</div>
+ <h1>${title}</h1><div class="split"><div class="panel">
+ <div class="grid"><svg viewBox="-216 -190 432 380" aria-label="${title}"></svg></div>
+ <output></output><div class="row"><label for="slider">${label}</label><input id="slider" type="range" min="${min}" max="${max}" step="${step}" value="${s.v}"><b id="val"></b></div>
+ <div class="row"><button id="play" class="primary">▶ 演示</button><button id="reset" class="soft">重置</button><small>左右拖动或调节滑块</small></div></div>
+ <div class="panel"><div class="tag">先猜一猜</div><h2>${question}</h2>
+ ${detail('揭晓规律','<div class="fact">'+fact+'</div>'+explain,0)}
+ ${detail('紧跟例题','<h2>'+problem+'</h2>'+detail('第一步 · 从哪里入手？',hint,2)+detail('第二步 · 看完整推理',solution,3)+detail('辨析与拓展',trap,4),1)}
+ </div></div>`)
+ document.querySelectorAll('details').forEach((d,j)=>d.ontoggle=()=>s.open[j]=d.open)
+ html('footer',`<button id="prev" class="soft" ${k===0?'disabled':''}>‹ 上一页</button><button id="local">练习本单元 ↗</button><button class="primary" id="next">${k===labs.length-1?'整章练习':'下一页　›'}</button>`)
+ bind('prev',()=>jump(k-1));bind('next',()=>k<labs.length-1?jump(k+1):start(-1));bind('local',()=>start(ch))
+ const svg=$('.grid svg'),r=el('slider')
+ function set(x){
+ s.v=+Math.max(min,Math.min(max,Math.round(x/step)*step)).toFixed(2);r.value=s.v
+ const [g,m]=figure(k,s.v,s.a);svg.innerHTML=g;$('output').textContent=m;el('val').textContent=s.v
+ }
+ r.oninput=()=>{stop();set(+r.value)}
+ bind('reset',()=>{stop();s.a=50;set(init)})
+ bind('play',()=>{
+ if(timer){stop();return}
+ let t=Date.now(),from=s.v>=max?min:s.v
+ el('play').textContent='Ⅱ 暂停'
+ timer=setInterval(()=>{set(from+(max-min)*(Date.now()-t)/5400);if(s.v>=max)stop()},33)
+ })
+ function drag(e){
+ let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ set(min+(max-min)*(p.x+180)/360)
+ }
+ svg.onpointerdown=e=>{stop();svg.setPointerCapture(e.pointerId);drag(e)}
+ svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
+ if(k===6||k===8){
+ const action=el('reset').parentElement
+ for(const [caption,direction] of [['上一步',-1],['下一步',1]]){
+ const b=document.createElement('button');b.className='soft';b.textContent=caption
+ b.onclick=()=>{stop();set(s.v+direction)}
+ action.insertBefore(b,action.querySelector('small'))
+ }
+ }
+ set(s.v)
+}
+function start(ch){
+ scope=ch;level=-1;quiz=true;pick()
+}
+function pick(){
+ let candidates=bank.map((_,i)=>i).filter(i=>eligible(i)&&(!examOnly||isExam(bank[i]))&&(scope<0||labs[bank[i][0]][0]===scope)&&(level<0||bank[i][1]===level))
+ const prev=history.slice(-2).map(i=>answers[i]),last=history.at(-1)
+ let preferred=prev.at(-1)?.good?Math.min(2,bank[last][1]+Number(prev.length===2&&prev.every(x=>x.good)&&bank[history.at(-2)][1]===bank[last][1])):0
+  const focus=student?.target
+ const urgent=last!=null&&!answers[last].good
+ if(urgent)preferred=Math.max(0,bank[last][1]-1)
+ function score(i){
+  const q=bank[i],same=urgent&&q[0]===reviewLab(last,answers[last]),related=urgent&&labs[q[0]][0]===labs[bank[last][0]][0]
+  const teacherFocus=q[0]===focus&&!history.some(j=>bank[j][0]===focus&&answers[j].good)
+  return (teacherFocus&&!urgent?-12:0)+(urgent?0:focusScore(q[0]))+Math.abs(q[1]-preferred)*3+(q[7]===undefined?1:0)-(same?9:related?5:0)
+ }
+ current=candidates.sort((a,b)=>score(a)-score(b))[0]??-1;active=0;render()
+}
+const opts=(arr,v,all)=>[all,...arr].map((x,i)=>'<option value="'+(i-1)+'" '+(i-1===v?'selected':'')+'>'+x+'</option>').join('')
+function showQuiz(){
+ let q=bank[current],a=answers[current]
+ html('article',`<div class="panel quiz"><div class="row"><select aria-label="选择单元" id="scope">${opts(chapters,scope,'整章')}</select><select aria-label="难度" id="level">${opts(levels,level,'智能推荐')}</select><button id="examOnly" class="${examOnly?'on':'soft'}" aria-pressed="${examOnly}">只练高考改编${examOnly?' ✓':''}</button><small>已完成 ${history.length}　独立首答正确 ${history.filter(i=>answers[i].good).length}</small></div>
+ ${q?`<p class="tag">${chapters[labs[q[0]][0]]}　·　${levels[q[1]]}　/　${q[7]==null?'原创':'改编自 '+sources[q[7]][0]}</p><h2>${q[2]}</h2>${student?.target===q[0]?'<small>本题匹配教师指定重点</small>':''}
+ ${q[3].map((o,i)=>'<button class="option '+(a&&q[4]===i?'on':a?.choice===i?'bad':'')+'" '+(a?'disabled':'')+' onclick="answer('+i+')">'+'ABC'[i]+'　'+o+(a&&q[4]===i?'　✓':a?.choice===i?'　×':'')+'</button>').join('')}
+ ${a?'<div class="fact">'+(a.choice===q[4]?'回答正确':'再看一下关键步骤')+'</div><p>'+q[6]+'</p>':active?'<p class="tag">'+q[5]+'</p>':'<button id="hint" class="soft">给我一点提示</button>'}
+ ${diagnostics(current,a)}${a&&q[7]!=null?'<a target="_blank" rel="noopener" href="'+sources[q[7]][1]+'">查看题源</a>':''}`:'<h2>当前范围没有新题了</h2><p>可换个单元、切换难度或关闭“只练高考改编”。已完成的题目不会自动重复。</p>'}
+ </div>`)
+ html('footer','<button id="back">‹ 回到讲解</button>'+(q?'<button id="review">回看相关知识</button><button id="more" class="primary">'+(a?'下一题':'跳过此题')+'</button>':'')+'<button id="end" class="soft">结束练习</button>')
+ bind('examOnly',()=>{examOnly=!examOnly;pick()})
+ for(let id of ['scope','level'])el(id).onchange=e=>{if(id==='scope')scope=+e.target.value;else level=+e.target.value;pick()}
+ bind('back',()=>jump(k));bind('end',()=>{
+ html('article','<div class="panel quiz"><div class="tag">本次课堂 · 等比数列</div><h1>练习小结</h1><h2>独立首答正确 '+history.filter(i=>answers[i].good).length+' / '+history.length+'</h2><p>跳过 '+Object.values(answers).filter(a=>a.skip).length+' 题，未计入正确率。以下为答错或使用提示后的回顾入口。</p>'+[...new Set(history.filter(i=>!answers[i].good).map(i=>bank[i][0]))].map(i=>'<button class="option" onclick="jump('+i+')">'+labs[i][1]+'　↗</button>').join('')+'<button class="primary" onclick="jump(k)">返回课堂</button></div>')
+ html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
+})
+ if(el('hint'))bind('hint',()=>{active=1;showQuiz()})
+ if(q){bind('review',()=>{if(!a)active=1;jump(q[0])});bind('more',()=>{if(!a)answers[current]={skip:true};pick()})}
+}
+function answer(i){
+ if(answers[current])return
+ answers[current]={choice:i,help:!!active,good:!active&&i===bank[current][4]};history.push(current);render()
+}
+bind('learn',()=>jump(k))
+bind('practice',()=>{if(current<0)start(-1);else{quiz=true;render()}})
+render()
+
+
+
+
+
+
+
+
+
+</script><script>
+function homeStats(people){
+ return '<div class="hero"><div class="tag">高二数学　/　等比数列</div><h1>教师首页</h1><div class="row">'+
+ [['学生',people.length],['已归档课堂',people.reduce((a,p)=>a+p.count,0)],['建议回顾',people.filter(p=>p.need!=null).length]].map(([n,v])=>'<div class="datum"><b>'+v+'</b>'+n+'</div>').join('')+'</div></div>'
+}
+function sessions(){return [{history,answers,visited:[...visited],observation,opened},...student.past]}
+function evidence(i){
+ const all=sessions(),rows=[]
+ let attended=0,independent=0
+ for(const t of all){
+  const ids=t.history.filter(j=>bank[j][0]===i)
+  if(t.visited.includes(i))attended++
+  if(ids.some(j=>t.answers[j].good))independent++
+  for(const id of ids.reverse())rows.push({...t.answers[id],id})
+ }
+ const total=rows.length,good=rows.filter(x=>x.good).length,help=rows.filter(x=>x.help).length
+ const wrong=rows.filter(x=>x.choice!==bank[x.id][4]).length
+ const higher=rows.filter(x=>bank[x.id][1]>0)
+ const status=!total?(attended?'已浏览 · 待检测':'待评估'):!rows[0].good?'建议回顾':good<2?'初步通过':'独立通过'
+ return {i,rows,total,good,help,wrong,attended,status,independent,higher}
+}
+function knowledgeCard(i){
+ const e=evidence(i),prev=parentLab[i]
+ return `<div class="entry"><div class="row bar"><b>${labs[i][1]}</b><span class="tag">${e.status}</span></div>
+ <p>课堂浏览 ${e.attended} 次　·　独立首答 ${e.total?e.good+' / '+e.total:'待评估'}　·　使用辅助 ${e.help} 次　·　答错 ${e.wrong} 次</p>
+ <p>进阶与挑战独立正确　${e.higher.length?e.higher.filter(r=>r.good).length+' / '+e.higher.length:'待评估'}<br>跨课表现　${e.independent>1?e.independent+' 节课有独立答对记录':'证据不足'}</p>
+ ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+bank[r.id][2]+'</details>').join('')}
+ <div class="row"><button class="primary" onclick="desk.close();jump(${i})">打开实验</button>
+ ${prev<0?'':'<button class="soft" onclick="courseView(2,'+prev+')">回看前置知识</button>'}
+ <button class="soft" onclick="openDesk('plan');planView(${i})">用此主题备课</button></div></div>`
+}
+function courseView(mode=0,selected=k,date=new Date()){
+ html('#inside',`<div class="row">${['教材目录','授课日历','知识图谱'].map((x,i)=>'<button id="view'+i+'" class="'+(mode===i?'on':'soft')+'" onclick="courseView('+i+','+selected+')">'+x+'</button>').join('')}</div><div id="courseBody"></div>`)
+ if(mode===1)return calendar(date)
+ const item=i=>`<button class="${selected===i?'on':'soft'}" data-lab="${i}">${num(i)}　${labs[i][1]}<br><small>${evidence(i).status}</small></button>`
+ if(mode===0){
+ html('#courseBody','<div class="courseCols"><div>'+chapters.map((ch,c)=>'<details '+(labs[selected][0]===c?'open':'')+'><summary>'+num(c)+'　'+ch+'</summary>'+labs.map((l,i)=>l[0]===c?item(i):'').join('')+'</details>').join('')+'</div>'+knowledgeCard(selected)+'</div>')
+ }else{
+ const path=[selected]
+ while(parentLab[path[0]]>=0)path.unshift(parentLab[path[0]])
+ const children=parentLab.flatMap((p,i)=>p===selected?[i]:[])
+ html('#courseBody','<p>建议学习顺序 · 点任意节点查看依据</p><div class="row">'+path.map(item).join(' → ')+'</div><p>可以接着学习</p><div class="row">'+(children.map(item).join('')||'当前分支已到末端')+'</div>'+knowledgeCard(selected))
+ }
+ desk.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>courseView(mode,+b.dataset.lab))
+}
+function calendar(date){
+ const y=date.getFullYear(),m=date.getMonth(),day=date.getDate(),all=sessions()
+ const matching=n=>all.filter(t=>new Date(t.ended||t.opened).toDateString()===new Date(y,m,n).toDateString())
+ const move=(offset,d=1)=>'courseView(1,k,new Date('+y+','+(m+offset)+','+d+'))'
+ html('#courseBody',`<div class="row bar"><button onclick="${move(-1)}">‹ 上月</button><b>${y} 年 ${m+1} 月</b><button onclick="${move(1)}">下月 ›</button></div>
+ <div class="month">${[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}${Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>'<button class="'+(day===i+1?'on':'')+'" onclick="'+move(0,i+1)+'">'+(i+1)+(matching(i+1).length?' •':'')+'</button>').join('')}</div>
+ <h2>${m+1} 月 ${day} 日</h2>${matching(day).map(t=>'<details><summary>'+stamp(t.ended||t.opened)+(t.ended?' 已归档':' 当前课堂')+'</summary><p>'+safe(t.observation)+'</p>'+stats(t)+'</details>').join('')||'当天没有课堂记录'}`)
+}
+function planView(selected,draft=student.planNote){
+ const order=labs.map((_,i)=>evidence(i)).filter(e=>e.total&&!e.rows[0].good).sort((a,b)=>b.wrong-a.wrong)
+ const i=selected??student.target??order[0]?.i??k,e=evidence(i),prev=parentLab[i],lesson=labs[i]
+ const hasNew=bank.some((q,j)=>q[0]===i&&eligible(j))
+ html('#inside',`<h2>下次课堂 · ${safe(student.name)}</h2>
+ <label>建议主题，可自行调整<select id="planTopic">${labs.map((l,j)=>'<option '+(i===j?'selected':'')+' value="'+j+'">'+l[1]+'</option>').join('')}</select></label>
+ <div class="entry"><b>选择依据</b><p>${e.total?'独立首答 '+e.good+' / '+e.total+'，最近一次'+(e.rows[0].good?'独立正确。':'未独立答对，先检查理解再加题。'):'当前主题还没有答题数据，建议先做口头诊断。'}</p>
+ <small>教师记录　${safe(observation||student.past[0]?.observation||student.weakness||'尚未填写')}</small></div>
+ ${causeSummary(history.length?snapshot():student.past[0]||snapshot())}<ol><li>${prev<0?'先让学生比较相邻两项的比':'先回顾「'+labs[prev][1]+'」'}</li><li>动手验证　${lesson[2]}</li><li>例题　${lesson[6]}</li><li>${hasNew?'用未答过的题目独立检测。':'该知识点没有剩余新题，建议补题或进行口头检测。'}</li></ol>
+ <label>教师调整<textarea id="planNote" maxlength="1200" placeholder="需要特别讲解的步骤、补题要求等">${safe(draft)}</textarea></label>
+ <div class="row"><button id="adopt" class="primary">保存为教学重点</button><button class="soft" onclick="desk.close();jump(${i})">预览讲解</button><span id="saved" role="status"></span></div>`)
+ el('planTopic').onchange=ev=>{planView(+ev.target.value,el('planNote').value)}
+ bind('adopt',()=>{student.target=i;student.planNote=el('planNote').value;if(saveStudent())el('saved').textContent='已保存，智能推荐将优先匹配该知识点。'})
+}
+
+
+</script><script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
+function decodeArchive(raw){
+ const data=JSON.parse(raw)
+ const check=ok=>{if(!ok)throw Error('不支持的备份格式或档案损坏。原档案未修改。')}
+ const str=x=>{check(x==null||typeof x==='string');return x??''}
+ const idx=(x,a)=>Number.isInteger(x)&&x>=0&&x<a.length
+ const arr=(x,fn)=>{check(Array.isArray(x));return x.map(fn)}
+ const time=n=>{check(Number.isFinite(n)&&n>0&&n<8640000000000000);return n}
+ function paths(lines,marks){
+  return arr(lines,l=>{
+   const pts=arr(marks?l.points:l.p,p=>{check(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));return p})
+   if(!marks)return {pen:!!l.pen,p:pts}
+   check(['erase','pen'].includes(l.mode)&&Number.isInteger(l.zone)&&l.zone>=0)
+   return {zone:l.zone,mode:l.mode,points:pts}
+  })
+ }
+ function session(t){
+  check(idx(t.k,labs)&&t.answers&&Array.isArray(t.states)&&t.states.length===labs.length)
+  check(t.current===-1||idx(t.current,bank))
+  check(t.scope===-1||idx(t.scope,chapters))
+  check(t.level===-1||idx(t.level,levels))
+  const answers={},notes={}
+  for(const [id,a] of Object.entries(t.answers)){
+   check(String(+id)===id&&idx(+id,bank))
+   if(a.skip){answers[id]={skip:true};continue}
+   check(idx(a.choice,bank[id][3])&&(a.cause==null||idx(a.cause,causes)))
+   answers[id]={choice:a.choice,help:!!a.help,good:!!a.good&&a.choice===bank[id][4]&&!a.help,cause:a.cause??undefined}
+  }
+  const history=arr(t.history,i=>{check(idx(i,bank)&&answers[i]&&!answers[i].skip);return i})
+  check(new Set(history).size===history.length)
+  for(const [id,lines] of Object.entries(t.notes||{})){
+   check(/^(?:l\d+|q-?\d+|summary)$/.test(id));notes[id]=paths(lines,false)
+  }
+  const states=t.states.map((s,i)=>{
+   check(Number.isFinite(s.v)&&Number.isFinite(s.a)&&s.v>=labs[i][3][1]&&s.v<=labs[i][3][2])
+   return {v:s.v,a:s.a,open:arr(s.open,Boolean)}
+  })
+  return {k:t.k,quiz:!!t.quiz,examOnly:!!t.examOnly,scope:t.scope,level:t.level,current:t.current,answers,history,active:+!!t.active,states,notes,
+   opened:time(t.opened),ended:t.ended?time(t.ended):undefined,observation:str(t.observation),visited:arr(t.visited,i=>{check(idx(i,labs));return i}),
+   marks:arr(t.marks||[],([id,ll])=>{check(idx(id,labs));return [id,paths(ll,true)]})}
+ }
+ check(data.version===1&&data.course==='高二数学·等比数列'&&Array.isArray(data.students))
+ const rows=new Map(data.students.map(p=>[p.id,p]))
+ if(data.current)rows.set(data.current.id,data.current)
+ check(rows.size>0)
+ return [...rows.values()].map(p=>{
+  check(str(p.name).trim()&&[0,1].includes(p.grade)&&(p.target==null||idx(p.target,labs)))
+  const rec={name:p.name,grade:p.grade,target:p.target,session:session(p.session),past:arr(p.past,session)}
+  if(p.grant){
+   const {id,key,ids,examples,review}=p.grant
+   check([id,key].every(v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v))&&Array.isArray(ids)&&ids.every(i=>idx(i,labs)))
+   rec.grant={id,key,ids,examples:!!examples,review:!!review}
+  }
+  for(const f of ['score','goal','progress','weakness','preferences','planNote'])rec[f]=str(p[f])
+  return rec
+ })
+}
+function restoreView(){
+ html('#inside','<h2>恢复本机档案</h2><p>选择数境导出的 JSON。先检查内容，再勾选要恢复的学生。恢复会创建独立副本，不改动现有学生。</p><input id="archiveFile" type="file" accept=".json,application/json" aria-label="选择备份"><div id="restorePreview"></div><p id="restoreStatus" role="status"></p>')
+ const input=el('archiveFile'),box=el('restorePreview'),status=el('restoreStatus')
+ input.onchange=async()=>{
+  box.replaceChildren();status.textContent=''
+  const file=input.files[0];if(!file)return
+  try{
+   if(file.size>32*1024*1024)throw Error('文件超过 32 MB，请核对文件。')
+   const recs=decodeArchive(await file.text())
+   if(file!==input.files[0])return
+   box.innerHTML=recs.map((p,i)=>'<label class="entry check"><input type="checkbox" checked value="'+i+'">'+safe(p.name)+' · 历史课堂 '+p.past.length+' 次 · 当前已答 '+p.session.history.length+' 题</label>').join('')+'<button id="restoreNow" class="primary">恢复所选档案</button>'
+   el('restoreNow').onclick=()=>{
+    const selected=[...box.querySelectorAll(':checked')].map(b=>recs[+b.value])
+    if(!selected.length){status.textContent='请至少选择一名学生。';return}
+    if(!saveStudent())return
+    const keys=[]
+    try{
+     for(const r of selected){
+      const p={...r,id:crypto.randomUUID(),updated:Date.now(),name:r.name+'（恢复）'}
+      const key=prefix+p.id
+      if(localStorage.getItem(key)!==null)throw Error('ID')
+      localStorage.setItem(key,JSON.stringify(p));keys.push(key)
+     }
+     openDesk('list')
+    }catch{
+     for(const key of keys)localStorage.removeItem(key)
+     status.textContent='恢复未完成，已撤回本次写入。请检查浏览器存储空间。'
+    }
+   }
+  }catch{status.textContent='无法读取。请选择有效、非空的数境《等比数列》JSON 备份（32 MB 以内）。现有档案未修改。'}
+ }
+}
+
+</script><script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
+const desk=el('desk'),prefix='shujing.sequence.v1.'
+let student=null,opened=Date.now(),visited=new Set(),observation='',saveTimer
+const safe=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const stamp=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})
+function problemSaving(){
+ el('warning').hidden=false
+ el('warning').textContent='无法保存到本机。请检查浏览器是否允许本地存储以及剩余空间。请勿关闭当前页。'
+}
+function records(){
+ try{return Object.keys(localStorage).filter(key=>key.startsWith(prefix)).map(key=>JSON.parse(localStorage.getItem(key))).sort((a,b)=>b.updated-a.updated)}
+ catch{problemSaving();return []}
+}
+function snapshot(){
+ return {k,quiz,examOnly,scope,level,current,answers,history,active,states,notes,opened,observation,visited:[...visited],
+ marks:[...markPages].map(([id,lines])=>[id,lines.filter(l=>l.mode!=='high')])}
+}
+function saveStudent(){
+ clearTimeout(saveTimer)
+ if(!student)return true
+ try{
+    const stored=localStorage.getItem(prefix+student.id)
+  if(stored&&JSON.parse(stored).updated!==student.updated){
+   el('warning').hidden=false
+   el('warning').textContent='该档案已在其他页面更新，为避免覆盖已暂停保存。请先在教师工作台导出当前课堂，再重新加载。'
+   return false
+  }
+  const previous=student.updated
+  student.session=snapshot();student.updated=Math.max(Date.now(),(previous||0)+1)
+  try{localStorage.setItem(prefix+student.id,JSON.stringify(student))}catch(error){student.updated=previous;throw error}
+  el('warning').hidden=true;return true
+ }catch{problemSaving();return false}
+}
+function queueSave(){
+ if(!student)return
+ clearTimeout(saveTimer);saveTimer=setTimeout(saveStudent,180)
+}
+function switchTo(person,s=person?.session||{}){
+ clearTimeout(saveTimer);stop();detachMarks();line=null;student=person
+ examOnly=!!s.examOnly;k=s.k??0;quiz=!!s.quiz;scope=s.scope??-1;level=s.level??-1;current=s.current??-1
+ history=s.history||[];answers=s.answers||{};active=s.active||0
+ opened=s.opened||Date.now();visited=new Set(s.visited||[]);observation=s.observation||''
+ for(const prop of Object.keys(notes))delete notes[prop]
+ Object.assign(notes,s.notes||{});markPages.clear()
+ for(const [id,lines] of s.marks||[])markPages.set(id,lines)
+ labs.forEach((l,i)=>states[i]=s.states?.[i]||{v:l[3][3],a:50,open:[]})
+ $('aside').hidden=true;el('board').classList.remove('on')
+ chooseMark('move');desk.close()
+ el('teacher').textContent=person?'档案 · '+person.name:'教师首页'
+ render()
+}
+function seenBefore(id){return student?.past.some(t=>t.history.includes(id))}
+const weak=t=>[...new Set([...t.history].reverse().filter(i=>!t.answers[i].good).map(i=>bank[i][0]))]
+function focusScore(lab){
+ if(student?.target===lab&&!history.some(i=>bank[i][0]===lab&&answers[i].good))return -4
+ const prev=student?.past[0]
+ if(!prev||history.some(i=>bank[i][0]===lab&&answers[i].good))return 0
+ return weak(prev).includes(lab)?-2:0
+}
+function openDesk(view='list'){
+ stop();saveStudent()
+ if(!desk.open)desk.showModal()
+ const tabs=[['list','教师首页'],['pool','智能题库'],['map','课程与学情'],['plan','个性备课'],['edit','个人档案'],['report','课堂报告'],['past','历史课堂']]
+ desk.innerHTML=`<div class="row bar"><b>数境　/　${student?safe(student.name):'教师工作台'}</b><button id="closeDesk" class="soft">返回课堂</button></div>
+ <div class="row tabs">${tabs.filter(([v])=>student||v==='list'||v==='pool').map(([v,n])=>'<button id="tab'+v+'" class="'+(view===v?'on':'')+'" onclick="openDesk(\''+v+'\')">'+n+'</button>').join('')}</div><div id="inside"></div>`
+ desk.classList.toggle('wide',['list','map','plan'].includes(view));bind('closeDesk',()=>desk.close());desk.scrollTop=0
+ if(view==='list'){
+  const people=records().map(p=>({id:p.id,name:p.name,grade:p.grade,updated:p.updated,count:p.past.length,k:p.session.k,need:weak(p.session.history.length?p.session:p.past[0]||p.session)[0]}))
+  html('#inside',`${homeStats(people)}<div class="row bar"><h2>我的学生</h2><button id="addStudent" class="primary">＋ 新建档案</button></div>
+  <small>当前课程为高二《等比数列》。建议只填昵称。数据仅在本机此浏览器保存，教师入口未加锁。移动文件或清理浏览器数据前，请先导出备份。</small><div class="row"><button id="exportRecords" class="soft">导出全部档案（JSON）</button><button id="restore" class="soft" onclick="restoreView()">从备份恢复</button></div>
+  ${people.length?'':'<div class="entry">当前为试讲模式，试讲记录不保存。新建档案后，从独立的课堂开始。</div>'}
+  ${people.map((p,i)=>`<div class="entry"><div class="row bar"><b>${safe(p.name)}　<small>${p.grade===0?'初三 · 湘教版':'高二 · 人教A版'}</small></b><button class="primary" data-person="${i}">${student?.id===p.id?'回到课堂':'继续上课'}</button></div><small>等比数列 · ${labs[p.k][1]}　/　已结课 ${p.count} 次　/　${stamp(p.updated)}</small><div class="row"><span class="tag">${p.need==null?"暂无待回顾题目":"建议回顾 · "+labs[p.need][1]}</span><button class="soft" data-view="${i}">查看学情</button></div></div>`).join('')}
+  ${student?'<button id="guest" class="soft">切回试讲</button>':''}`)
+    bind('exportRecords',()=>{
+   const all=records()
+   const content={version:1,course:'高二数学·等比数列',exported:new Date().toISOString(),students:all}
+   if(student)content.current={...student,session:snapshot()}
+   const url=URL.createObjectURL(new Blob([JSON.stringify(content)],{type:'application/json'}))
+   const link=document.createElement('a')
+   link.href=url;link.download='数境-本机档案-'+Date.now()+'.json';link.click()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+  })
+  bind('addStudent',()=>openDesk('new'))
+  desk.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{
+   if(!saveStudent())return
+   const p=JSON.parse(localStorage.getItem(prefix+people[+b.dataset.person].id))
+   if(p.id===student?.id)desk.close();else switchTo(p)
+  })
+  desk.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+   if(!saveStudent())return
+   const id=people[+b.dataset.view].id
+   if(student?.id!==id)switchTo(JSON.parse(localStorage.getItem(prefix+id)))
+   openDesk('map')
+  })
+  if(el('guest'))bind('guest',()=>{if(saveStudent())switchTo(null)})
+ }else if(view==='new'||view==='edit')profileForm(view==='new')
+ else if(view==='report')report()
+ 
+ else if(view==='pool')poolView()
+ else if(view==='map')courseView()
+ else if(view==='plan')planView()
+ else archiveList()
+}
+function profileForm(fresh){
+ const p=fresh?{}:student
+ const field=(key,title,placeholder='')=>'<label>'+title+'<input maxlength="80" id="profile'+key+'" placeholder="'+placeholder+'" value="'+safe(p[key])+'"></label>'
+ html('#inside',`<h2>${fresh?'建立学生档案':'编辑档案'}</h2><form id="profile">
+ <div class="pair">${field('name','学生昵称','必填')}<label>年级与教材<select id="grade"><option disabled>初三 · 湘教版</option><option ${p.grade!==0?'selected':''}>高二 · 人教A版</option></select></label></div>
+ <div class="pair">${field('score','当前成绩','如 85 / 120')}${field('goal','学习目标','如 105 分')}</div>
+ ${field('progress','学校进度')}${field('weakness','薄弱知识与能力')}
+ <label>学习特点与教学偏好<textarea id="preferences" maxlength="1200">${safe(p.preferences)}</textarea></label>
+ <p><small>年级仅记录在档案中，当前示范课程为高二《等比数列》。${fresh?'新建档案不会带入当前页面的笔迹与答题记录。':''}</small></p>
+ <button class="primary" id="storeProfile">${fresh?'保存并进入课堂':'保存修改'}</button></form>`)
+ el('profilename').required=true
+ el('profile').onsubmit=e=>{
+  e.preventDefault()
+  const fields={grade:el('grade').selectedIndex,preferences:el('preferences').value}
+  for(const f of ['name','score','goal','progress','weakness'])fields[f]=el('profile'+f).value.trim()
+  if(!fields.name)return el('profilename').focus()
+  if(fresh){
+   if(!saveStudent())return
+   switchTo({...fields,id:crypto.randomUUID(),past:[]})
+  }else{Object.assign(student,fields);el('teacher').textContent='档案 · '+fields.name;desk.close()}
+  saveStudent()
+ }
+}
+function stats(t){
+ const rows=t.history.map(i=>t.answers[i])
+ const correct=rows.filter(a=>a.good).length
+ return `<div class="row">${[['独立首答正确',correct+' / '+rows.length],['借助提示或回顾',rows.filter(a=>a.help).length],['跳过',Object.values(t.answers).filter(a=>a.skip).length]].map(([name,count])=>'<div class="datum"><b>'+count+'</b>'+name+'</div>').join('')}</div>
+ <p>${levels.map((name,l)=>{const group=t.history.filter(i=>bank[i][1]===l);return name+'　'+(group.length?group.filter(i=>t.answers[i].good).length+' / '+group.length:'待评估')}).join('　 ·　')}</p>
+ <small>按独立首答统计，跳过不计入分母。样本仅反映本节课堂表现。</small>
+ <h2>本节浏览</h2>${t.visited.map(i=>labs[i][1]).join('、')||'暂无'}
+ <h2>下次备课建议</h2>
+ ${weak(t).length?'<p>先用下列实验回顾，再换一道未做过的题独立检测。点击可回到讲解。</p><div class="targets">'+weak(t).map(i=>'<button class="soft" onclick="desk.close();jump('+i+')">'+labs[i][1]+' ↗</button>').join('')+'</div>':rows.length?'本节已答题目均独立答对，下次可安排新情境检测。':'尚无答题记录，暂不判断掌握程度。'}
+ ${causeSummary(t)}<h2>答题依据</h2>${t.history.map(i=>{
+ const a=t.answers[i],q=bank[i]
+ return '<details><summary>'+levels[q[1]]+' · '+(a.good?'独立正确':a.choice===q[4]?'辅助后正确':'答错')+'　'+q[2]+'</summary><p>学生选择　'+q[3][a.choice]+'<br>正确答案　'+q[3][q[4]]+'</p>'+(a.cause==null?'':'<b>'+causes[a.cause]+' · '+advice[a.cause]+'</b><br>')+q[6]+'</details>'
+ }).join('')||'暂无记录'}`
+}
+function report(){
+ const s=snapshot(),last=student.past[0]
+ html('#inside',`<div class="row bar"><h2>本次课堂 · 等比数列</h2><button id="finishClass" class="primary">结课并归档</button></div>
+ <small>${stamp(opened)} 开始　${last?'上节独立正确 '+last.history.filter(i=>last.answers[i].good).length+' / '+last.history.length:''}</small>
+ <label>课堂观察与下次重点<textarea id="observation" maxlength="1500" placeholder="例如：会套公式，但还不能解释为什么要作垂线。">${safe(observation)}</textarea></label>${stats(s)}`)
+ el('observation').oninput=e=>{observation=e.target.value;queueSave()}
+ bind('finishClass',()=>{
+  if(!confirm('将本课记录和板书归档？下节从当前知识点继续，自动排除已答题目。'))return
+  const old=structuredClone(snapshot())
+  student.past.unshift({...old,ended:Date.now()})
+  switchTo(student,{k})
+  if(!saveStudent()){
+   student.past.shift();switchTo(student,old);return
+  }
+  openDesk('past')
+ })
+}
+function archiveList(){
+ html('#inside','<h2>历史课堂</h2>'+(student.past.map((t,j)=>`<details><summary>${stamp(t.ended)}　等比数列 · ${t.history.length} 题</summary><div class="entry"><p>${safe(t.observation)||'无课堂笔记'}</p>${stats(t)}
+ <button class="soft" data-restore="${j}">将本次板书和批注复制到当前课堂</button></div></details>`).join('')||'<p>在课堂报告中选择「结课并归档」，可保留每节课的独立记录。</p>'))
+ desk.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{
+  if(!confirm('将替换当前课堂的板书、批注和实验参数，保留答题数据。继续吗？'))return
+  const t=student.past[+b.dataset.restore]
+  switchTo(student,structuredClone({...snapshot(),states:t.states,notes:t.notes,marks:t.marks,k:t.k,quiz:false}));saveStudent()
+ })
+}
+function trackLesson(){
+ if(!student)return
+ if(!quiz)visited.add(k)
+ queueSave()
+}
+bind('teacher',()=>openDesk(student?'report':'list'))
+for(const event of ['pointerup','click','change','toggle'])document.addEventListener(event,queueSave,true)
+window.addEventListener('pagehide',saveStudent)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent()})
+
+
+desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
+
+
+
+
+</script></html>
+
+
+
+
+
+
+
+
