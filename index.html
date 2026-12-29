@@ -1,0 +1,188 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数境 · 圆 · 自主复习</title><style>*{box-sizing:border-box}
+body{--bg:#f2f5f4;--card:white;--ink:#173243;--mut:#57707c;--green:#057669;--pale:#ddf4ec;--border:#dbe5e4;--orange:#c45523;--grid:#e0ebe8;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Microsoft YaHei",sans-serif}
+.dark{--bg:#10212c;--card:#192f3b;--ink:#e5f4f6;--mut:#b0cad2;--green:#63dbbc;--pale:#164943;--border:#385060;--orange:#ffac71;--grid:#25424c;color-scheme:dark}
+header,footer,.row,nav,strong{display:flex;align-items:center;gap:9px}
+header{padding:12px 3vw;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+strong{font-size:23px;margin-right:1vw}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid transparent;border-radius:12px;background:transparent;padding:6px 14px;min-height:45px;touch-action:manipulation}
+button:hover,select,.soft{border-color:var(--border);background:var(--bg)}
+button:disabled{opacity:.38;cursor:default}
+nav{margin:auto;background:var(--bg);padding:4px;border-radius:15px}
+.on,button.on:hover{background:var(--pale);color:var(--green);font-weight:bold}
+.primary,button.primary:hover{background:#09786a;color:white}
+main,footer{width:min(94%,1420px);margin:20px auto;display:flex;gap:16px}
+article,aside{min-width:0;flex:1}
+aside,.panel,dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:22px;padding:clamp(16px,2vw,32px)}
+aside{position:sticky;top:12px;height:80vh;overflow:hidden;padding:12px}
+canvas,.grid{background:radial-gradient(var(--grid) 1.2px,transparent 1.3px) 0 0/18px 18px}
+canvas{touch-action:none;width:100%;height:calc(100% - 100px)}
+.row{flex-wrap:wrap}
+footer{align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(26px,2.6vw,42px);line-height:1.35;margin:6px 0 16px}
+h2{font-size:25px;line-height:1.55;margin:12px 0}
+small,#crumb{color:var(--mut);font-size:15px}
+.tag{color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.grid{border-radius:16px;position:relative;overflow:hidden}
+.grid svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
+output{color:var(--green);font-size:20px;font-weight:600}
+input{accent-color:var(--green);height:42px;flex:1;min-width:65px}
+summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:bold}
+details{border-top:1px solid var(--border);margin-top:12px}
+p{margin:8px 0 14px}
+.fact{font-size:clamp(21px,1.8vw,30px);font-weight:bold;background:var(--pale);padding:16px;border-radius:14px;margin:14px 0}
+dialog{max-height:88vh;width:min(540px,96vw)}
+dialog::backdrop{background:#12273985}
+section button,.option{text-align:left;display:block;width:100%;margin:7px 0;border-color:var(--border)}
+.option{padding:14px;font-size:20px}
+.quiz{max-width:900px;margin:auto}
+.bad{color:var(--orange)}
+.focus #crumb,.focus strong{display:none}
+main:has(aside:not([hidden])) .split{grid-template-columns:1fr}
+@media(max-width:1000px){#crumb{display:none}button,select{padding:5px 9px}main,footer{width:96%;margin:12px auto}.split{gap:10px}header{padding:8px;gap:4px}}
+@media(max-width:760px){.split{grid-template-columns:1fr}main{flex-direction:column}nav{order:5;width:100%;justify-content:center}aside{position:relative;flex:auto;height:60vh}strong{font-size:18px}body{font-size:16px}#full{margin-left:auto}}
+
+#markBar:not([hidden]){display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 3vw;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:5}
+#markBar button{font-size:16px;padding:5px 12px}
+#markBar i{display:inline-block;background:#347af0;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#markBar [data-tool=high] i{background:#fff526;box-shadow:0 0 5px #ff9800;border:1px solid #ffa000;width:17px;height:4px;border-radius:3px;transform:skew(-15deg)}
+#backMark{border-left:1px solid var(--border)}
+.markZone{position:relative}
+canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:none;pointer-events:none;z-index:1;touch-action:none}
+.marking canvas.markLayer{pointer-events:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.marking .markZone{user-select:none}
+@media(max-width:630px){#markBar button{font-size:14px;padding:3px 6px}#markBar{padding:3px;gap:1px}}
+
+
+#teacher{max-width:9em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#warning{background:#fff2cf;padding:10px;color:#913d0c;text-align:center}
+#desk{width:min(840px,96vw);height:min(780px,94vh);max-height:94vh;overflow:auto}
+#desk .bar{justify-content:space-between}
+#desk .tabs{border-bottom:1px solid var(--border);padding:10px 0;margin-bottom:15px}
+#desk h2{margin-top:16px}
+#desk label{display:block;color:var(--mut);font-size:15px}
+#desk input,#desk textarea,#desk select{display:block;width:100%;padding:8px 12px;font:inherit;font-size:17px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);margin:5px 0 14px}
+#desk textarea{min-height:82px;resize:vertical}
+#desk .pair{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#desk .entry{border:1px solid var(--border);padding:14px;border-radius:14px;margin:12px 0}
+#desk .entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+#desk .entry b{overflow-wrap:anywhere}
+#desk .datum{background:var(--pale);color:var(--green);padding:14px;border-radius:14px;flex:1;min-width:115px}
+#desk .datum b{display:block;font-size:26px}
+#desk .targets button{font-size:16px;margin:4px}
+@media(max-width:1120px){#crumb{display:none}}
+@media(max-width:560px){#desk .pair{display:block}#desk .tabs{gap:0}#desk .tabs button{font-size:15px;padding:4px 7px}}
+#desk.wide{width:min(1140px,97vw);height:94vh}
+#desk .hero{background:linear-gradient(125deg,var(--pale),var(--card));padding:20px;border-radius:20px;margin-top:10px}
+#desk .hero .datum{background:var(--card)}
+#desk .month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;background:var(--bg);padding:10px;border-radius:14px}
+#desk .month button{padding:2px;min-width:0}
+#desk .courseCols{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:20px}
+#desk .courseCols button[data-lab]{display:block;width:100%;text-align:left;margin:5px 0}
+#courseBody{margin-top:14px}
+#desk li{padding:6px 0}
+@media(max-width:750px){#desk .courseCols{display:block}#desk .month{padding:2px;gap:0}}
+.coach{margin:16px 0;padding:14px;border-radius:16px;background:var(--bg)}
+.coach .row{margin:12px 0}
+#desk .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#poolList a,.quiz a{color:var(--green)}
+@media(max-width:680px){#desk .filters{grid-template-columns:1fr 1fr}}
+.diagram{display:block;width:min(100%,340px);height:196px;margin:8px auto}
+#hnOnly.on{outline:1px solid var(--green)}
+#desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
+#desk .check input{flex:none;margin:0;width:23px;height:23px}
+header select{max-width:100%}.panel{margin-bottom:12px}</style><header><strong>数境</strong><select aria-label="切换知识点"></select></header><main><article></article></main><script>const rad=Math.PI/180,fmt=x=>+x.toFixed(2),C='var(--green)',H='var(--orange)',I='var(--ink)',B='#518edf',xy=(a,r=120)=>[Math.sin(a*rad)*r,-Math.cos(a*rad)*r];function triangle(h){
+ const offset=h?(9-h*h)/(2*h):0
+ const s=Math.min(32,112/(Math.hypot(3,offset)+offset))
+ return {s,cy:50+offset*s,top:50-h*s}
+};function figure(k,v,a){
+ let g='',read='',O=[0,0],R=120
+ function line(p,q,c=I,d='',w=2.6){g+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+ function circle(p=O,r=R,c=C,f='none'){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+c+'" fill="'+f+'" stroke-width="2.5"/>'}
+ function dot(p,t,c=I,x=10,y=20){circle(p,4,c,c);if(t)g+='<text x="'+(p[0]+x)+'" y="'+(p[1]+y)+'" fill="'+c+'" font-size="18" font-weight="600">'+t+'</text>'}
+ function arc(start,n,r=R,shade=false,c=H){
+ if(n<=0)return
+ if(n===360){circle(O,r,c,shade?'var(--pale)':'none');return}
+ g+='<path d="M'+xy(start,r)+' A'+r+' '+r+' 0 '+(n>180?1:0)+' 1 '+xy(start+n,r)+(shade?' L0 0 Z':'')+'" fill="'+(shade?'var(--pale)':'none')+'" stroke="'+c+'" stroke-width="4"/>'
+ }
+ if(k!==6&&k!==0)circle(O,R,C,'var(--pale)')
+ if(k===0){g+='<circle r=\u0022120\u0022 stroke=\u0022var(--border)\u0022 stroke-dasharray=\u00224 6\u0022 fill=\u0022none\u0022/>';arc(0,v);line(O,xy(v));dot(xy(v),'P',H,xy(v,24)[0]-6,xy(v,24)[1]+6);read='绳长 5　·　已转 '+v+'°'}
+ if(k===1){let p=xy(a,v*24);line(O,xy(-60),C,'6 4');line(O,p,H);dot(p,'P',H,p[0]<0?-21:9,p[1]<0?-7:21);read='OP = '+v+'　·　'+(v===5?'圆上':v<5?'圆内':'圆外')}
+ if([2,4,5].includes(k)){
+ let n=k===5?110:v,p=xy(-n/2),q=xy(n/2)
+ arc(-n/2,n);line(O,p,C);line(O,q,C);arc(-n/2,n,26,false,C)
+ if(k===5){let z=xy(v);line(z,p,B);line(z,q,B);dot(z,'P',H,xy(v,23)[0]-6,xy(v,23)[1]+6);read='∠AOB = 110°　·　∠APB = 55°'}
+ else{line(p,q,B);if(k===4)line(p,q,C,'4 4',1.2);read='∠AOB = '+n+'°　·　弦长 '+fmt(10*Math.sin(n*rad/2))+' （r = 5）'}
+ dot(p,'A',I,-21,-8);dot(q,'B',I,8,-8)
+ }
+ if(k===3){
+ let t=Math.cos(v*rad),p=[-96,-72],q=[96*t,-72]
+ line([0,-144],[0,144],I,'6 4');line(p,[96,-72],B);line(O,p)
+ g+='<path d="M0 -120 A120 120 0 0 1 0 120Z" fill="#feab5366" stroke="'+H+'" stroke-width="2" transform="scale('+t+' 1)"/>'
+ line([0,-72],q,H);dot([0,-72],'M',I,6,22);dot(p,'A',I,-20,-6);dot(q,'B′',H,5,-10);read=v===180?'完全重合　·　AM = BM':'对折 '+v+'°　·　橙色为翻折的半圆'
+ }
+ if(k===6){
+ let {s,cy,top}=triangle(v)
+ O=[0,cy];let b=50,p=[-3*s,b],q=[3*s,b],z=[0,top]
+ if(v)circle(O,Math.hypot(3*s,b-cy))
+ line(p,q);line(p,z);line(z,q);line([0,-170],[0,176],B,'6 4')
+ const m=[-1.5*s,b-v*s/2]
+ line([m[0]-v*80,m[1]-240],[m[0]+v*80,m[1]+240],H,'5 4')
+ dot(p,'A',I,-22,12);dot(q,'B');dot(z,'C',I,10,-9)
+ read=v?'外接圆半径 '+fmt((9+v*v)/(2*v))+'　·　AB = 6':'三点共线　·　不存在外接圆'
+ }
+ if(k===7){
+ let y=-24*v;line([-200,y],[200,y],H);line(O,[0,y],I,'4 3')
+ if(v<=5)for(let t of [-1,1])dot([t*Math.sqrt(Math.max(0,R*R-y*y)),y],'',H)
+ read='r = 5　·　'+(v<5?'相交，两个交点':v===5?'相切，一个交点':'相离，没有交点')
+ }
+ if(k===8){
+ let t=[0,-R],z=l=>[l*Math.sin(v*rad),-R+l*Math.cos(v*rad)]
+ line(O,t);line(z(-230),z(350),H);dot(t,'T',I,-20,-8)
+ if(v<90)dot(z(240*Math.cos(v*rad)),'',H)
+ else g+='<path d="M0 -106 H14 V-120" stroke="'+I+'" fill="none" stroke-width="2"/>'
+ read=v===90?'OT ⊥ 直线　·　相切':'∠'+ ' = '+v+'°　·　相交'
+ }
+ if(k===9||k===10){
+ circle(O,R,C,'var(--card)');arc(0,v,R,k===10);line(O,xy(0));line(O,xy(v));dot(xy(v),'',H)
+ read=k===9?'弧长 ≈ '+fmt(v*Math.PI/30)+' m':'面积 ≈ '+fmt(v*Math.PI/10)+' cm²　·　弧长 ≈ '+fmt(v*Math.PI/30)+' cm'
+ }
+ if(k===11){
+ let n=360/v
+ for(let j=0;j<v;j++){let p=xy(j*n);line(O,p,C,'3 4',1);line(p,xy((j+1)*n),B);circle(p,2,B,B)}
+ line(O,xy(0),H);line(O,xy(n),H);arc(0,n,36);read='中心角 ≈ '+fmt(n)+'°　·　内角 ≈ '+fmt(180-n)+'°'
+ }
+ if(k!==6||v)dot(O,'O',I,-22,20)
+ return [g,read]
+};(function studentApp(pages){
+ const main=document.querySelector('article'),list=document.querySelector('select')
+ let animation,step=0
+ for(const p of pages)list.add(new Option(p.title,p.id))
+ function display(){
+  clearInterval(animation)
+  const page=pages[list.selectedIndex],{id,title,question,range,rule,example,review}=page
+  const [name,min,max,initial,delta=1]=range
+  main.innerHTML='<small>初三数学　/　圆　·　自主复习</small><h1>'+title+'</h1><div class="split"><div class="panel"><div class="grid"><svg viewBox="-216 -190 432 380"></svg></div><output></output><div class="row"><label>'+name+'</label><input type="range" min="'+min+'" max="'+max+'" value="'+initial+'" step="'+delta+'"></div><button class="primary" id="run">▶ 演示</button> <button id="reset">重置</button></div><div class="panel"><h2>'+question+'</h2><div class="fact">'+rule[0]+'</div><p>'+rule[1]+'</p>'+
+   (example?'<details><summary>例题 · 先独立思考</summary><h2>'+example[0]+'</h2><p>'+example[1]+'</p><details><summary>讲解与辨析</summary>'+example[2]+'<p>'+example[3]+'</p></details></details>':'')+'</div></div>'+
+   review.map(q=>'<div class="panel"><small>课堂错题回顾</small><h2>'+q.prompt+'</h2>'+q.diagram+q.options.map((o,i)=>'<p>'+'ABC'[i]+'　'+o+'</p>').join('')+'<details><summary>核对思路</summary>'+q.solution+'</details></div>').join('')
+  const input=main.querySelector('input'),play=document.getElementById('run')
+  function draw(){
+   const [svg,caption]=figure(id,+input.value,50)
+   main.querySelector('svg').innerHTML=svg;main.querySelector('output').textContent=caption
+  }
+  function pause(){clearInterval(animation);animation=null;play.textContent='▶ 演示'}
+  input.oninput=()=>{pause();draw()}
+  document.getElementById('reset').onclick=()=>{pause();input.value=initial;draw()}
+  play.onclick=()=>{
+   if(animation)return pause()
+   const start=performance.now(),from=+input.value===max?min:+input.value
+   play.textContent='暂停'
+   animation=setInterval(()=>{
+    input.value=from+(max-min)*(performance.now()-start)/5500
+    draw();if(+input.value>=max)pause()
+   },40)
+  }
+  pause();draw();scrollTo(0,0)
+ }
+ list.onchange=display;display()
+})([{"id":0,"title":"一根绳，怎样画出圆？","question":"把绳的一端固定在 O，另一端系上粉笔。拉紧后绕一圈，什么在变，什么不变？","range":["转过角度",0,360,122],"rule":["定点 O 决定位置，定长 r 决定大小。","平面内，到 O 的距离等于 r（r > 0）的所有点组成圆。轨迹只有边界。"],"example":["绳长 2 m，固定端向右移 1 m，再画出的圆有什么变化？","分别找出变了的量和不变的量。","圆心右移 1 m，半径仍是 2 m。两个圆大小相同，位置不同。","绳子松弛时，粉笔到 O 的距离可能小于绳长。"],"review":[]}])</script></html>
