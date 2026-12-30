@@ -2726,7 +2726,7 @@ function refresh(id){
  get('List').value=id
 }
 btn.onclick=()=>{
- speed.value='fast';get('Health').textContent='正在检查云端连接…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/health',{signal:AbortSignal.timeout(8000)}).then(r=>r.text()).then(t=>get('Health').textContent=t==='ready'?'已连接教师服务，生成时验证口令。':'模型待配置，素材库仍可使用。').catch(()=>get('Health').textContent='云端连接失败，可切换至素材库。');topic=document.title+' · '+labs[k][1]
+ speed.value='fast';get('Health').textContent='正在检查云端连接…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/health',{signal:AbortSignal.timeout?.(12000)}).then(r=>r.text()).then(t=>get('Health').textContent=t==='ready'?'已连接教师服务，生成时验证口令。':'模型待配置，素材库仍可使用。').catch(()=>get('Health').textContent='云端连接失败，可切换至素材库。');topic=document.title+' · '+labs[k][1]
  get('Title').textContent=topic
  key='od-v1:'+location.pathname+':'+k
  lib=JSON.parse(localStorage.getItem(key)||'{"items":[],"active":-1}')
@@ -2782,12 +2782,13 @@ let controller
 get('Cancel').onclick=()=>controller?.abort()
 get('Go').onclick=async()=>{
  const prompt=get('Text').value.trim(),tier=speed.value,fast=tier==='offline'
- if(!fast&&!get('Pass').value)return msg('请填写教师口令，或选择免口令素材库')
+ if(!fast&&!/^[!-~]+$/.test(get('Pass').value.trim()))return msg('请填写英文、数字或符号组成的教师口令，勿含空格');if(!fast&&!get('Pass').value)return msg('请填写教师口令，或选择免口令素材库')
  if(!fast&&!prompt)return msg('请写下教学需求')
  if(!fast&&!live)return msg('请关闭旧服务，重新运行启动AI.cmd 后刷新，以启用流式进度和取消。')
  const [,,question,,fact,explain,problem,hint,solution,trap]=labs[k]
  const data={index:k,kind:get('Mode').selectedIndex,question:prompt||question,fact,explain,problem,hint,solution,trap}
  const ctl=controller=new AbortController(),start=performance.now()
+ let stage='发送请求'
  let phase=fast?'组装本节实验':'发送请求',chars=0
  const time=()=>((performance.now()-start)/1000).toFixed(1)+' 秒'
  const tick=()=>msg(phase+' · '+time()+(chars?' · 已接收 '+chars+' 字符':''))
@@ -2798,27 +2799,51 @@ get('Go').onclick=async()=>{
  let result
  if(!fast){
  const body=JSON.stringify({topic,mode:get('Mode').value,prompt,previous:get('Edit').checked?draft:'',speed:tier})
- const r=await fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{Authorization:'Bearer '+get('Pass').value,'Content-Type':'application/json',Accept:'application/x-ndjson'},body,signal:ctl.signal})
+ const r=await fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{Authorization:'Bearer '+get('Pass').value.trim(),'Content-Type':'application/json',Accept:'application/x-ndjson'},body,signal:ctl.signal})
  if(!r.ok){const reason=await r.text();return msg(r.status===503?'云端模型尚未配置。可选择素材库继续上课。':reason.slice(0,120))}
+ stage='接收回复'
+ async function* chunks(){
+ if(!r.body?.getReader||typeof TextDecoder==='undefined'){yield await r.text();return}
+ const reader=r.body.getReader(),decoder=new TextDecoder()
+ try{
+ while(true){
+ const {value,done}=await reader.read()
+ if(done){yield decoder.decode();break}
+ yield decoder.decode(value,{stream:true})
+ }
+ }finally{reader.releaseLock()}
+ }
  let buf=''
- for await(const part of r.body.pipeThrough(new TextDecoderStream())){
+ outer:for await(const part of chunks()){
  const lines=(buf+part).split('\n');buf=lines.pop()
  for(const line of lines){
+ if(!line.trim())continue
  const e=JSON.parse(line)
  if(e.error)return msg(e.error)
  if(e.phase)phase=e.phase
  if(e.chars)chars=e.chars
- if(e.result)result=e.result
+ if(e.result){result=e.result;break outer}
  tick()
  }
  }
- if(!result)return msg('未收到完整内容，请重试')
+ if(!result&&buf.trim()){
+ const e=JSON.parse(buf)
+ if(e.error)return msg(e.error)
+ result=e.result
  }
- ctl.signal.throwIfAborted()
+ if(!result)return msg('回复提前结束 · '+phase+' · 已接收 '+chars+' 字符')
+ stage='解析课件'
+ }
+ if(ctl.signal.aborted)return msg('已取消')
+ stage='打开预览'
  preview(!fast?result:'OD1:'+JSON.stringify(data))
  if(matchMedia('(max-width:900px),(max-height:620px)').matches)d.querySelector('.viewOD').scrollIntoView({block:'start'})
  msg('预览完成 · '+time()+'，请核对后保存')
- }catch(err){msg(ctl.signal.aborted?'已取消 · '+time():'无法连接云端。可选择素材库继续上课。')}
+ }catch(err){
+ if(ctl.signal.aborted)return msg('已取消 · '+time())
+ const issue=err.name==='SyntaxError'?'回复格式不完整':stage==='发送请求'?'未收到服务器响应':stage==='接收回复'?'回复传输中断':'课件显示失败'
+ if(stage==='发送请求'||stage==='接收回复'){get('Health').textContent='正在检测传输…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{'Content-Type':'application/json','X-Classroom-Test':'stream'},body:'{}',signal:AbortSignal.timeout?.(10000)}).then(r=>r.text()).then(s=>get('Health').textContent=s.includes('传输正常')?'当前传输正常，未自动重发生成请求。':'测试请求未通过，请稍后再试。').catch(()=>get('Health').textContent='传输测试失败，请切换网络。')}msg(issue+' · '+phase+' · '+time()+' · '+chars+' 字符 · '+err.name)
+ }
  finally{
  clearInterval(timer);controller=null;lock(false);syncSpeed()
  get('Save').disabled=get('Show').disabled=!draft
