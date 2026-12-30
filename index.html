@@ -2627,7 +2627,7 @@ desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
 #od :is(select,textarea,#odGo){display:block;width:100%}
 #od textarea{resize:vertical;min-height:108px;line-height:1.65}
 #od select{appearance:auto;white-space:nowrap;text-overflow:ellipsis}
-#od input{appearance:auto;width:18px;height:18px;accent-color:#007968;margin:0}
+#od #odPass{appearance:auto;min-height:44px;font:inherit;color:#103a38;background:white}#od input{appearance:auto;width:18px;height:18px;accent-color:#007968;margin:0}
 #od #odGo,#od #odShow{background:#007968;color:white;border-color:#007968}
 #od :disabled{opacity:.5;cursor:default}
 #od small{display:block;font-size:13px;color:#526e68;line-height:1.65}
@@ -2665,8 +2665,8 @@ desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
 <div class="rowOD barOD"><b class="brandOD">✦ AI 创作中心</b><span id="odTitle"></span><button id="odClose">返回课堂</button></div>
 <div class="deskOD">
 <div class="panelOD formOD">
-<label for="odSpeed">生成模式</label>
-<select id="odSpeed"><option value="fast">极速 · 本节实验</option><option value="standard">标准 · 仅本机教师端</option><option value="fine">精细 · 仅本机教师端</option></select>
+<small id="odHealth" role="status"></small><label for="odPass">教师口令</label><input type="password" id="odPass" autocomplete="off" placeholder="输入教师口令，不是 API Key" style="width:100%;height:42px;border:1px solid #aaccc6;border-radius:10px;padding:8px;font-size:16px"><label for="odSpeed">生成模式</label>
+<select id="odSpeed"><option value="fast">极速 · AI 微型实验</option><option value="standard">标准 · AI 互动动画</option><option value="fine">精细 · AI 完整课件</option><option value="offline">素材库 · 本节实验（免口令）</option></select>
 <small id="odSpeedNote"></small>
 <label for="odMode">01　想做什么？</label>
 <select id="odMode"><option>实时课堂演示</option><option>整节备课</option><option>视觉与动画设计</option><option>针对易错点讲解</option></select>
@@ -2709,7 +2709,7 @@ function guide(){
  const [help,example]=modes[get('Mode').selectedIndex]
  get('Help').textContent=help
  get('Text').placeholder=example
- get('Example').onclick=()=>{const t=get('Text');if(speed.value==='fast'){t.value=labs[k][2];return}t.value=(t.value?t.value+'\n':'')+example;t.focus()}
+ get('Example').onclick=()=>{const t=get('Text');if(speed.value==='offline'){t.value=labs[k][2];return}t.value=(t.value?t.value+'\n':'')+example;t.focus()}
 }
 guide();get('Mode').onchange=guide
 function preview(s){
@@ -2726,7 +2726,7 @@ function refresh(id){
  get('List').value=id
 }
 btn.onclick=()=>{
- speed.value='fast';topic=document.title+' · '+labs[k][1]
+ speed.value='fast';get('Health').textContent='正在检查云端连接…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/health',{signal:AbortSignal.timeout(8000)}).then(r=>r.text()).then(t=>get('Health').textContent=t==='ready'?'已连接教师服务，生成时验证口令。':'模型待配置，素材库仍可使用。').catch(()=>get('Health').textContent='云端连接失败，可切换至素材库。');topic=document.title+' · '+labs[k][1]
  get('Title').textContent=topic
  key='od-v1:'+location.pathname+':'+k
  lib=JSON.parse(localStorage.getItem(key)||'{"items":[],"active":-1}')
@@ -2734,7 +2734,7 @@ btn.onclick=()=>{
  d.showModal();refresh(id);preview(lib.items[id]?.html||'');msg('');get('Text').value='';d.querySelector('.deskOD').scrollTop=0
 }
 get('Close').onclick=()=>d.close()
-d.onclose=()=>{d.classList.remove('present');get('Show').textContent='课堂展示';frame.srcdoc='';controller?.abort()}
+d.onclose=()=>{get('Pass').value='';d.classList.remove('present');get('Show').textContent='课堂展示';frame.srcdoc='';controller?.abort()}
 get('Show').onclick=()=>{if(draft)get('Show').textContent=d.classList.toggle('present')?'退出展示':'课堂展示'}
 get('List').onchange=e=>preview(lib.items[e.target.value].html)
 function persist(next,id){
@@ -2751,14 +2751,14 @@ get('Use').onclick=()=>{
  if(id<0)return msg('请先保存版本')
  preview(lib.items[id].html);persist({...lib,active:id},id)
 }
-const speed=get('Speed'),live=!!document.querySelector('meta[name="od-stream"]')
+const speed=get('Speed'),live=true
 function syncSpeed(){
- const fast=speed.value==='fast'
- get('SpeedNote').textContent=fast?'直接使用本节实验和例题。输入的文字作为课堂提问显示，不调用 AI。':speed.value==='standard'?'AI 编写讲解和例题，配合本节现有实验。':'AI 按要求编写完整互动网页，可设计全新动画，用时更长。'
+ const fast=speed.value==='offline'
+ get('SpeedNote').textContent=fast?'直接使用本节实验和例题。输入的文字作为课堂提问显示，不调用 AI。':speed.value==='standard'?'AI 根据你的要求设计交互动画、观察提示和例题。':speed.value==='fast'?'AI 生成简短的交互实验，适合课堂即时提问。':'AI 按要求编写完整互动网页，可设计全新动画，用时更长。'
  get('Go').textContent=fast?'立即生成本节演示':'生成预览'
  get('Edit').disabled=fast||!draft
  if(fast)get('Edit').checked=false
- get('Privacy').hidden=true; if(!fast)get('SpeedNote').textContent='此模式需要在电脑上运行启动AI.cmd，公网版请选择极速模式。'
+ get('Privacy').hidden=fast;get('Pass').disabled=fast
  get('Text').placeholder=fast?'可留空，或写一句给学生的提问':modes[get('Mode').selectedIndex][1]
 }
 speed.onchange=syncSpeed
@@ -2781,9 +2781,10 @@ function template(data){
 let controller
 get('Cancel').onclick=()=>controller?.abort()
 get('Go').onclick=async()=>{
- const prompt=get('Text').value.trim(),tier=speed.value,fast=tier==='fast'
+ const prompt=get('Text').value.trim(),tier=speed.value,fast=tier==='offline'
+ if(!fast&&!get('Pass').value)return msg('请填写教师口令，或选择免口令素材库')
  if(!fast&&!prompt)return msg('请写下教学需求')
- if(!fast&&!live)return msg('公网版支持极速模式。标准和精细模式请在电脑上启动 AI 教师端。')
+ if(!fast&&!live)return msg('请关闭旧服务，重新运行启动AI.cmd 后刷新，以启用流式进度和取消。')
  const [,,question,,fact,explain,problem,hint,solution,trap]=labs[k]
  const data={index:k,kind:get('Mode').selectedIndex,question:prompt||question,fact,explain,problem,hint,solution,trap}
  const ctl=controller=new AbortController(),start=performance.now()
@@ -2795,11 +2796,29 @@ get('Go').onclick=async()=>{
  lock(true);tick()
  try{
  let result
+ if(!fast){
+ const body=JSON.stringify({topic,mode:get('Mode').value,prompt,previous:get('Edit').checked?draft:'',speed:tier})
+ const r=await fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{Authorization:'Bearer '+get('Pass').value,'Content-Type':'application/json',Accept:'application/x-ndjson'},body,signal:ctl.signal})
+ if(!r.ok){const reason=await r.text();return msg(r.status===503?'云端模型尚未配置。可选择素材库继续上课。':reason.slice(0,120))}
+ let buf=''
+ for await(const part of r.body.pipeThrough(new TextDecoderStream())){
+ const lines=(buf+part).split('\n');buf=lines.pop()
+ for(const line of lines){
+ const e=JSON.parse(line)
+ if(e.error)return msg(e.error)
+ if(e.phase)phase=e.phase
+ if(e.chars)chars=e.chars
+ if(e.result)result=e.result
+ tick()
+ }
+ }
+ if(!result)return msg('未收到完整内容，请重试')
+ }
  ctl.signal.throwIfAborted()
- preview(tier==='fine'?result:'OD1:'+JSON.stringify(data))
+ preview(!fast?result:'OD1:'+JSON.stringify(data))
  if(matchMedia('(max-width:900px),(max-height:620px)').matches)d.querySelector('.viewOD').scrollIntoView({block:'start'})
  msg('预览完成 · '+time()+'，请核对后保存')
- }catch(err){msg(ctl.signal.aborted?'已取消 · '+time():'生成失败，请检查教师服务或切换模式')}
+ }catch(err){msg(ctl.signal.aborted?'已取消 · '+time():'无法连接云端。可选择素材库继续上课。')}
  finally{
  clearInterval(timer);controller=null;lock(false);syncSpeed()
  get('Save').disabled=get('Show').disabled=!draft
