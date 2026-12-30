@@ -2532,4 +2532,202 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent
 
 desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
 </script>
-</body></html>
+<!--publicStudio--><style>
+#od{position:fixed;inset:0;margin:auto;width:min(1440px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:20px;background:#f3f7f6;color:#183936;font:15px/1.5 "Microsoft YaHei",sans-serif;box-shadow:0 22px 80px #09292545;color-scheme:light;overflow:hidden}
+#od::backdrop{background:#06252299;backdrop-filter:blur(4px)}
+#od[open]{display:flex;flex-direction:column}
+#od *{box-sizing:border-box;min-width:0}
+#od .rowOD{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#od .barOD{padding:14px 22px;background:white;border-bottom:1px solid #dae6e2;flex:none}
+#od .brandOD{font-size:20px;color:#006d60}
+#od #odClose{margin-left:auto}
+#od .deskOD{display:grid;grid-template-columns:clamp(330px,31%,420px) minmax(0,1fr);gap:16px;padding:16px;overflow:auto;flex:1;align-items:start}
+#od .panelOD{border:1px solid #d9e5e1;background:white;padding:18px;border-radius:16px}
+#od .panelOD>*+*{margin-top:12px}
+#od :is(button,a,select,textarea){position:static;display:inline-block;max-width:100%;height:auto;min-height:40px;white-space:normal;padding:9px 13px;border:1px solid #c8dad6;border-radius:10px;background:white;color:#164942;font:inherit;line-height:1.4;text-decoration:none;box-shadow:none}
+#od :is(button,a){cursor:pointer;font-weight:600}
+#od :is(button,a):hover{background:#edf8f5}
+#od :is(select,textarea,#odGo){display:block;width:100%}
+#od textarea{resize:vertical;min-height:108px;line-height:1.65}
+#od select{appearance:auto;white-space:nowrap;text-overflow:ellipsis}
+#od input{appearance:auto;width:18px;height:18px;accent-color:#007968;margin:0}
+#od #odGo,#od #odShow{background:#007968;color:white;border-color:#007968}
+#od :disabled{opacity:.5;cursor:default}
+#od small{display:block;font-size:13px;color:#526e68;line-height:1.65}
+#od label{font-weight:600}
+#od .noteOD{background:#edf8f5;padding:13px;border-radius:12px;color:#135a50}
+#od .noteOD button{padding:4px 0;min-height:32px;border:0;background:none;color:#007568;font-size:14px}
+#od #odMsg{color:#006b5e;font-weight:bold}
+#od .viewOD{display:flex;flex-direction:column;position:sticky;top:0;min-height:390px;height:calc(94dvh - 111px)}
+#od .viewOD .rowOD b{margin-right:auto;font-size:18px}
+#od iframe,#od .emptyOD{display:block;height:100%;border:1px solid #dceae5;border-radius:12px;width:100%;flex:1 1 0px;min-height:0}
+#od .emptyOD{overflow:auto;background:radial-gradient(#d5e6e2 1px,transparent 1px) 0 0/19px 19px,#f5faf9;display:flex;padding:20px}
+#od .guideOD{margin:auto;max-width:490px;padding:24px;border-radius:16px;background:white;box-shadow:0 8px 30px #1442340d}
+#od .guideOD b{font-size:20px;color:#09665a}
+#od .guideOD div{margin-top:14px}
+#od .guideOD strong{display:block;color:#006e60}
+#od [hidden],#od.present :is(.barOD,.formOD,.viewOD .rowOD>*:not(#odShow),.viewOD small,.viewOD .rowOD:last-of-type,.viewOD label){display:none}
+#od.present .deskOD,#od.present .viewOD{display:flex;width:100%;height:100%;padding:0;border:none;min-height:0}
+#od.present .viewOD .rowOD:first-child{display:flex;position:absolute;bottom:12px;right:12px}
+#od.present iframe{margin:0}
+#od.present{width:100vw;height:100dvh;border-radius:0}
+@media(max-width:900px),(max-height:620px){
+#od .deskOD{display:block;padding:10px}
+#od .viewOD{position:relative;height:auto;min-height:0;margin-top:12px}
+#od iframe,#od .emptyOD{flex:none;height:54dvh}
+#od.present iframe{height:100%}
+#od.present .viewOD{margin:0}
+#od .barOD{padding:9px 12px}
+#od #odTitle{order:3;width:100%;font-size:13px}
+#od .panelOD{padding:13px}
+#od .guideOD{padding:14px}
+#od .emptyOD{padding:8px}
+}
+</style>
+<dialog id="od" aria-label="AI 创作中心">
+<div class="rowOD barOD"><b class="brandOD">✦ AI 创作中心</b><span id="odTitle"></span><button id="odClose">返回课堂</button></div>
+<div class="deskOD">
+<div class="panelOD formOD">
+<label for="odSpeed">生成模式</label>
+<select id="odSpeed"><option value="fast">极速 · 本节实验</option><option value="standard">标准 · 仅本机教师端</option><option value="fine">精细 · 仅本机教师端</option></select>
+<small id="odSpeedNote"></small>
+<label for="odMode">01　想做什么？</label>
+<select id="odMode"><option>实时课堂演示</option><option>整节备课</option><option>视觉与动画设计</option><option>针对易错点讲解</option></select>
+<div class="noteOD"><div id="odHelp"></div><button id="odExample">填入示例 ↓</button></div>
+<label style="display:block" for="odText">02　描述教学需求</label>
+<textarea rows="4" id="odText" maxlength="1600"></textarea>
+<label class="rowOD"><input id="odEdit" type="checkbox">基于当前预览继续修改</label>
+<button id="odGo">生成预览</button>
+<progress id="odProgress" hidden style="width:100%;accent-color:#007968"></progress><button hidden id="odCancel">取消生成</button><small id="odMsg" role="status"></small>
+<small id="odPrivacy">课题、需求和勾选的旧稿会发送给 OpenDesign，可能消耗额度。请勿填写学生身份信息。</small>
+<div class="rowOD"><b>切换课程</b><a href="../">圆</a><a href="../sequence/">等比数列</a><a href="../derivative/">导数</a></div>
+</div>
+<div class="panelOD viewOD">
+<div class="rowOD"><b>课件预览</b><button id="odSave">保存新版本</button><button id="odShow">课堂展示</button></div>
+<div class="emptyOD" id="odEmpty"><div class="guideOD"><b>从一个课堂问题开始</b>
+<div><strong>① 选功能，写需求</strong>可以直接填入示例，再补充想让学生观察的变化。</div>
+<div><strong>② 生成后在这里试一试</strong>拖动图形、点击按钮，核对公式和答案。想改细节时勾选“基于当前预览继续修改”。</div>
+<div><strong>③ 展示或保存</strong>“课堂展示”会隐藏编辑区。“保存新版本”会保留旧稿，方便下次接着用。</div></div></div>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="隔离课件预览"></iframe>
+<label for="odList">本节素材库</label>
+<div class="rowOD"><select style="flex:1 1 160px" id="odList" aria-label="本节素材库"></select><button id="odUse">设为默认版本</button></div>
+<small>选择版本即可预览。设为默认后，下次进入本节自动打开 ★ 版本。仅保存在当前浏览器。</small>
+</div></div></dialog>
+<script>
+;(()=>{
+const get=id=>document.getElementById('od'+id),d=get('');let frame=d.querySelector('iframe')
+const btn=document.createElement('button')
+btn.textContent='✦ AI 创作'
+document.getElementById('menu').after(btn)
+let draft='',key='',lib,topic
+const msg=s=>get('Msg').textContent=s
+
+const modes=[
+ ['用一个可操作的图形展示变化，适合课堂上先猜想、再验证。','用滑块改变一个关键量，实时标出数值。先让学生猜结果，点击再揭晓。'],
+ ['生成一节课的引入、知识点、例题和分层练习，适合课前备课。','从生活情境引入，配一个动画和一道分步例题，再给出基础、进阶、挑战各一道原创题和解析。'],
+ ['把抽象过程拆成动画，用颜色区分对应的公式与图形。','把推导拆成三帧，支持上一步、下一步和重播。用橙色标出变化量。'],
+ ['针对你描述的错误，给出反例和纠错练习。不会自动读取学生档案。','展示一个容易混淆的错误解法，让学生找出第一处错误。逐步提示，再用一道不同的题验证。']
+]
+function guide(){
+ const [help,example]=modes[get('Mode').selectedIndex]
+ get('Help').textContent=help
+ get('Text').placeholder=example
+ get('Example').onclick=()=>{const t=get('Text');if(speed.value==='fast'){t.value=labs[k][2];return}t.value=(t.value?t.value+'\n':'')+example;t.focus()}
+}
+guide();get('Mode').onchange=guide
+function preview(s){
+ frame.style.position=s?'static':'absolute';frame.style.opacity=s?'1':'0';frame.style.pointerEvents=s?'auto':'none';frame.style.width=s?'100%':'1px';frame.style.height=s?'':'1px';frame.tabIndex=s?0:-1;get('Empty').hidden=!!s
+ for(const id of ['Save','Show','Edit'])get(id).disabled=!s
+ draft=s;syncSpeed();if(s.startsWith('OD1:'))s=template(JSON.parse(s.slice(4)));get('Edit').checked=false
+ const old=frame;frame=old.cloneNode(false);frame.removeAttribute('srcdoc');old.replaceWith(frame)
+ frame.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">'+(s||'<h2 style="margin:8%;color:#097665">输入教学目标，生成第一份互动课件。</h2>')
+}
+function refresh(id){
+ get('List').replaceChildren(...lib.items.map((x,i)=>new Option((lib.active===i?'★ ':'')+'V'+(i+1)+' · '+x.name,i)))
+ get('Use').disabled=get('List').disabled=!lib.items.length
+ if(!lib.items.length)get('List').add(new Option('还没有保存的课件','-1'))
+ get('List').value=id
+}
+btn.onclick=()=>{
+ speed.value='fast';topic=document.title+' · '+labs[k][1]
+ get('Title').textContent=topic
+ key='od-v1:'+location.pathname+':'+k
+ lib=JSON.parse(localStorage.getItem(key)||'{"items":[],"active":-1}')
+ const id=lib.active<0?lib.items.length-1:lib.active
+ d.showModal();refresh(id);preview(lib.items[id]?.html||'');msg('');get('Text').value='';d.querySelector('.deskOD').scrollTop=0
+}
+get('Close').onclick=()=>d.close()
+d.onclose=()=>{d.classList.remove('present');get('Show').textContent='课堂展示';frame.srcdoc='';controller?.abort()}
+get('Show').onclick=()=>{if(draft)get('Show').textContent=d.classList.toggle('present')?'退出展示':'课堂展示'}
+get('List').onchange=e=>preview(lib.items[e.target.value].html)
+function persist(next,id){
+ try{localStorage.setItem(key,JSON.stringify(next));lib=next;refresh(id);msg('已保存到本节素材库')}
+ catch{msg('本机空间不足，未保存')}
+}
+get('Save').onclick=()=>{
+ if(!draft)return msg('请先生成课件')
+ const items=lib.items.concat({name:get('Text').value.slice(0,22)||get('Mode').value,html:draft})
+ persist({...lib,items},items.length-1)
+}
+get('Use').onclick=()=>{
+ const id=get('List').selectedIndex
+ if(id<0)return msg('请先保存版本')
+ preview(lib.items[id].html);persist({...lib,active:id},id)
+}
+const speed=get('Speed'),live=!!document.querySelector('meta[name="od-stream"]')
+function syncSpeed(){
+ const fast=speed.value==='fast'
+ get('SpeedNote').textContent=fast?'直接使用本节实验和例题。输入的文字作为课堂提问显示，不调用 AI。':speed.value==='standard'?'AI 编写讲解和例题，配合本节现有实验。':'AI 按要求编写完整互动网页，可设计全新动画，用时更长。'
+ get('Go').textContent=fast?'立即生成本节演示':'生成预览'
+ get('Edit').disabled=fast||!draft
+ if(fast)get('Edit').checked=false
+ get('Privacy').hidden=true; if(!fast)get('SpeedNote').textContent='此模式需要在电脑上运行启动AI.cmd，公网版请选择极速模式。'
+ get('Text').placeholder=fast?'可留空，或写一句给学生的提问':modes[get('Mode').selectedIndex][1]
+}
+speed.onchange=syncSpeed
+get('Mode').addEventListener('change',syncSpeed)
+const escapeOD=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function template(data){
+ const {index:i,question,fact,explain,problem,hint,solution,trap,kind}=data
+ const [name,min,max,val,step=1]=labs[i][3]
+ const n=Math.min(16,Math.round((max-min)/step))
+ const vs=[...new Set([min,max,val,...Array.from({length:n+1},(_,j)=>Number((min+Math.round(j*(max-min)/step/n)*step).toFixed(6)))])].sort((a,b)=>a-b)
+ const frames=vs.map((v,j)=>{
+ const [g,m]=figure(i,v,540,305,'demo'+j,1,50)
+ return '<div '+(v===val?'':'hidden')+'><svg viewBox="0 0 540 305">'+g+'</svg><center>'+m+'</center></div>'
+ }).join('')
+ const fold=(name,text)=>'<details><summary>'+name+'</summary>'+escapeOD(text)+'</details>'
+ const items=[fold('揭晓规律',fact+' · '+explain),fold('例题',problem)+fold('提示',hint)+fold('解答',solution),fold('易错点',trap)]
+ if(kind===3)items.unshift(items.pop())
+ return '<!doctype html><style>body{--ink:#143c38;--mut:#476960;--card:white;--green:#007768;--blue:#2161bd;--orange:#c45508;--pale:#def6ee;--ice:#e6f2ff;--peach:#fff1e2;--axis:#91aaa5;--border:#d7e6e3;--solidText:white;color:var(--ink);font:18px/1.6 sans-serif;margin:16px auto;width:94%;max-width:900px}svg{display:block;width:100%;max-height:49vh}button,details{background:#edf7f4;color:#075b50;padding:10px;border:none;border-radius:10px;margin:6px 0;font:inherit}summary,button{cursor:pointer}input{width:55%;accent-color:#007768}center{font-size:16px}</style><b>'+escapeOD(labs[i][1])+'</b><div>'+escapeOD(question)+'</div><div id="frames">'+frames+'</div><button id="play">播放</button> <input aria-label="实验参数" type="range" min="0" max="'+(vs.length-1)+'" value="'+vs.indexOf(val)+'"> <button id="reset">重置</button>'+items.join('')+'<script>const r=document.querySelector("input"),b=document.querySelector("#play");let timer;function draw(){Array.from(document.querySelector("#frames").children).forEach((x,j)=>x.hidden=j!=r.value)}function stopPlay(){clearInterval(timer);timer=null;b.textContent="播放"}r.oninput=()=>{stopPlay();draw()};b.onclick=()=>{if(timer)return stopPlay();r.value=0;draw();b.textContent="暂停";timer=setInterval(()=>{r.stepUp();draw();if(r.value===r.max)stopPlay()},500)};document.querySelector("#reset").onclick=()=>{stopPlay();r.value=r.defaultValue;draw()}<\/script>'
+}
+let controller
+get('Cancel').onclick=()=>controller?.abort()
+get('Go').onclick=async()=>{
+ const prompt=get('Text').value.trim(),tier=speed.value,fast=tier==='fast'
+ if(!fast&&!prompt)return msg('请写下教学需求')
+ if(!fast&&!live)return msg('公网版支持极速模式。标准和精细模式请在电脑上启动 AI 教师端。')
+ const [,,question,,fact,explain,problem,hint,solution,trap]=labs[k]
+ const data={index:k,kind:get('Mode').selectedIndex,question:prompt||question,fact,explain,problem,hint,solution,trap}
+ const ctl=controller=new AbortController(),start=performance.now()
+ let phase=fast?'组装本节实验':'发送请求',chars=0
+ const time=()=>((performance.now()-start)/1000).toFixed(1)+' 秒'
+ const tick=()=>msg(phase+' · '+time()+(chars?' · 已接收 '+chars+' 字符':''))
+ const timer=setInterval(tick,300)
+ const lock=flag=>{for(const id of ['Go','Mode','Speed','Text','Edit','Example','Save','Use','List','Show'])get(id).disabled=flag;get('Cancel').hidden=get('Progress').hidden=!flag}
+ lock(true);tick()
+ try{
+ let result
+ ctl.signal.throwIfAborted()
+ preview(tier==='fine'?result:'OD1:'+JSON.stringify(data))
+ if(matchMedia('(max-width:900px),(max-height:620px)').matches)d.querySelector('.viewOD').scrollIntoView({block:'start'})
+ msg('预览完成 · '+time()+'，请核对后保存')
+ }catch(err){msg(ctl.signal.aborted?'已取消 · '+time():'生成失败，请检查教师服务或切换模式')}
+ finally{
+ clearInterval(timer);controller=null;lock(false);syncSpeed()
+ get('Save').disabled=get('Show').disabled=!draft
+ get('Use').disabled=get('List').disabled=!lib.items.length
+ }
+}
+})()
+</script></body></html>
