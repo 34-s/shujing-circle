@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数境 · 圆 · 上课版</title>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数境 · 初三数学 · 圆</title>
 <style>*{box-sizing:border-box}
 body{--bg:#f2f5f4;--card:white;--ink:#173243;--mut:#57707c;--green:#057669;--pale:#ddf4ec;--border:#dbe5e4;--orange:#c45523;--grid:#e0ebe8;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Microsoft YaHei",sans-serif}
 .dark{--bg:#10212c;--card:#192f3b;--ink:#e5f4f6;--mut:#b0cad2;--green:#63dbbc;--pale:#164943;--border:#385060;--orange:#ffac71;--grid:#25424c;color-scheme:dark}
@@ -27,7 +29,7 @@ small,#crumb{color:var(--mut);font-size:15px}
 .tag{color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px}
 .split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .grid{border-radius:16px;position:relative;overflow:hidden}
-.grid svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
+.grid > svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
 output{color:var(--green);font-size:20px;font-weight:600}
 input{accent-color:var(--green);height:42px;flex:1;min-width:65px}
 summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:bold}
@@ -95,59 +97,840 @@ canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:non
 #desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
 #desk .check input{flex:none;margin:0;width:23px;height:23px}
 </style>
-<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#097e72"/><circle cx="17" cy="19" r="10" stroke="white" fill="none" stroke-width="2"/><path d="M9 26L26 9" stroke="white" stroke-width="2"/><circle cx="25" cy="10" r="4" fill="#ffc76c"/></svg>数境</strong>
-<button id="menu">☰ 目录</button><button id="teacher" class="soft">教师首页</button><span id="crumb"></span>
-<nav><button id="learn">知识学习</button><button id="practice">课堂练习</button></nav>
-<button id="board">✎ 板书</button><button id="theme" aria-label="切换深浅色">◐</button><button id="full">⛶ 全屏</button></header>
-<div id="markBar" hidden role="toolbar" aria-label="学习页批注">
-<button data-tool="move">操作</button>
-<button data-tool="pen"><i></i>手写</button>
-<button data-tool="high"><i></i>荧光笔</button>
-<button data-tool="erase">橡皮</button>
-<button id="backMark">撤销</button>
-<button id="cleanMark">清空本页</button>
+<style>/* Shared presentation layer for offline classrooms. */
+[hidden]{display:none!important}
+body{
+ --bg:#f3f6f8;--card:#fff;--ink:#142e42;--mut:#526879;--green:#047a68;--pale:#def5ec;
+ --border:#dce5e9;--orange:#cc530e;--peach:#ffebd8;--blue:#3667c4;--ice:#e5efff;
+ --light:#f6f9fb;--subtle:#eef4f5;--graph:#f9fcfc;--axis:#91aab5;--chartGrid:#dce8ec;
+ --solidText:#fff;--grid:#d6e2e5;--accent:#087969;--accentHover:#066557;--paper:#f0faf6;
+ --shadow:0 5px 17px rgba(26,55,78,.035),0 1px 3px rgba(26,55,78,.025);
+ --gap:clamp(12px,1.45vw,25px);--pad:clamp(16px,1.75vw,28px);--max:1480px;
+ --page:min(calc(100% - 7vw),var(--max));--chartH:clamp(283px,calc(100svh - 478px),510px);
+ --font:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+ font:16px/1.62 var(--font);letter-spacing:.005em;
+ background:radial-gradient(ellipse at 10% 5%,#e5f2ef88,transparent 53%),var(--bg);
+ min-height:100vh;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+ padding-bottom:env(safe-area-inset-bottom)
+}
+body.dark{
+ --bg:#101d29;--card:#192d3b;--ink:#eef7ff;--mut:#b1c7d6;--green:#60e1be;--pale:#154e48;
+ --border:#304858;--orange:#ffac68;--peach:#583a29;--blue:#97bdff;--ice:#223e5e;
+ --light:#1c3444;--subtle:#243c4a;--graph:#152835;--axis:#678799;--chartGrid:#2a4250;
+ --solidText:#103445;--grid:#385466;--accent:#086f61;--accentHover:#075f54;--paper:#17393a;
+ --shadow:0 6px 17px #06111a33;background:var(--bg)
+}
+button,select{font-size:15px;font-weight:550;min-height:42px;padding:7px 13px;border-radius:11px;line-height:1.4;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{background:var(--light);border-color:transparent}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45}
+button.primary{background:var(--accent);color:white;box-shadow:0 2px 4px #07584919}
+button.primary:hover{background:var(--accentHover)}
+button.on,button.on:hover{background:var(--pale);color:var(--green);border-color:transparent}
+.symbol{flex:none;vertical-align:middle}
+.separator{width:1px;height:20px;background:var(--border);margin:0 5px;flex:none}
+body .iconBtn{width:40px;min-height:40px;padding:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:72px;padding:0 max(3.5vw,calc((100% - var(--max))/2));box-shadow:0 1px 3px #1d393e03}
+.identity,.utilities,.heading,.plate,.figTitle,.figTools,.transport,.thinkHead,.formulaHead,.progress,.progress>div,.boardHead,.boardFoot,.quizTitle{display:flex;align-items:center}
+.identity,.utilities{gap:5px;white-space:nowrap}
+.identity strong{font-weight:800;font-size:23px;gap:9px;line-height:1;margin-right:10px;letter-spacing:.045em}
+#crumb{display:inline-flex;align-items:center;border-left:1px solid var(--border);padding-left:16px;gap:8px;color:var(--mut);font-weight:550;font-size:15px}
+#crumb b{opacity:.44;font-weight:400}
+#menu{margin-left:8px;background:var(--light);border-color:var(--border);min-height:37px;padding:6px 11px}
+header nav{order:0;background:var(--subtle);padding:4px;gap:2px;border-radius:13px;margin:0 auto}
+nav button{min-height:37px;padding:6px 17px;color:var(--mut);font-size:16px;border-radius:10px}
+nav button.on,nav button.on:hover{color:var(--green);background:var(--card);box-shadow:0 2px 5px #142e4214,0 0 0 1px #19364208}
+.utilities{justify-content:flex-end;min-width:0}
+.utilities button{padding:6px 10px;color:var(--mut)}
+#teacher{display:block}
+#full{color:var(--ink);margin:0}
+header #board{font-size:15px}
+.heading,main,footer{width:var(--page);margin:0 auto;gap:var(--gap)}
+.heading{justify-content:space-between;min-height:115px;padding:16px 0}
+.chapterKicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.chapterKicker span{color:var(--green)}
+.chapterKicker i{height:4px;width:4px;border-radius:50%;background:var(--axis)}
+h1{margin:4px 0 0;line-height:1.35;font-size:clamp(26px,2.55vw,40px);font-weight:750;letter-spacing:.014em}
+.heading #markBar:not([hidden]){position:static;gap:3px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:5px;border-radius:15px;flex-wrap:nowrap;white-space:nowrap}
+.heading #markBar button{font-size:15px;min-height:39px;padding:5px 11px;border-radius:10px;border:0}
+.heading #markBar .iconBtn{padding:0;width:38px}
+[data-tool=pen] .symbol{color:var(--blue)}
+[data-tool=high] .symbol{color:#cc820a;fill:#ffed6e77}
+.dark [data-tool=high] .symbol{color:#ffe752}
+#exitStage{display:none}
+#warning{padding:10px 16px}
+#notice{position:fixed;z-index:30;bottom:26px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:10px 19px;color:var(--card);background:var(--ink);border-radius:12px;box-shadow:var(--shadow);font-size:15px;pointer-events:none}
+.split{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.split>*,.experiment,.study,.controls,.param,.figureHead,.quiz{min-width:0}
+.panel,aside,dialog{box-shadow:var(--shadow);border:1px solid var(--border);border-radius:21px}
+.panel{padding:var(--pad)}
+.experiment{padding:0;position:sticky;top:14px;overflow:hidden}
+.figureHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px var(--pad);min-height:61px}
+.figTitle{font-size:18px;gap:9px;line-height:1.2}
+.figTitle .symbol{color:var(--green)}
+.sideLetter{display:none}
+.figTools{gap:6px}
+.compact{min-height:35px;font-size:14px;padding:4px 9px;gap:5px;color:var(--mut);border:1px solid var(--border);border-radius:9px;white-space:nowrap}
+.compact:hover:not(.on){border-color:var(--axis)}
+.grid{border-radius:0;background:linear-gradient(135deg,var(--graph),var(--light));border-block:1px solid var(--border);height:var(--chartH);margin:0;isolation:isolate;user-select:none}
+.grid>.scene{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:ew-resize}
+.grid svg{font:550 15px var(--font);font-variant-numeric:tabular-nums}
+.grid text{font-family:inherit}
+[data-part]{transition:opacity .18s ease,filter .18s ease}
+.spotlight [data-part]:not(.lit){opacity:.22}
+.spotlight [data-part].lit{filter:drop-shadow(0 0 3px #208c8e44)}
+.spotlight [data-part].lit path[stroke-width="3.15"]{stroke-width:4.8}
+.magnifier{pointer-events:none;position:absolute;background:var(--graph);border:3px solid var(--green);border-radius:50%;overflow:hidden;box-shadow:0 7px 23px #18344c30,0 0 0 4px var(--card);z-index:2}
+.magnifier svg{width:100%;height:100%}
+.zoomOn .scene{cursor:crosshair}
+
+.controls{padding:10px var(--pad) 18px}
+.param{display:flex;align-items:center;gap:15px;min-height:50px;white-space:nowrap}
+.param label{font-size:16px;font-weight:620;color:var(--mut)}
+.param b{background:var(--pale);color:var(--green);border-radius:8px;font-size:17px;line-height:1.8;min-width:69px;text-align:center;padding:0 8px}
+.param input[type=range]{cursor:pointer;appearance:none;-webkit-appearance:none;margin:0;min-width:55px;flex:1;height:42px;border:none;background:transparent;touch-action:pan-y}
+.param input::-webkit-slider-runnable-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:20px;width:20px;background:var(--card);border:5px solid var(--green);border-radius:50%;margin-top:-7px;box-shadow:0 1px 5px #18344c30}
+.param input::-moz-range-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-moz-range-thumb{width:12px;height:12px;background:var(--card);border:4px solid var(--green);border-radius:50%}
+.gallery b,.gallery input,.gallery label{display:none}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;margin:4px 0 6px}
+.choices:has(button:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}
+.choices button{font-size:14px;border:1px solid var(--border);padding:4px;min-height:36px;white-space:nowrap}
+.choices button.on{border-color:var(--green)}
+.transport{gap:7px;margin-top:7px;min-height:43px}
+.transport .primary{padding:7px 15px}
+.transport .compact{border:0;font-size:15px;min-height:41px}
+output{margin-left:auto;color:var(--green);font-size:18px;font-weight:650;display:flex;align-items:baseline;gap:8px;line-height:1.25;text-align:right}
+output span{font-size:14px;font-weight:500;color:var(--mut)}
+output b{font-size:clamp(19px,1.85vw,27px);font-weight:700;white-space:nowrap}
+.veiled .transport output{visibility:hidden}
+.study{min-height:calc(var(--chartH) + 189px);display:flex;flex-direction:column}
+.thinkHead,.formulaHead,.stepControls,.quizTitle{justify-content:space-between;gap:8px}
+.thinkHead b,.formulaHead b{display:flex;align-items:center;gap:8px}
+.thinkHead b{font-weight:670;font-size:17px;color:var(--ink)}
+.thinkHead b svg{color:#c07604;fill:#ffd36270}
+.thinkHead .compact,.quizTitle .compact{border-color:transparent;padding:4px 7px}
+.thinkHead .compact:hover,.quizTitle .compact:hover{border-color:var(--border)}
+.study h2{font-size:clamp(20px,1.75vw,28px);margin:9px 0 19px;line-height:1.64;font-weight:630;overflow-wrap:anywhere}
+.revealArea{position:relative;min-height:145px;flex:1;display:flex;flex-direction:column}
+.reveals{flex:1;display:flex;flex-direction:column;min-width:0}
+.formulaCard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;background:var(--paper);border:1px solid color-mix(in srgb,var(--green) 16%,var(--card));padding:12px 17px 13px;border-radius:16px;color:var(--ink);margin-bottom:16px;container-type:inline-size}
+.formulaHead{display:flex;align-items:center}
+.formulaHead b{color:var(--green);font-size:15px;letter-spacing:.03em}
+.formulaHead button{min-height:34px;font-size:14px;gap:5px;color:var(--green);padding:3px 4px;font-weight:620}
+.formulaHead button:hover{background:var(--pale)}
+#liveMath{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1}
+.mathLine,.symbolic,.deduce,.fact{font-family:"Cambria Math","Cambria",var(--font);overflow-wrap:anywhere}
+.mathLine{display:flex;gap:.32em;justify-content:center;align-items:center;font-size:clamp(21px,7.25cqw,34px);line-height:1.4;min-height:76px;white-space:nowrap}
+.math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.6cqw,28px)}
+.math5{font-size:clamp(16px,5.3cqw,26px)}
+.overline{text-decoration:overline}
+.frac,.limit{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;vertical-align:middle}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;width:100%;text-align:center;padding:0 .22em .1em}
+.frac>span:last-child{padding:.1em .2em 0}
+.mathSlash{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.limit small{font-size:.57em;line-height:1.2}
+.teal{--tone:var(--green);--tint:var(--pale)}
+.orange{--tone:var(--orange);--tint:var(--peach)}
+.blue{--tone:var(--blue);--tint:var(--ice)}
+.term{min-height:1.25em;padding:0 .1em;font:inherit;color:var(--tone);font-weight:600;border-radius:6px;line-height:1.25}
+.term.selected,.term:hover,.legend:hover,.legend.selected{background:var(--tint);color:var(--tone)}
+.term.selected{box-shadow:0 0 0 1px var(--tone)}
+.deriveArrow{font-family:"Cambria Math",serif;color:var(--mut);margin:0 .25em}
+.formulaSep{height:1em;width:1px;background:var(--axis);margin:0 .1em}
+.legendRow{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2cqw,14px);flex-wrap:wrap;margin-top:3px}
+.legend{font-size:14px;color:var(--mut);gap:6px;min-height:33px;padding:4px 7px;font-weight:500;border-radius:7px;white-space:nowrap}
+.legend i{height:3px;width:15px;background:var(--tone);border-radius:4px}
+.legend[data-link=run] i,.legend[data-link=rise] i{height:0;background:none;border-top:3px dashed var(--tone)}
+#steps{margin-top:6px;padding:12px 0 0;border-top:1px solid var(--border)}
+.stepControls{display:flex;align-items:center}
+.stepControls button{padding:5px 8px;min-height:36px;font-size:14px}
+#nextStep{font-weight:600;color:var(--green);background:var(--card)}
+.stepDots button{width:25px;padding:0;background:transparent}
+.stepDots button:after{content:"";height:7px;width:7px;border-radius:12px;background:var(--axis)}
+.stepDots .current:after{background:var(--green);width:18px}
+.stepText p{font-size:16px;color:var(--mut);margin:6px 0;line-height:1.65}
+.stepText b{font-size:16px;color:var(--green)}
+.deduce{font-size:clamp(19px,5.9cqw,26px);text-align:center;margin:10px 0}
+.study details{margin:0}
+.study .reveals>details:nth-of-type(1){border-top:0}
+.study summary{list-style:none;display:flex;align-items:center;color:var(--ink);gap:11px;font-size:17px;font-weight:650;padding:10px 0;min-height:57px}
+.study summary::-webkit-details-marker{display:none}
+.study summary>.symbol{margin-left:auto;color:var(--mut);transition:transform .2s}
+.study details[open]>summary>.symbol{transform:rotate(180deg)}
+.study summary:hover{color:var(--green)}
+.subjectIcon{display:grid;place-items:center;color:var(--green);background:var(--pale);width:33px;height:33px;border-radius:10px}
+.study .reveals>details:nth-of-type(2) .subjectIcon{background:var(--ice);color:var(--blue)}
+.study details details summary{font-size:16px;color:var(--green);min-height:49px}
+.study details h2{font-size:clamp(19px,1.7vw,25px)}
+.fact{line-height:1.65;font-size:clamp(21px,1.95vw,31px);font-weight:600;text-align:center;padding:16px}
+.explanation{font-size:clamp(17px,1.43vw,22px);line-height:1.78;overflow-wrap:anywhere}
+
+footer{display:flex;align-items:center;gap:12px;padding:17px 0 20px}
+footer button{min-height:45px}
+footer .primary{padding-inline:22px}
+#prev,#back{background:var(--card);border:1px solid var(--border)}
+#local{color:var(--green);font-weight:600;margin-left:auto}
+.progress{gap:15px;position:absolute;left:50%;transform:translateX(-50%);color:var(--mut);font-size:15px}
+.progress b{font-size:18px;color:var(--green)}
+.progress button{border:0;background:none;width:clamp(21px,2.35vw,34px);padding:0 2px}
+.progress button:after{content:"";width:100%;height:6px;background:var(--border);border-radius:9px}
+.progress button.here:after,.progress button:hover:after{background:var(--green)}
+.progress button.before:after{background:color-mix(in srgb,var(--green) 42%,var(--card))}
+.veil{position:absolute;z-index:4;inset:0;background:repeating-linear-gradient(125deg,transparent 0 9px,#ffffff05 9px 12px),linear-gradient(155deg,#143f4b,#0a625b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.veilGrip{cursor:ns-resize;touch-action:none;width:100%;min-height:44px;background:#ffffff0b;border-radius:0}
+.veilGrip:hover,.veilTools button:hover{background:#ffffff20}
+.veilGrip i{width:45px;height:4px;background:#d8eeed;border-radius:5px}
+.veilTools{display:flex;gap:10px;margin-top:min(3vh,18px);padding-bottom:8px}
+.veilTools button{color:#fff;border:1px solid #ffffff50;font-weight:600}
+.veilTools .revealMore,.veilTools .revealMore:hover{background:#fff;color:#075f53}
+.compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compareOn .experiment{position:relative;top:0}
+.compareOn .sideLetter{display:grid;place-items:center;background:var(--pale);color:var(--green);font-weight:700;width:23px;height:23px;font-size:15px;border-radius:6px}
+.compareOn #stageB .sideLetter{background:var(--ice);color:var(--blue)}
+#catalog{padding:20px 23px}
+#catalog .row{justify-content:space-between;position:sticky;top:-20px;background:var(--card);z-index:1;padding-block:8px;font-size:20px;border-bottom:1px solid var(--border)}
+#catalog section h2{font-size:15px;color:var(--mut);margin-top:18px}
+#catalog section button{display:flex;justify-content:flex-start;font-size:17px;gap:13px;border-color:transparent;padding:10px}
+#catalog section button span{font-size:14px;font-weight:700;color:var(--green)}
+#catalog section button svg{margin-left:auto;color:var(--mut)}
+#catalog section button:hover{background:var(--light)}
+#catalog section button.on{background:var(--pale)}
+.quizMode .heading{min-height:0;padding:0}
+.quizMode main{margin-top:clamp(16px,4vh,48px)}
+.quizMode:not(:has(aside:not([hidden]))) footer{max-width:940px}
+.quizMode .quiz{max-width:940px;padding:clamp(17px,2.4vw,38px)}
+.quiz .row:first-child{padding-bottom:13px;border-bottom:1px solid var(--border);gap:10px}
+.quiz .row:first-child small{margin-left:auto}
+.quiz .quizTitle{margin-top:19px}
+.quizTitle .tag{font-size:15px;margin:0}
+.quiz h2{font-size:clamp(22px,2vw,31px);font-weight:650;margin:14px 0 20px;overflow-wrap:anywhere}
+.quiz .option{display:flex;justify-content:flex-start;align-items:center;gap:14px;font-size:clamp(18px,1.6vw,23px);margin:0 0 12px;padding:14px 16px;overflow-wrap:anywhere}
+.quiz .option>span{display:grid;place-items:center;background:var(--light);border:1px solid var(--border);border-radius:10px;width:35px;height:35px;font-size:16px;font-weight:700;flex:none}
+.quiz .option:disabled{opacity:.72}
+.quiz .option.on,.quiz .option.bad{opacity:1}
+.quiz .option.on,.quiz .option:hover:not(:disabled){background:var(--paper);border-color:var(--green)}
+.quiz .option.bad{background:var(--peach);border-color:var(--orange)}
+.quiz .fact{padding:12px;font:650 19px/1.55 var(--font)}
+.quiz p:not(.tag){font-size:19px;overflow-wrap:anywhere}
+#hint{align-self:flex-start}
+#examOnly.on{border-color:var(--green)}
+#desk button{max-width:100%;overflow-wrap:anywhere}
+#desk .on{font-weight:650}
+aside{position:sticky;top:14px;padding:0;flex:.74;height:clamp(395px,calc(100svh - 216px),850px);max-height:96svh}
+aside:not([hidden]){display:flex;flex-direction:column}
+aside canvas{min-height:0;flex:1;touch-action:none;width:100%;height:auto;background-color:var(--graph)}
+.boardHead,.boardFoot{gap:3px;padding:7px 10px;border-bottom:1px solid var(--border)}
+.boardHead b,.boardFoot small{margin-right:auto}
+.boardHead button,.boardFoot button{min-height:40px;min-width:39px;padding:6px}
+.boardFoot{border-bottom:0;border-top:1px solid var(--border)}
+.boardFoot small{font-size:14px}
+#exitBoard{color:var(--mut)}
+main:has(aside:not([hidden])) .experiment{position:relative;top:0}
+main:has(aside:not([hidden])) .study{min-height:unset}
+body.immersive{--page:min(96%,1800px);--chartH:clamp(314px,calc(100svh - 370px),800px)}
+.immersive header{display:none}
+.immersive .chapterKicker{display:none}
+.immersive .heading{min-height:72px;padding:9px 0;gap:12px}
+.immersive #titleBlock{margin-right:auto}
+.immersive h1{font-size:clamp(23px,2.15vw,34px)}
+.immersive #exitStage{display:flex;white-space:nowrap;background:var(--card);border:1px solid var(--border)}
+.immersive.quizMode main{margin-top:0}
+.immersive .study h2{font-size:clamp(21px,2vw,32px)}
+.immersive aside{height:calc(100svh - 108px)}
+@keyframes showStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideTerm{from{opacity:.35;transform:translateX(-11px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .stepText.enterStep,.study details[open]>.explanation,.study details[open]>.fact,.study details[open]>h2,.think,.quiz h2{animation:showStep .27s ease-out both}
+ .enterStep .deduce{animation:slideTerm .33s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Projectors and tablets. Leave enough room for the graph and the lesson controls together. */
+@media(min-width:1420px){
+ .identity strong{font-size:25px}
+ .study{padding:26px 30px}
+ .formulaCard{padding:14px 23px 17px}
+ .figTitle{font-size:20px}
+ .heading #markBar button,.legend,.compact{font-size:16px}
+ .controls{padding-bottom:21px}
+ .study summary{font-size:19px}
+ .thinkHead b,.param label{font-size:18px}
+}
+@media(max-height:780px) and (min-width:761px){
+ body{--chartH:clamp(236px,calc(100svh - 406px),378px);--pad:16px}
+ header{min-height:62px}
+ .heading{padding-block:11px;min-height:88px}
+ .heading h1{margin-top:1px;font-size:clamp(24px,2.4vw,31px)}
+ .figureHead{min-height:50px;padding-block:7px}
+ .controls{padding-block:4px 12px}
+ .transport{margin-top:0}
+ .study{min-height:calc(var(--chartH) + 162px)}
+ .study h2{margin:4px 0 12px;font-size:clamp(18px,1.7vw,23px)}
+ .study summary{min-height:49px;padding:7px 0}
+ .formulaCard{gap:3px;padding-block:6px;margin-bottom:9px}
+ .mathLine{min-height:53px;font-size:clamp(21px,6.3cqw,28px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.2cqw,25px)}
+ .legendRow{margin-top:0}
+ footer{padding-block:11px}
+ body.immersive{--chartH:clamp(240px,calc(100svh - 325px),500px)}
+}
+@media(max-width:1120px){
+ body{--page:95%;--pad:17px}
+ header{padding:0 2.5vw}
+ #crumb{display:none}
+ .identity strong{margin-right:0}
+ .utilities{gap:0}
+ nav button{padding-inline:13px}
+ .heading #markBar button{padding-inline:9px}
+ .study h2{font-size:20px}
+ .transport{gap:3px}
+ .transport .compact{padding-inline:7px}
+ .formulaCard{padding-inline:12px}
+ .legend{font-size:13px;padding:3px 4px}
+ .figTools{gap:4px}
+ .compareOn .transport .compact span{display:none}
+}
+@media(max-width:1000px){
+ body{--page:96%;--pad:15px}
+ .split{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+ .compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study h2{font-size:19px}
+ #teacher{max-width:6.8em}
+ header{padding:0 2%;grid-template-columns:1fr auto 1fr}
+ header .identity{gap:3px}
+ .identity strong{gap:6px;font-size:21px}
+ #menu{font-size:14px;padding:5px 9px;margin-left:7px}
+ .utilities button{padding:6px 7px}
+ nav{order:0;width:auto}
+ nav button{font-size:15px;padding-inline:11px}
+ header .separator{display:none}
+ .heading #markBar button{font-size:14px;gap:5px;padding-inline:7px}
+ .heading #markBar .iconBtn{width:34px}
+ .heading #markBar .symbol{width:17px}
+ .heading #markBar .separator{margin:0 2px}
+ .figureHead{padding-inline:12px}
+ .figTitle{font-size:17px;gap:6px}
+ .compact{padding-inline:7px}
+ .transport .compact{font-size:14px;padding-inline:6px}
+ .transport .primary{padding-inline:12px;font-size:15px}
+ output span{font-size:13px}
+ output{font-size:16px;gap:5px}
+ output b{font-size:18px}
+ .progress{gap:10px;left:45%}
+ .legendRow{gap:3px}
+ .choices:has(button:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .formulaCard{padding-inline:11px}
+ .study summary{font-size:16px}
+ .boardHead,.boardFoot{padding-inline:6px;gap:0}
+ .boardHead .separator,.boardFoot small{display:none}
+ .boardFoot{justify-content:center}
+ aside{flex:.9}
+ .immersive #exitStage{font-size:0;gap:0;padding-inline:11px}
+}
+@media(max-width:920px){
+ .heading #markBar button{padding-inline:6px}
+ .utilities .iconBtn{width:34px}
+ .transport .compact span,.figTools .compact span{display:none}
+ .transport .compact{width:38px}
+ .figTools .compact{width:38px}
+ #board{font-size:0!important;gap:0;padding:8px 9px}
+ .split .grid{max-height:440px}
+ .compareOn .grid{max-height:365px}
+ .immersive .split .grid{max-height:530px}
+ .immersive .heading h1{font-size:22px}
+ .progress button{width:19px}
+ .param{gap:10px}
+ .formulaCard{padding-inline:10px}
+ .mathLine{font-size:clamp(19px,7cqw,27px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(14px,5.05cqw,23px)}
+ .compareOn .figTitle>.symbol{display:none}
+}
+@media(min-width:761px) and (max-width:920px) and (orientation:portrait){
+ body{--chartH:363px;--pad:16px}
+ .heading{min-height:104px}
+ .study h2{font-size:20px}
+ .heading h1{font-size:25px}
+ .transport{flex-wrap:wrap}
+ .study{min-height:555px}
+ .immersive{--chartH:425px}
+}
+@media(max-width:760px){
+ body{--page:94%;--pad:15px;--gap:13px;--chartH:clamp(250px,73vw,358px)}
+ header{grid-template-columns:auto 1fr;gap:6px;padding:8px 3% 9px}
+ header nav{grid-column:1/-1;order:4;margin:0;width:100%}
+ header nav button{flex:1;font-size:15px}
+ .identity strong{font-size:19px;letter-spacing:0}
+ .identity strong>svg{width:31px;height:31px}
+ #menu{min-height:35px;padding:3px 7px;margin-left:6px;font-size:14px}
+ #menu svg{display:none}
+ #teacher{font-size:14px;max-width:6.3em}
+ .heading{min-height:0;padding:16px 0 0;gap:11px;flex-wrap:wrap}
+ .heading h1{font-size:clamp(22px,6vw,27px);margin:3px 0}
+ .chapterKicker{font-size:13px}
+ #titleBlock{flex:1 1 100%}
+ .heading #markBar:not([hidden]){width:100%;justify-content:space-between;border-radius:13px;padding:4px;gap:0}
+ .heading #markBar button{font-size:14px;min-height:36px;padding:5px 6px;gap:4px}
+ .heading #markBar .iconBtn{width:31px}
+ .heading #markBar .separator{display:none}
+ .heading #markBar .symbol{height:16px;width:16px}
+ main{margin-top:12px}
+ main .split{grid-template-columns:minmax(0,1fr)}
+ .split .experiment{position:relative;top:0}
+ .figureHead{min-height:51px;padding:7px 13px}
+ .figTitle{font-size:16px}
+ .figTools .compact span{display:inline}
+ .figTools .compact{min-width:35px;width:auto;font-size:13px}
+ .figTools .compact:has(~.compact ~.compact) span{display:none}
+ .controls{padding:4px 13px 12px}
+ .param label{font-size:15px}
+ .param b{font-size:16px;min-width:62px}
+ .transport{margin:0;gap:4px}
+ output{font-size:15px;gap:4px}
+ output span{font-size:13px}
+ .transport .primary{padding-inline:12px}
+ .study{min-height:0}
+ .study h2{margin:6px 0 13px;font-size:20px;line-height:1.6}
+ .formulaCard{margin-bottom:8px;min-height:178px;padding:8px 14px 11px}
+ .legendRow{gap:4px}
+ .legend{font-size:14px;padding-inline:6px}
+ .study summary{font-size:17px;min-height:52px;padding-block:8px}
+ .study details h2,.quiz .option{font-size:18px}
+ .quiz .row:first-child small{margin:0;flex-basis:100%;font-size:14px}
+ .quiz .row:first-child{gap:7px}
+ .quiz select,.quiz #examOnly{font-size:14px;padding-inline:6px}
+ .quizTitle .tag{font-size:14px;letter-spacing:0}
+ .quiz h2{font-size:20px}
+ .quiz p:not(.tag){font-size:17px}
+ aside:not([hidden]){position:fixed;inset:auto 0 0;width:100%;top:auto;height:65svh;max-height:92svh;z-index:10;border-radius:18px 18px 0 0;box-shadow:0 -15px 75px #142e4238;padding-bottom:env(safe-area-inset-bottom)}
+ .boardHead,.boardFoot{justify-content:space-between;padding-inline:9px}
+ .boardHead b{margin-right:0}
+ .boardHead .separator,.boardFoot small{display:block}
+ .immersive .heading{flex-wrap:wrap;padding-top:10px;padding-bottom:0}
+ .immersive #titleBlock{flex:1 1 calc(100% - 76px)}
+ .immersive #markBar{order:4}
+ .quizMode:not(.immersive) .heading{display:none}
+ .quizMode.immersive .heading{min-height:55px}
+ .quizMode.immersive main{margin-top:10px}
+ body.immersive{--chartH:clamp(270px,86vw,430px)}
+ footer{gap:7px;padding-block:11px 18px}
+ footer button{font-size:15px;gap:5px}
+ footer .primary{padding-inline:13px}
+ .progress{position:static;transform:none;justify-content:center;width:100%;order:-1;gap:10px}
+ .progress button{width:clamp(16px,6.3vw,32px);min-height:34px}
+ .progress b{font-size:16px}
+}
+@media(max-width:415px){
+ .heading #markBar button{font-size:13px;padding-inline:5px}
+ .heading #markBar .iconBtn{width:29px}
+ .legend{font-size:13px;gap:4px}
+ .legend i{width:12px}
+ .legendRow{gap:0}
+ .transport .compact{width:32px;padding:4px}
+ .transport .primary{font-size:14px;padding-inline:9px;gap:5px}
+ .figTitle .symbol{display:none}
+ .compareOn .figTools .compact span{display:none}
+ .boardFoot small{font-size:13px}
+ .boardHead .separator{display:none}
+}
+@media(max-width:365px){
+ #menu{margin-left:2px}
+ #teacher{max-width:5em}
+ .utilities .iconBtn{width:30px;padding-inline:5px}
+ .heading #markBar [data-tool] svg,.figTools .compact span{display:none}
+ .progress button{width:20px}
+ .identity strong{font-size:17px}
+ .boardFoot small{display:none}
+ .transport output span{font-size:12px}
+ .formulaCard{padding-inline:7px}
+ footer button{padding-inline:6px}
+}
+@media(hover:none){.compact:not(.on):hover{background-color:transparent}}
+
+/* A second line keeps the symbolic relation visible while numbers change. */
+.linkTip{color:var(--mut);display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;letter-spacing:0}
+.equation{padding:6px 0}
+.symbolic{text-align:center;font-size:clamp(20px,6.4cqw,31px);color:var(--ink);font-weight:500;line-height:1.5}
+.symbolic+.mathLine{min-height:1.7em;margin:3px auto 1px;font-size:clamp(18px,6.6cqw,30px)}
+.symbolic+.math5{font-size:clamp(14px,5.65cqw,26px)}
+.symbolic+.math7,.symbolic+.math8,.symbolic+.math9{font-size:clamp(15px,5.6cqw,28px)}
+.mathLine .term{padding-inline:.055em}
+.deriveArrow{color:var(--green)}
+.deriveArrow:before{content:'求导';display:block;font-family:var(--font);font-weight:500;font-size:.47em;line-height:.55;text-align:center;margin-top:.3em}
+.deduce s{position:relative;display:inline-block;color:var(--mut);text-decoration:none}
+.deduce s:after{content:"";position:absolute;height:2px;background:var(--orange);border-radius:3px;left:-2px;right:-2px;top:52%;transform:rotate(-23deg);transform-origin:0 50%}
+.deduce .frac s:after{transform:rotate(-40deg);top:78%}
+@keyframes eliminate{0%,28%{scale:0 1}85%,100%{scale:1 1}}
+@media(prefers-reduced-motion:no-preference){.enterStep s:after{animation:eliminate 1s ease both}}
+@container(max-width:325px){
+ .linkTip{display:none}
+ .symbolic+.math5{font-size:5.45cqw;letter-spacing:-.01em}
+ .formulaHead button{font-size:13px}
+ .mathLine{gap:.2em}
+}
+@media(max-height:780px){.equation{padding:0}.symbolic{font-size:clamp(19px,6cqw,28px)}}
+@media(max-width:370px){
+ .transport{gap:1px}
+ .transport .compact{width:29px}
+ .heading #markBar button{padding-inline:3px}
+ .boardHead b{font-size:14px}
+ .boardHead button{min-width:35px;padding:4px}
+}
+
+#stageBoard{display:none}
+.immersive #stageBoard{display:flex;background:var(--card);border:1px solid var(--border);white-space:nowrap}
+.immersive:has(aside:not([hidden])) #stageBoard{background:var(--pale);color:var(--green)}
+body .heading.docked #markBar:not([hidden]){
+ position:fixed;top:max(6px,env(safe-area-inset-top));right:max(3.5vw,calc((100% - var(--max))/2));z-index:8;
+ box-shadow:0 6px 22px #152e4422
+}
+body:has(.heading.docked) summary{scroll-margin-top:76px}
+.lensAim{position:absolute;z-index:3;pointer-events:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--card);transform:translate(-50%,-50%)}
+@media(max-width:1100px){.immersive #stageBoard,.immersive #exitStage{font-size:0;padding-inline:10px;gap:0}}
+@media(max-width:760px){
+ body .heading.docked #markBar:not([hidden]){left:3%;width:94%;right:auto}
+ .immersive #titleBlock{flex-basis:calc(100% - 112px)}
+}
+.param:has(.nudge){gap:10px}
+.param .nudge{min-width:36px;min-height:36px;border:1px solid var(--border);padding:3px}
+.param .nudge:not(:disabled){color:var(--green)}
+.sharedEquation .mathLine{white-space:normal;flex-wrap:wrap;min-height:1.4em;font-size:clamp(20px,7.3cqw,36px);line-height:1.4}
+.sharedEquation .mathLine .term{white-space:nowrap;padding-inline:.1em;line-height:1.3}
+.sharedEquation .symbolic{font-size:clamp(18px,6.1cqw,30px);line-height:1.45}
+.sharedEquation.compound .mathLine{font-size:clamp(16px,5.9cqw,28px)}
+.sharedEquation.compound .symbolic{font-size:clamp(17px,5.65cqw,28px)}
+.sharedEquation .frac{font-size:.96em}
+.sharedEquation .symbolic+.mathLine{margin-top:8px}
+.sharedEquation .symbolic .frac{font-size:.87em}
+@media(max-width:830px){
+ .param:has(.nudge){gap:6px}
+ .param .nudge{min-width:32px}
+ .param:has(.nudge) input[type=range]{min-width:42px}
+}
+@media(max-width:390px){
+ .param:has(.nudge) label{font-size:14px}
+ .param:has(.nudge) b{padding-inline:4px;min-width:49px}
+ .param:has(.nudge){gap:4px}
+}
+
+</style>
+<style>body[data-course=circle] .grid{
+ background:radial-gradient(circle at 50% 48%,var(--card),transparent 76%),radial-gradient(var(--chartGrid) .9px,transparent 1px) 0 0/18px 18px,var(--graph)
+}
+body[data-course=circle] .grid .scene{cursor:grab}
+body[data-course=circle] .grid .scene:active{cursor:grabbing}
+body[data-course=circle] .zoomOn .grid .scene{cursor:crosshair}
+body[data-course=circle] .sharedEquation .mathLine .term{padding-inline:.08em}
+body[data-course=circle] .spotlight [data-part]:not(.lit){opacity:.33}
+body[data-course=circle] .transport output b{font-size:clamp(17px,1.68vw,25px)}
+body[data-course=circle] .sharedEquation .symbolic+.mathLine{margin-top:9px}
+body[data-course=circle] .legendRow{column-gap:clamp(4px,1.45cqw,12px)}
+body[data-course=circle] .grid .pinLabel{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:425px){
+ body[data-course=circle] .transport output b{font-size:16px}
+ body[data-course=circle] .transport output{gap:4px}
+}
+
+</style>
+</head><body>
+<header>
+ <div class="identity">
+  <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+   <rect width="40" height="40" rx="12" fill="#05786b"/>
+   <path d="M6 29Q21 29 30 7" fill="none" stroke="#eafff9" stroke-width="3.1" stroke-linecap="round"/>
+   <path d="M10 34L34 10" stroke="#9bf4d9" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="22" cy="22" r="4.2" stroke="#05786b" stroke-width="1.4" fill="#ffbd53"/>
+  </svg>数境</strong>
+  <span id="crumb">初三数学 <b>/</b> 圆</span>
+  <button id="menu" data-symbol="menu">目录</button>
+ </div>
+ <nav aria-label="课堂"><button id="learn" data-symbol="book">知识学习</button><button id="practice" data-symbol="edit">课堂练习</button></nav>
+ <div class="utilities">
+  <button id="teacher">教师首页</button><span class="separator"></span>
+  <button id="board" data-symbol="board" aria-pressed="false">板书</button>
+  <button id="theme" class="iconBtn" aria-label="切换深浅色" title="切换深浅色" data-symbol="moon"></button>
+  <button id="full" class="iconBtn" data-symbol="expand" aria-label="全屏演示" title="全屏演示"></button>
+ </div>
+</header>
+<div id="warning" role="alert" hidden></div>
+<div class="heading">
+ <div id="titleBlock"></div>
+ <div id="markBar" hidden role="toolbar" aria-label="学习页批注">
+  <button data-tool="move" data-symbol="mouse">操作</button>
+  <button data-tool="pen" data-symbol="pen">手写</button>
+  <button data-tool="high" data-symbol="marker">荧光笔</button>
+  <button data-tool="erase" data-symbol="eraser">橡皮</button>
+  <span class="separator"></span>
+  <button id="backMark" class="iconBtn" data-symbol="undo" aria-label="撤销" title="撤销"></button>
+  <button id="cleanMark" class="iconBtn" data-symbol="trash" aria-label="清空本页批注" title="清空本页批注"></button>
+ </div>
+ <button id="stageBoard" data-symbol="board" aria-label="板书" title="板书">板书</button>
+ <button id="exitStage" data-symbol="shrink" aria-label="退出全屏">退出全屏</button>
 </div>
-<div id="warning" role="alert" hidden></div><main><article></article><aside hidden><div class="row"><b>演算板</b><button id="ink" class="on">笔</button><button id="rub">擦</button><button id="undo">撤销</button><button id="clearBoard">清空</button></div><canvas></canvas></aside></main>
-<footer></footer><dialog><button onclick="this.parentElement.close()">关闭目录</button><section></section></dialog>
-<dialog id="desk" aria-label="教师工作台"></dialog><script>const $=s=>document.querySelector(s), el=id=>$('#'+id)
+<main>
+ <article></article>
+ <aside hidden aria-label="演算板">
+  <div class="boardHead"><b>演算板</b>
+   <button id="ink" class="on" data-symbol="pen" aria-label="笔" title="笔"></button>
+   <button id="rub" data-symbol="eraser" aria-label="橡皮" title="橡皮"></button>
+   <button id="pan" data-symbol="hand" aria-label="移动画布" title="移动画布"></button>
+   <span class="separator"></span>
+   <button id="undo" data-symbol="undo" aria-label="撤销板书" title="撤销"></button>
+   <button id="clearBoard" data-symbol="trash" aria-label="清空板书" title="清空"></button>
+   <button id="exitBoard" data-symbol="x" aria-label="关闭演算板" title="关闭演算板"></button>
+  </div>
+  <canvas aria-label="手写区域，双指移动和缩放"></canvas>
+  <div class="boardFoot"><small>双指移动、缩放</small><button id="zoomOut" data-symbol="minus" aria-label="缩小"></button><button id="actual" title="恢复原始比例">100%</button><button id="zoomIn" data-symbol="plus" aria-label="放大"></button><button id="fitBoard">看全板</button></div>
+ </aside>
+</main>
+<footer></footer>
+<dialog id="catalog" aria-label="圆目录"><div class="row"><b>圆 · 课程目录</b><button class="iconBtn" aria-label="关闭目录" data-symbol="x" onclick="this.closest('dialog').close()"></button></div><section></section></dialog>
+<dialog id="desk" aria-label="教师工作台"></dialog>
+<script>const $=selector=>document.querySelector(selector),el=id=>document.getElementById(id)
 const bind=(id,fn)=>el(id).onclick=fn
-const notes={},canvas=$('canvas'),ctx=canvas.getContext('2d')
-let key='',pen=true,line=null
-function repaint(){
- const w=canvas.clientWidth,h=canvas.clientHeight
- if(!w||!h)return
- canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio
- ctx.scale(devicePixelRatio,devicePixelRatio)
- ctx.lineCap=ctx.lineJoin='round'
- for(const l of notes[key]||[]){
-  ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
-  ctx.strokeStyle='#277ecd';ctx.lineWidth=l.pen?3:24;ctx.beginPath()
-  for(const [x,y] of l.p)ctx.lineTo(x*w,y*h)
-  ctx.stroke()
+// Small line icons stay sharp when projected, without a network or icon font.
+const symbols={
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ edit:'M12 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-6M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3',
+ menu:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+ board:'M3 4h18v13H3zM8 21l2-4m4 0 2 4M7 13l4-5 2 4 4-4',
+ moon:'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
+ shrink:'M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5',
+ mouse:'M4 3l17 8-7 2 5 6-3 2-5-6-3 6Z',
+ pen:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Z M15 5l4 4M4 16l4 4',
+ marker:'M4 18l4-4-1-2L17 2l5 5-10 10-2-1-4 4ZM7 12l5 5M3 22h14',
+ eraser:'M9 20l-6-6L14 3l7 7-10 10H9ZM7 10l7 7M11 20h10',
+ undo:'M9 4L3 10l6 6M3 10h11q7 0 7 6v3',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6',
+ hand:'M7 12V6a1.6 1.6 0 0 1 3.2 0V4a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v6a7 7 0 0 1-12.7 4L3 12q-1-3 2-2l2 2ZM10.2 6v4m3.2-5v5m3.2-4v5',
+ x:'M6 6l12 12M18 6 6 18',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 12l6-6m-5 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+ stacks:'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4',
+ graph:'M3 3v18h18M6 16q10 0 13-12M8 19 20 7',
+ zoom:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5',
+ compare:'M3 5h7v14H3zM14 5h7v14h-7z',
+ play:'M7 4L20 12 7 20Z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',replay:'M4 10a8 8 0 1 1 1 7M4 4v6h5M11 9l4 3-4 3Z',
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6l-2-2m2 2 2-2',
+ formula:'M5 19V5h14M5 12h7M17 15v6m-3-3h6',
+ example:'M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h5',
+ steps:'M3 18h6v-5h6V8h6M17 4l4 4-4 4',
+ left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+ eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ hide:'M3 3l18 18M9 5q7-3 13 7l-3 4M5 7l-3 5q6 10 14 6M9 10a3 3 0 0 0 5 5',
+ tap:'M10 13V5a1.8 1.8 0 0 1 3.6 0v5l6 2v4a5 5 0 0 1-5 5h-2L5 14q-1-4 2-3l3 2M6 6a6 6 0 0 1 12 0',
+ check:'M4 12l5 5L20 6',swap:'M4 8h16l-4-4m4 12H4l4 4',
+ pin:'M12 21v-5M5 16l4-5V5H7V3h10v2h-2v6l4 5Z',
+ line:'M3 17l5-5 4 4 9-10M16 6h5v5'
+}
+function icon(name,size=19){
+ return '<svg class="symbol" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[name]+'"/></svg>'
+}
+for(const b of document.querySelectorAll('[data-symbol]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.symbol))
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+function announce(msg){
+ let n=el('notice')
+ if(!n){n=document.createElement('div');n.id='notice';n.setAttribute('role','status');document.body.append(n)}
+ n.textContent=msg;n.hidden=false;clearTimeout(n.timeout);n.timeout=setTimeout(()=>n.hidden=true,2100)
+}
+bind('theme',()=>{
+ const dark=document.body.classList.toggle('dark')
+ el('theme').innerHTML=icon(dark?'sun':'moon')
+ el('theme').setAttribute('aria-pressed',dark)
+ if(typeof repaint==='function')repaint()
+})
+function setStage(on){
+ document.body.classList.toggle('immersive',on)
+ el('full').setAttribute('aria-pressed',on)
+}
+async function toggleStage(){
+ if(document.body.classList.contains('immersive')){
+  setStage(false)
+  if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+ }else{
+  setStage(true)
+  scrollTo(0,0)
+  try{await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{/* Page layout alone still offers presentation mode. */}
  }
 }
-function pageKey(k){key=k;line=null;notes[k]??=[];repaint()}
-new ResizeObserver(repaint).observe(canvas)
-function add(e){
- if(line?.id!==e.pointerId)return
- let r=canvas.getBoundingClientRect()
- line.p.push([(e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height]);repaint()
+bind('full',toggleStage);bind('exitStage',toggleStage)
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setStage(false)})
+bind('menu',()=>{stop();el('catalog').showModal();el('catalog').querySelector('.on')?.scrollIntoView({block:'nearest'})})
+el('catalog').addEventListener('click',e=>{
+ if(e.target!==el('catalog'))return
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+})
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||$('dialog[open]'))return
+ if(!$('aside').hidden)el('board').click()
+ else if($('.zoomOn'))$('.zoomOn .lensButton')?.click()
+ else if($('.compareOn'))el('compare').click()
+ else if(document.body.classList.contains('immersive'))toggleStage()
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+
+bind('stageBoard',()=>el('board').click())
+// Keep the pen controls reachable while the class works through a long solution.
+let dockFrame=0
+function dockTools(){
+ if(dockFrame)return
+ dockFrame=requestAnimationFrame(()=>{
+  dockFrame=0
+  const bar=el('markBar'),heading=$('.heading')
+  if(!bar||!heading)return
+  if(bar.hidden||scrollY<30){
+   heading.classList.remove('docked');heading.style.minHeight='';return
+  }
+  const rect=heading.getBoundingClientRect(),fixed=heading.classList.contains('docked')
+  if(!fixed&&rect.bottom<55){
+   heading.style.minHeight=rect.height+'px'
+   heading.classList.add('docked')
+  }else if(fixed&&rect.bottom>64){
+   heading.classList.remove('docked');heading.style.minHeight=''
+  }
+ })
 }
-canvas.onpointerdown=e=>{
- if(line)return
- canvas.setPointerCapture(e.pointerId);line={pen,id:e.pointerId,p:[]}
- notes[key].push(line);add(e);add(e)
-}
-canvas.onpointermove=add
-canvas.onlostpointercapture=e=>{if(line?.id===e.pointerId)line=null}
-bind('board',()=>{const a=$('aside');a.hidden=!a.hidden;el('board').classList.toggle('on',!a.hidden)})
-for(const id of ['ink','rub'])bind(id,()=>{pen=id==='ink';el('ink').classList.toggle('on',pen);el('rub').classList.toggle('on',!pen)})
-bind('undo',()=>{notes[key].pop();repaint()})
-bind('clearBoard',()=>{if(confirm('清空当前页板书？')){notes[key]=[];repaint()}})
-bind('theme',()=>document.body.classList.toggle('dark'))
-bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focus')}})
-bind('menu',()=>$('dialog').showModal())
-</script><script>const chapters=['圆与对称性','圆心角与圆周角','三点定圆','直线与圆','弧长与扇形面积','正多边形与圆']
+window.addEventListener('scroll',dockTools,{passive:true})
+window.addEventListener('resize',dockTools)
+</script>
+<script>// Keep the existing portable {pen,p} stroke format. Camera coordinates are session-only.
+const notes={},canvas=$('aside canvas'),ctx=canvas.getContext('2d')
+let key='',line=null
+const scratch=(()=>{
+ const held=new Map(),views=new Map(),unit=640
+ let mode='ink',gesture=null,cam={x:0,y:0,z:1},frame=0
+ const bounds=(v,a,b)=>Math.min(b,Math.max(a,v))
+ const project=p=>[(p.x-cam.x)/(unit*cam.z),(p.y-cam.y)/(unit*cam.z)]
+ function position(e){
+  const box=canvas.getBoundingClientRect()
+  return {x:e.clientX-box.left,y:e.clientY-box.top}
+ }
+ function fit(){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+  for(const l of notes[key]||[])for(const [x,y] of l.p){
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)
+  }
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!Number.isFinite(x0)){cam={x:0,y:0,z:1}}
+  else{
+   const z=bounds(Math.min((w-48)/((x1-x0)*unit||1),(h-48)/((y1-y0)*unit||1)),0.0000001,1.5)
+   cam={x:w/2-(x0+x1)*unit*z/2,y:h/2-(y0+y1)*unit*z/2,z}
+  }
+  views.set(key,cam);schedule()
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+ function paint(){
+  frame=0
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!views.has(key))fit()
+  const d=Math.min(devicePixelRatio,2)
+  if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d)
+  if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d)
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+  ctx.lineCap=ctx.lineJoin='round'
+  const scale=unit*cam.z,blue=document.body.classList.contains('dark')?'#88bdff':'#2061c3'
+  for(const l of notes[key]||[]){
+   ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
+   ctx.strokeStyle=blue;ctx.lineWidth=(l.pen?2.6:27)*Math.max(.15,cam.z);ctx.beginPath()
+   for(const [x,y] of l.p)ctx.lineTo(cam.x+x*scale,cam.y+y*scale)
+   ctx.stroke()
+  }
+  let gap=23*cam.z
+  while(gap<14)gap*=2
+  while(gap>36)gap/=2
+  canvas.style.backgroundSize=gap+'px '+gap+'px'
+  canvas.style.backgroundPosition=(cam.x%gap-gap/2)+'px '+(cam.y%gap-gap/2)+'px'
+  el('actual').textContent=(cam.z<.01?'<1':Math.round(cam.z*100))+'%'
+  el('undo').disabled=el('clearBoard').disabled=!notes[key]?.length
+ }
+ function zoom(z,c={x:canvas.clientWidth/2,y:canvas.clientHeight/2},anchor=project(c)){
+  cam.z=bounds(z,Math.min(cam.z,.08),8)
+  cam.x=c.x-anchor[0]*unit*cam.z;cam.y=c.y-anchor[1]*unit*cam.z;schedule()
+ }
+ function pair(){
+  const [a,b]=held.values()
+  return {center:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ }
+ function cancel(){held.clear();gesture=null;line=null}
+ function change(page){
+  cancel();key=page;notes[key]??=[]
+  cam=views.get(key)||{x:0,y:0,z:1}
+  schedule()
+ }
+ function setMode(next){
+  mode=next;cancel()
+  for(const id of ['ink','rub','pan']){
+   el(id).classList.toggle('on',id===mode);el(id).setAttribute('aria-pressed',id===mode)
+  }
+  canvas.style.cursor=mode==='pan'?'grab':'crosshair'
+ }
+ for(const id of ['ink','rub','pan'])bind(id,()=>setMode(id))
+ setMode('ink')
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||held.size>=2||[...held.values()].some(p=>p.pen))return
+  if(e.pointerType==='pen'&&held.size){if(line)notes[key].pop();cancel()}
+  e.preventDefault();canvas.setPointerCapture(e.pointerId)
+  const p=position(e);p.pen=e.pointerType==='pen';held.set(e.pointerId,p)
+  if(held.size===2){
+   if(line){if(line.p.length<=4||performance.now()-gesture.time<160)notes[key].pop();line=null}
+   const {center,distance}=pair()
+   gesture={distance,z:cam.z,anchor:project(center)};schedule();return
+  }
+  gesture={time:performance.now(),anchor:project(p)}
+  if(mode==='pan')return
+  const pt=project(p)
+  line={pen:mode==='ink',p:[pt,pt]}
+  notes[key].push(line);schedule()
+ }
+ canvas.onpointermove=e=>{
+  if(!held.has(e.pointerId))return
+  const p=position(e);Object.assign(held.get(e.pointerId),p)
+  if(held.size===2){
+   const {center,distance}=pair()
+   zoom(gesture.z*distance/gesture.distance,center,gesture.anchor)
+  }else if(line){
+   const pts=e.getCoalescedEvents?.()
+   for(const pt of pts?.length?pts:[e])line.p.push(project(position(pt)))
+   schedule()
+  }else if(gesture)zoom(cam.z,p,gesture.anchor)
+ }
+ function finish(e){
+  if(!held.has(e.pointerId))return
+  if(line&&e.type==='pointerup')line.p.push(project(position(e)))
+  held.delete(e.pointerId);line=null
+  gesture=held.size?{anchor:project(held.values().next().value)}:null;schedule()
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finish
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault();zoom(cam.z*Math.exp(-e.deltaY*.0015),position(e))
+ },{passive:false})
+ bind('zoomIn',()=>zoom(cam.z*1.3));bind('zoomOut',()=>zoom(cam.z/1.3))
+ bind('actual',()=>zoom(1));bind('fitBoard',fit)
+ bind('undo',()=>{cancel();notes[key]?.pop();schedule()})
+ bind('clearBoard',()=>{if(confirm('清空当前页板书？')){cancel();notes[key]=[];fit()}})
+ function toggle(){
+  stop();cancel()
+  const a=$('aside');a.hidden=!a.hidden
+  el('board').classList.toggle('on',!a.hidden);el('board').setAttribute('aria-pressed',!a.hidden)
+  if(!a.hidden){if($('.compareOn'))el('compare').click();schedule()}
+ }
+ bind('board',toggle);bind('exitBoard',toggle)
+ new ResizeObserver(schedule).observe(canvas)
+ return {schedule,change,clear(){cancel();views.clear();setMode('ink');el('board').setAttribute('aria-pressed','false')}}
+})()
+function repaint(){scratch.schedule()}
+function pageKey(k){scratch.change(k)}
+</script>
+<script>const chapters=['圆与对称性','圆心角与圆周角','三点定圆','直线与圆','弧长与扇形面积','正多边形与圆']
 const labs=[
 // 章 标题 问题 变量 定理 说明 例题 启发 推导 易错
 [0,'一根绳，怎样画出圆？','把绳的一端固定在 O，另一端系上粉笔。拉紧后绕一圈，什么在变，什么不变？',['转过角度',0,360,122],'定点 O 决定位置，定长 r 决定大小。','平面内，到 O 的距离等于 r（r > 0）的所有点组成圆。轨迹只有边界。','绳长 2 m，固定端向右移 1 m，再画出的圆有什么变化？','分别找出变了的量和不变的量。','圆心右移 1 m，半径仍是 2 m。两个圆大小相同，位置不同。','绳子松弛时，粉笔到 O 的距离可能小于绳长。'],
@@ -192,7 +975,8 @@ const bank=[
 [11,1,'圆内接正方形的边长为 6，外接圆半径是多少？',['3','6','3√2'],2,'连接正方形的一条对角线。','对角线是直径，长度为 6√2，半径是 3√2。'],
 [11,2,'用单位圆内接正十二边形的面积近似圆面积。按这种割圆思路，π 的近似值是多少？',['3','3.12','3.14'],0,'每个小三角形的中心角为 30°，取半径作底。','三角形的高为 1/2，面积为 1/4。十二块的总面积为 3。',2]]
 
-</script><script>// Append only, so saved answer IDs 0–43 stay unchanged.
+</script>
+<script>// Append only, so saved answer IDs 0–43 stay unchanged.
 const hnUrls={"0":"https://kaosj.com/papers/2024/07/2024-zhongkao-math-hunan-7599321075-paper/","2":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-changsha-fc80c7f755-paper/","3":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-0bb8fb9bd2-paper/","4":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-5213290517-paper/","5":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-1e32c99763-paper/","6":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-b93aa91dcd-paper/","7":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-0c46e48cee-paper/","8":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-e4b97d1b56-paper/","9":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-3bfbfbf14c-paper/","10":"https://kaosj.com/papers/2022/07/2022-zhongkao-math-hunan-68377fdadc-paper/","12":"https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-93a75b64da-paper/","14":"https://zy.21cnjy.com/23272446","15":"https://zy.21cnjy.com/23372177"}
 const hnRows=[
 [14,'2025 湖南省卷 · 正八边形窗格','窗格交弦角',11,1,'正八边形的连续四个顶点为 A、B、C、D。窗格中的两根细杆 AC 和 BD 交于 M，∠AMB 为多少？',['22.5°','45°','90°'],1,'分别求三角形 ABM 在 A 和 B 处的角。','相邻顶点间的弧为 45°。∠BAM = 22.5°。∠ABD 对着不含 B 的优弧 AD，度数为 225° ÷ 2 = 112.5°。所以 ∠AMB = 180° − 22.5° − 112.5° = 45°。'],
@@ -272,7 +1056,8 @@ function hnSketch(id){
 
 
 
-</script><script>// Keep all existing IDs stable for archived lessons. New rows are append-only.
+</script>
+<script>// Keep all existing IDs stable for archived lessons. New rows are append-only.
 sources.push(...[["2023 黑龙江哈尔滨中考","https://kaosj.com/papers/2023/07/2023-zhongkao-math-heilongjiang-e2b25012fe-paper/"],["2023 西藏中考","https://kaosj.com/papers/2023/07/2023-zhongkao-math-xizang-9258f117be-paper/"],["2022 黑龙江绥化中考","https://kaosj.com/papers/2022/07/2022-zhongkao-math-heilongjiang-suihua-c5dd465ec4-paper/"],["2023 四川自贡中考","https://kaosj.com/papers/2023/07/2023-zhongkao-math-sichuan-5b0927edae-paper/"],["2026 黑龙江龙东中考","https://kaosj.com/papers/2026/07/2026-zhongkao-math-heilongjiang-longdong-paper/"],["2024 四川眉山中考","https://kaosj.com/papers/2024/07/2024-zhongkao-math-sichuan-meishan-a180d803ce-paper/"]])
 bank.push(
 [9,0,'扇形弧长为 5π/2 cm，对应 150°。它所在圆的半径是多少厘米？',['1.5','3','6'],1,'弧长占周长的 150/360。','圆周长为 (5π/2) × 360/150 = 6π，半径为 3。',3],
@@ -358,7 +1143,7 @@ function poolView(){
  function refresh(){
   const out=[],word=el('wordFilter').value.trim().toLowerCase()
   let count=0
-  bank.forEach((q,i)=>{
+  displayBank.forEach((q,i)=>{
    const reason=blocked(i),src=sources[q[7]],tag=src?'改编自 '+src[0]:'原创'
    if(![labs[q[0]][1],q[2],families[i],tag].join(' ').toLowerCase().includes(word))return
    if([['topic',labs[q[0]][0]],['hard',q[1]],['source',el('sourceFilter').value==='2'&&isHunan(q)?2:src?0:1],['status',reason?1:0]].some(([f,v])=>+el(f+'Filter').value>=0&&+el(f+'Filter').value!==v))return
@@ -375,77 +1160,516 @@ function poolView(){
  for(const e of desk.querySelectorAll('#inside select,#wordFilter'))e.oninput=refresh
  refresh()
 }
-
-</script><script>const rad=Math.PI/180,fmt=x=>+x.toFixed(2),C='var(--green)',H='var(--orange)',I='var(--ink)',B='#518edf'
-const xy=(a,r=120)=>[Math.sin(a*rad)*r,-Math.cos(a*rad)*r]
-function triangle(h){
- const offset=h?(9-h*h)/(2*h):0
- const s=Math.min(32,112/(Math.hypot(3,offset)+offset))
- return {s,cy:50+offset*s,top:50-h*s}
+</script>
+<script>// Keep scoring/search text literal. Only the display copy can enter the HTML templates.
+function mathText(value){
+ return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  .replace(/e\^\((−\d?x)\)/g,'e<sup>$1</sup>')
+  .replace(/e²ˣ/g,'e<sup>2x</sup>')
 }
-function figure(k,v,a){
- let g='',read='',O=[0,0],R=120
- function line(p,q,c=I,d='',w=2.6){g+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
- function circle(p=O,r=R,c=C,f='none'){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+c+'" fill="'+f+'" stroke-width="2.5"/>'}
- function dot(p,t,c=I,x=10,y=20){circle(p,4,c,c);if(t)g+='<text x="'+(p[0]+x)+'" y="'+(p[1]+y)+'" fill="'+c+'" font-size="18" font-weight="600">'+t+'</text>'}
- function arc(start,n,r=R,shade=false,c=H){
- if(n<=0)return
- if(n===360){circle(O,r,c,shade?'var(--pale)':'none');return}
- g+='<path d="M'+xy(start,r)+' A'+r+' '+r+' 0 '+(n>180?1:0)+' 1 '+xy(start+n,r)+(shade?' L0 0 Z':'')+'" fill="'+(shade?'var(--pale)':'none')+'" stroke="'+c+'" stroke-width="4"/>'
+const displayBank=bank.map(([topic,difficulty,text,options,answer,hint,solution,...src])=>[
+ topic,difficulty,mathText(text),options.map(mathText),answer,mathText(hint),mathText(solution),...src])
+
+// Each colored symbol in the equation is a real control for its diagram.
+function fraction(a,b){
+ return '<span class="frac"><span>'+a+'</span><span class="mathSlash">/</span><span>'+b+'</span></span>'
+}
+
+function stepContent(i,v,index){
+ const [title,expr,line,part]=derivation(i,v)[index]
+ return '<div class="stepText" data-phase="'+index+'"><b>'+title+'</b><div class="deduce">'+expr+'</div><p>'+line+'</p></div>'
+}
+
+const valueText=(x,places=4)=>String(+x.toFixed(places))
+const indexed=(prefix,n)=>prefix+String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])
+const power=(x,n)=>x+String(n).replace(/[\d-]/g,d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])
+function readableRatio(a,b,mixed=false){
+ if(!b)return '无定义'
+ if(!a)return '0'
+ const neg=a*b<0?'−':''
+ a=Math.abs(a);b=Math.abs(b)
+ let m=a,n=b
+ while(n){const rem=m%n;m=n;n=rem}
+ const p=a/m,q=b/m
+ return neg+(q===1?p:mixed?fraction(p,q):p+'/'+q)
+}
+// Render only expressions authored in the local course, never student input.
+function linkedMath(items,make,layout=''){
+ const linked=(pos,content)=>{
+  const [part,name,tone]=items[pos]
+  return '<button type="button" data-link="'+part+'" class="term '+tone+'" title="在图中突出'+name+'" aria-label="'+name+' '+String(content).replace(/<[^>]+>/g,'')+'">'+content+'</button>'
  }
- if(k!==6&&k!==0)circle(O,R,C,'var(--pale)')
- if(k===0){g+='<circle r=\u0022120\u0022 stroke=\u0022var(--border)\u0022 stroke-dasharray=\u00224 6\u0022 fill=\u0022none\u0022/>';arc(0,v);line(O,xy(v));dot(xy(v),'P',H,xy(v,24)[0]-6,xy(v,24)[1]+6);read='绳长 5　·　已转 '+v+'°'}
- if(k===1){let p=xy(a,v*24);line(O,xy(-60),C,'6 4');line(O,p,H);dot(p,'P',H,p[0]<0?-21:9,p[1]<0?-7:21);read='OP = '+v+'　·　'+(v===5?'圆上':v<5?'圆内':'圆外')}
- if([2,4,5].includes(k)){
- let n=k===5?110:v,p=xy(-n/2),q=xy(n/2)
- arc(-n/2,n);line(O,p,C);line(O,q,C);arc(-n/2,n,26,false,C)
- if(k===5){let z=xy(v);line(z,p,B);line(z,q,B);dot(z,'P',H,xy(v,23)[0]-6,xy(v,23)[1]+6);read='∠AOB = 110°　·　∠APB = 55°'}
- else{line(p,q,B);if(k===4)line(p,q,C,'4 4',1.2);read='∠AOB = '+n+'°　·　弦长 '+fmt(10*Math.sin(n*rad/2))+' （r = 5）'}
- dot(p,'A',I,-21,-8);dot(q,'B',I,8,-8)
+ const [symbol,expr]=make(linked)
+ const legends=items.map(([part,name,tone])=>'<button class="legend '+tone+'" data-link="'+part+'"><i></i>'+name+'</button>').join('')
+ return '<div class="equation sharedEquation '+layout+'">'+(symbol?'<div class="symbolic">'+symbol+'</div>':'')+'<div class="mathLine">'+expr+'</div></div><div class="legendRow">'+legends+'</div>'
+}
+
+</script>
+<script>// Pure SVG in logical screen pixels. Every plot and its lens have separate IDs.
+const clipNumber=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
+const vecAt=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]
+const across=(p,dx=0,dy=0)=>[p[0]+dx,p[1]+dy]
+function makeDiagram(W,H,id){
+ const ink='var(--ink)',mut='var(--mut)',teal='var(--green)',blue='var(--blue)',orange='var(--orange)',white='var(--card)'
+ const mint='var(--pale)',sky='var(--ice)',sand='var(--peach)',border='var(--border)',axis='var(--axis)',solid='var(--solidText)'
+ const small=W<425,tiny=W<350,scale=clipNumber(Math.min(W/500,H/310),.8,1.35),font=Math.round(scale*16)
+ let svg=''
+ const val=n=>+n.toFixed(2),xy=p=>val(p[0])+','+val(p[1])
+ function raw(s){svg+=s}
+ function open(part='',attr=''){raw('<g '+(part?'data-part="'+part+'" ':'')+attr+'>')}
+ function close(){raw('</g>')}
+ function text(p,s,c=ink,size=font,weight=600,align='middle',attr=''){
+  raw('<text x="'+val(p[0])+'" y="'+val(p[1])+'" text-anchor="'+align+'" dominant-baseline="central" fill="'+c+'" font-size="'+val(size)+'" font-weight="'+weight+'" '+attr+'>'+s+'</text>')
+ }
+ function box(x,y,w,h,fill,r=8,stroke='none',extra=''){
+  raw('<rect x="'+val(x)+'" y="'+val(y)+'" width="'+val(Math.max(w,0))+'" height="'+val(Math.max(h,0))+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" '+extra+'/>')
+ }
+ function path(d,stroke=ink,width=2,fill='none',extra=''){
+  raw('<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="'+fill+'" '+extra+'/>')
+ }
+ function polygon(points,fill,c='none',width=1,extra=''){path('M'+points.map(xy).join('L')+'Z',c,width,fill,extra)}
+ function line(p,q,c=ink,width=2,dash='',extra=''){path('M'+xy(p)+'L'+xy(q),c,width,'none',(dash?'stroke-dasharray="'+dash+'" ':'')+extra)}
+ function circle(p,r,fill='none',c='none',width=1,extra=''){
+  raw('<circle cx="'+val(p[0])+'" cy="'+val(p[1])+'" r="'+val(Math.max(0,r))+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>')
+ }
+ function oval(p,rx,ry,fill,alpha=1){
+  raw('<ellipse cx="'+val(p[0])+'" cy="'+val(p[1])+'" rx="'+val(rx)+'" ry="'+val(ry)+'" fill="'+fill+'" opacity="'+alpha+'"/>')
+ }
+ function dot(p,c=ink,sz=5.5,halo=false){
+  if(halo)circle(p,sz+6,c,'none',0,'opacity=".16"')
+  circle(p,sz,c,white,2)
+ }
+ function approx(s,z){
+  return [...String(s)].reduce((m,ch)=>m+(ch===' '?0.31:/[.·:]/.test(ch)?.31:/[㐀-鿿（）]/.test(ch)?1.02:/[₀-₉]/.test(ch)?.43:.64)*z,0)
+ }
+ function pill(pt,s,c=ink,z=font,bg=white,weight=600,pad=7){
+  const w=approx(s,z)+2*pad,h=z+10,x=clipNumber(pt[0],w/2+2,W-w/2-2),y=clipNumber(pt[1],h/2+2,H-h/2-2)
+  box(x-w/2,y-h/2,w,h,bg,Math.min(9,h/2),'none','opacity=".96"')
+  text([x,y],s,c,z,weight)
+ }
+ function arrow(p,q,c=mut,width=1.8,sz=6){
+  const a=Math.atan2(q[1]-p[1],q[0]-p[0])
+  line(p,q,c,width)
+  for(const b of [a+.59,a-.59])line(q,across(q,-Math.cos(b)*sz,-Math.sin(b)*sz),c,width)
+ }
+ function fade(key,from,to,vertical=false){
+  const name=id+key
+  raw('<defs><linearGradient id="'+name+'" x1="0" x2="'+(vertical?0:1)+'" y1="0" y2="'+(vertical?1:0)+'"><stop stop-color="'+from+'"/><stop offset="1" stop-color="'+to+'"/></linearGradient></defs>')
+  return 'url(#'+name+')'
+ }
+ function scene(msg,p=[W/2,H/2],map=null){return [svg,msg,{x:p[0],y:p[1]},map]}
+ return {ink,mut,teal,blue,orange,white,mint,sky,sand,border,axis,solid,small,tiny,scale,font,val,xy,raw,open,close,text,box,path,polygon,line,circle,oval,dot,approx,pill,arrow,fade,scene}
+}
+
+</script>
+<script>const demoNames=['定长画圆','点与圆的位置','弦与弧','沿直径对折','等圆中的角与弧','圆周角','三点定圆','直线与圆','切线判定','弯道弧长','扇形面积','正多边形']
+const controlNames=['旋转角','距离 OP','圆心角','对折角','圆心角','点 P 的位置','高度 h','距离 d','夹角','圆心角','展开角','边数 n']
+const alternative=[360,5,180,180,135,95,0,5,90,240,180,12]
+const choiceSet=()=>null
+const lessonMode={
+ id:'circle',icon:'circle',nudge:i=>i===6||i===11,
+ param:(i,v)=>valueText(v,1)+([1,6,7,11].includes(i)?'':'°'),
+ demo({i,min,max,state,set,tick,startRecord}){
+  if(i===11||i===6){
+   const stops=i===11?[3,4,5,6,8,10,12,16,20,24]:[4,3,2,1,.5,0,.5,2,5]
+   set(stops[0]);startRecord()
+   tick(stops.length*1040,ms=>set(stops[Math.min(stops.length-1,Math.floor(ms/1040))]),'demo')
+   return
+  }
+  const script=[
+   [0,90,180,270,360],[1.5,5,5,7],[25,90,180],[0,90,180],[20,75,135,175],
+   [72,180,288],[],[0,5,5,7],[20,60,90],[0,90,180,270,360],[0,90,180,270,360]
+  ][i]
+  const easing=f=>(1-Math.cos(f*Math.PI))/2
+  set(script[0]);startRecord()
+  const period=i===3?2350:i===5?3100:1810
+  tick((script.length-1)*period,t=>{
+   const u=t/period,j=Math.min(script.length-2,Math.floor(u))
+   set(script[j]+(script[j+1]-script[j])*easing(u-j))
+  },'demo')
+ }
+}
+const deg=Math.PI/180
+const polarAt=(o,r,a)=>[o[0]+Math.sin(a*deg)*r,o[1]-Math.cos(a*deg)*r]
+const clockwise=(o,p)=>(Math.atan2(p[0]-o[0],o[1]-p[1])/deg+360)%360
+const normAngle=a=>(a%360+360)%360
+function circlePosition(v){return v===5?'圆上':v>5?'圆外':'圆内'}
+const chordLength=v=>10*Math.sin(v*deg/2)
+const arcMeasure=v=>v*Math.PI/30
+const areaMeasure=v=>v*Math.PI/10
+const circumradius=v=>(9+v*v)/(2*v)
+const relation=v=>v===5?'相切':v<5?'相交':'相离'
+const snapAngle=(v,marks=[0,45,60,90,120,135,150,180,270,360])=>marks.find(n=>Math.abs(n-v)<1.45)??v
+
+</script>
+<script>// Clockwise angles start at twelve o'clock. The same projection is used for drawing and dragging.
+function figure(k,v,W=560,H=320,id='circle',fold=1,angle=50){
+ const {ink,mut,teal,blue,orange,white,mint,sky,sand,border,axis,solid,small,tiny,scale,font:F,val,xy,raw,open,close,text,box,path,polygon,line,circle,oval,dot,pill,arrow,fade,scene}=makeDiagram(W,H,id)
+ const mid=W/2,cy=H/2,O=[mid,cy],R=Math.min(mid-38,cy-32),s=scale
+ const place=(a,r=R,c=O)=>polarAt(c,r,a)
+ const label=(p,t,c=ink,z=F)=>text([clipNumber(p[0],11,W-11),clipNumber(p[1],12,H-12)],t,c,z,660,'middle','class="pinLabel"')
+ function pin(p,name,c=ink,dx=-15,dy=17,active=false){
+  dot(p,c,active?6.3:5,active)
+  if(name)label(across(p,dx,dy),name,c)
+ }
+ function center(o=O){pin(o,'O',ink,-14*s,16*s)}
+ function arc(o,r,a,delta,c,width=3,fill='none'){
+  if(Math.abs(delta)<.00001)return
+  if(Math.abs(delta)>=359.999){circle(o,r,fill,c,width);return}
+  const p=polarAt(o,r,a),q=polarAt(o,r,a+delta)
+  const d='M'+xy(p)+' A'+val(r)+' '+val(r)+' 0 '+(Math.abs(delta)>180?1:0)+' '+(delta>0?1:0)+' '+xy(q)
+  path(d+(fill!=='none'?' L'+xy(o)+'Z':''),c,width,fill)
+ }
+ function corner(q,a,b,len=13*s,c=mut){
+  const p=polarAt(q,len,a),w=polarAt(q,len,b)
+  path('M'+xy(p)+'L'+xy(across(p,w[0]-q[0],w[1]-q[1]))+'L'+xy(w),c,1.6)
+ }
+ function base(o=O,r=R,fill=white,color=teal){circle(o,r,fill,color,2.5)}
+ function ticks(o,r){
+  for(let a=0;a<360;a+=15)line(polarAt(o,r+5,a),polarAt(o,r+(a%90===0?12:8),a),a%90===0?mut:axis,1.1)
+ }
+ function fullTurn(x,y,state){
+  if(Math.hypot(x-mid,y-cy)<8)return state.v
+  const a=clockwise(O,[x,y])
+  return snapAngle(a<2&&state.v>180?360:a)
+ }
+ function bisectAngle(p,a,b,r,color,tag){
+  const start=clockwise(p,a),t=clockwise(p,b)
+  const delta=(t-start+540)%360-180
+  arc(p,r,start,delta,color,1.6,color===orange?sand:sky)
+  if(tag)label(polarAt(p,r+14*s,start+delta/2),tag,color,Math.max(12,F-2))
+ }
+ if(k===0){
+  const p=place(v),nib=Math.min(1.35,Math.max(.82,s)),tail=[p[0]+(p[0]>mid?-1:1)*44*nib,p[1]+(p[1]>cy?-1:1)*33*nib]
+  circle(O,R,'none',axis,1.4,'stroke-dasharray="4 6"')
+  ticks(O,R)
+  open('trace')
+  arc(O,R,0,v,teal,4.3)
+  dot(place(0),teal,4)
+  close()
+  open('radius')
+  line(O,p,blue,2.8)
+  line(O,p,white,1,'2 6')
+  const off=v>=90&&v<270?1:-1
+  const rp=polarAt(place(v,R*.54),20*s,v+off*90)
+  pill(rp,'r = 5',blue,F-1,sky)
+  close()
+  open('point')
+  const rot=Math.atan2(tail[1]-p[1],tail[0]-p[0])/deg
+  open('','transform="translate('+xy(p)+') rotate('+rot+') scale('+nib+')"')
+  oval([37,4],29,7,ink,.085)
+  // A chalk holder, with a colored nib at the end of the cord.
+  path('M3 -4H21V4H3Z','#a66d34',1,'#ffebc9')
+  box(15,-7,44,14,'#ffb14c',4,'#bd711d')
+  line([20,-3.6],[54,-3.6],'#ffdb85',2)
+  box(16,-7,5,14,'#b76a1c',1)
+  box(55,-7,6,14,'#e8841e',2)
+  close()
+  dot(p,orange,6,true)
+  label(place(v,R+20*s),'P',orange)
+  close()
+  open('center')
+  circle(O,10*s,white,axis,1)
+  circle(O,6.6*s,ink,white,1)
+  circle(across(O,-2,-2),1.8,white)
+  label(place(v+180,21*s),'O',ink)
+  close()
+  return scene(v===360?'已画一周':v===0?'准备画圆':'已转 '+v+'°',p,fullTurn)
+ }
+ if(k===1){
+  const r=Math.min(mid-22,cy-24)*5/7,p=place(angle,r*v/5)
+  open('circle')
+  base(O,r,mint)
+  close()
+  open('radius')
+  const a=normAngle(angle-105)
+  const end=place(a,r)
+  line(O,end,teal,2.2,'6 4')
+  dot(end,teal,4)
+  label(place(a,r+18),'5',teal)
+  close()
+  open('distance')
+  line(O,p,blue,3);close()
+  open('point')
+  pin(p,'',orange,0,0,true)
+  if(v!==0)label(place(angle,r*v/5+15),'P',orange)
+  else label(across(p,0,-22),'P = O',orange)
+  close()
+  if(v>.2){
+   dot(O,ink,4)
+   label(place(angle+125,18),'O')
+  }
+  return scene('P 在'+circlePosition(v),p,(x,y)=>{
+   const distance=Math.min(7,Math.hypot(x-mid,y-cy)/r*5)
+   return [Math.abs(distance-5)<.22?5:distance,clockwise(O,[x,y])]
+  })
+ }
+ if(k===2){
+  const p=place(-90),q=place(v-90)
+  base();open('angle')
+  line(p,O,teal,2,'5 4');line(O,q,teal,2,'5 4')
+  arc(O,R*.23,-90,v,teal,1.4,mint)
+  close()
+  open('arc');arc(O,R,-90,v,orange,4.6);close()
+  open('chord');line(p,q,blue,3.4);close()
+  pin(p,'A',blue,-17,0)
+  dot(q,orange,6,true);label(place(v-90,R+17),'B',orange)
+  center()
+  pill(across(O,6,R*.56),v===180?'直径 AB':v+'°',teal,F,mint)
+  return scene('弦长 '+valueText(chordLength(v),2),q,(x,y)=>snapAngle(90+Math.atan2(x-mid,Math.max(0,cy-y))/deg))
  }
  if(k===3){
- let t=Math.cos(v*rad),p=[-96,-72],q=[96*t,-72]
- line([0,-144],[0,144],I,'6 4');line(p,[96,-72],B);line(O,p)
- g+='<path d="M0 -120 A120 120 0 0 1 0 120Z" fill="#feab5366" stroke="'+H+'" stroke-width="2" transform="scale('+t+' 1)"/>'
- line([0,-72],q,H);dot([0,-72],'M',I,6,22);dot(p,'A',I,-20,-6);dot(q,'B′',H,5,-10);read=v===180?'完全重合　·　AM = BM':'对折 '+v+'°　·　橙色为翻折的半圆'
+  const r=R*.96,phi=v*deg,u=Math.cos(phi),length=.8*r
+  const m=across(O,0,-r*.6),a=across(m,-length),b=across(m,length),moving=across(m,length*u)
+  const top=across(O,0,-r),bottom=across(O,0,r)
+  base(O,r,mint)
+  open('chord')
+  line(a,b,blue,2.7)
+  dot(b,blue)
+  if(v>26)label(across(b,16,-7),'B',blue)
+  close()
+  open('fold')
+  const ellipse='M'+xy(top)+'A'+Math.max(.001,Math.abs(u)*r)+' '+r+' 0 0 '+(u<0?0:1)+' '+xy(bottom)
+  path(ellipse+'Z',orange,1.9,'#ffad4857')
+  line(m,moving,orange,3.2)
+  dot(moving,orange,5.2,true)
+  if(v<159)label(across(moving,u<0?-10:11,-17),v===0?'B':'B′',orange)
+  close()
+  open('axis')
+  line(across(top,0,-19),across(bottom,0,19),teal,2.5,'5 4')
+  corner(m,90,180,13*s,teal)
+  for(const side of [-1,1])line(across(m,side*length/2,-4),across(m,side*length/2,4),blue,2)
+  close()
+  dot(a,blue);label(across(a,-17,0),'A',blue)
+  if(v>=159)label(across(moving,6,-18),v===180?'A = B′':'B′',orange,F-2)
+  pin(m,'M',ink,-13,16);center()
+  return scene(v===180?'两端重合':'翻折 '+v+'°',moving,(x,y)=>Math.acos(clipNumber((x-mid)/length,-1,1))/deg)
+ }
+
+ if(k===4){
+  const r=Math.min((W-86)/4,(H-90)/2)
+  const centers=[[W*.253,cy],[W*.747,cy]]
+  const desc=[[-110,'A','B'],[40,'C','D']]
+  function pair(j){
+   const c=centers[j],alpha=desc[j][0],a=alpha-v/2,b=alpha+v/2
+   const l=polarAt(c,r,a),u=polarAt(c,r,b)
+   base(c,r,white)
+   open('angle')
+   line(c,l,teal,1.8);line(c,u,teal,1.8)
+   arc(c,r*.3,a,v,teal,1.5,mint)
+   close()
+   open('arc');arc(c,r,a,v,orange,4.5);close()
+   open('chord')
+   line(l,u,blue,2.5)
+   dot(l,blue,4.5);dot(u,blue,4.5)
+   close()
+   label(polarAt(c,r+14,a),desc[j][1],ink,F-1)
+   label(polarAt(c,r+14,b),desc[j][2],ink,F-1)
+   dot(c,ink,4)
+   label(polarAt(c,r*.39,alpha+180),indexed('O',j+1),ink,F-1)
+   text([c[0],cy+r+34],v+'°',teal,F)
+   return u
+  }
+  const q=pair(0);pair(1)
+  return scene('弦长 '+valueText(chordLength(v),2),q,(x,y)=>{
+   const j=Number(x>=mid),a=clockwise(centers[j],[x,y])
+   return snapAngle(Math.min(175,2*Math.abs(normAngle(a-desc[j][0]+180)-180)))
+  })
+ }
+ if(k===5){
+  const a=place(-55),b=place(55),p=place(v),near=Math.min(v-55,305-v)
+  base()
+  open('arc');arc(O,R,-55,110,orange,4.6);close()
+  open('central')
+  line(O,a,teal,2);line(O,b,teal,2)
+  arc(O,R*.27,-55,110,teal,1.7,mint)
+  label(across(O,0,-R*.42),'110°',teal,F-1)
+  close()
+  open('inscribed')
+  line(p,a,blue,2.4);line(p,b,blue,2.4)
+  bisectAngle(p,a,b,Math.min(.25*R,R*Math.sin(near*deg/2)*1.1),blue,'55°')
+  dot(p,blue,6.1,true)
+  label(place(v,R+17),'P',blue)
+  close()
+  pin(a,'A',ink,-13,-13);pin(b,'B',ink,13,-13)
+  center()
+  return scene('圆周角 55°',p,(x,y)=>clipNumber(clockwise(O,[x,y]),72,288))
  }
  if(k===6){
- let {s,cy,top}=triangle(v)
- O=[0,cy];let b=50,p=[-3*s,b],q=[3*s,b],z=[0,top]
- if(v)circle(O,Math.hypot(3*s,b-cy))
- line(p,q);line(p,z);line(z,q);line([0,-170],[0,176],B,'6 4')
- const m=[-1.5*s,b-v*s/2]
- line([m[0]-v*80,m[1]-240],[m[0]+v*80,m[1]+240],H,'5 4')
- dot(p,'A',I,-22,12);dot(q,'B');dot(z,'C',I,10,-9)
- read=v?'外接圆半径 '+fmt((9+v*v)/(2*v))+'　·　AB = 6':'三点共线　·　不存在外接圆'
+  const top=H*.40-v*H*.062,rr=v?circumradius(v):0
+  const sc=v?Math.min((H-top-24)/(2*rr),(mid-32)/rr):Math.min(W*.102,H*.17)
+  const c=[mid,top],a=across(c,-3*sc,v*sc),b=across(c,3*sc,v*sc),o=across(c,0,rr*sc)
+  const m=vecAt(a,c,.5),q=vecAt(a,b,.5)
+  if(v){
+   open('outer');base(o,rr*sc,mint);line(o,a,teal,2);line(o,b,teal,2);line(o,c,teal,2);close()
+  }
+  open('points')
+  polygon([a,b,c],'none',ink,1.9)
+  close()
+  open('ab')
+  line([mid,8],[mid,H-8],blue,2.1,'7 5')
+  if(v)corner(q,90,0,Math.min(11,sc*.45),blue)
+  close()
+  open('ac')
+  const u=y=>[m[0]+v*(y-m[1])/3,y]
+  line(u(7),u(H-7),orange,2.1,'7 5')
+  if(v)corner(m,clockwise(m,c),clockwise(m,c)+90,Math.min(10,.45*sc),orange)
+  close()
+  pin(a,'A',ink,-13,11);pin(b,'B',ink,13,11);pin(c,'C',orange,0,-14,true)
+  if(v){
+   pin(o,'O',teal,19,Math.abs(q[1]-o[1])<16?-16:0)
+  }else{
+   pill([mid,H*.79],'两条中垂线平行',orange,F,sand)
+  }
+  return scene(v?'半径 '+valueText(rr,2):'无法定圆',v?o:c,(x,y)=>(H*.4-y)/(H*.062))
  }
  if(k===7){
- let y=-24*v;line([-200,y],[200,y],H);line(O,[0,y],I,'4 3')
- if(v<=5)for(let t of [-1,1])dot([t*Math.sqrt(Math.max(0,R*R-y*y)),y],'',H)
- read='r = 5　·　'+(v<5?'相交，两个交点':v===5?'相切，一个交点':'相离，没有交点')
+  const r=Math.min((H-64)/2.4,mid*.68),o=across(O,0,.2*r),t=across(o,0,-r*v/5)
+  open('radius')
+  base(o,r,mint)
+  const p=polarAt(o,r,138)
+  line(o,p,teal,2.3);dot(p,teal,4)
+  label(across(vecAt(o,p,.55),12,-7),'5',teal)
+  close()
+  open('line')
+  line([19,t[1]],[W-19,t[1]],orange,3.2)
+  label([W-24,t[1]-17],'ℓ',orange)
+  close()
+  open('distance')
+  line(o,t,blue,2.4,'5 4')
+  if(v>.9)corner(t,90,180,Math.min(r*.15,13),blue)
+  if(v>0)dot(t,blue,3.8)
+  label([mid-27*s,v>1?(t[1]+o[1])/2:t[1]-17],'d = '+v,blue,F-1)
+  close()
+  if(v<=5){
+   const delta=r*Math.sqrt(Math.max(0,1-(v/5)**2))
+   open('line')
+   if(v!==5)pin(across(t,-delta),'A',orange,-10,-16)
+   pin(across(t,delta),v===5?'T':'B',orange,10,-16,true)
+   close()
+  }
+  pin(o,'O',ink,-13,17)
+  return scene(relation(v)+' '+(v<5?2:v===5?1:0)+' 个交点',t,(x,y)=>{const d=(o[1]-y)*5/r;return Math.abs(d-5)<.16?5:d})
  }
  if(k===8){
- let t=[0,-R],z=l=>[l*Math.sin(v*rad),-R+l*Math.cos(v*rad)]
- line(O,t);line(z(-230),z(350),H);dot(t,'T',I,-20,-8)
- if(v<90)dot(z(240*Math.cos(v*rad)),'',H)
- else g+='<path d="M0 -106 H14 V-120" stroke="'+I+'" fill="none" stroke-width="2"/>'
- read=v===90?'OT ⊥ 直线　·　相切':'∠'+ ' = '+v+'°　·　相交'
+  const r=Math.min(mid-46,cy-29),t=place(0,r),dir=[Math.sin(v*deg),Math.cos(v*deg)]
+  const pt=len=>across(t,len*dir[0],len*dir[1])
+  const pos=Math.min((mid-13)/dir[0],(H-t[1]-9)/Math.max(1e-6,dir[1]))
+  const neg=Math.min((mid-13)/dir[0],(t[1]-8)/Math.max(1e-6,dir[1]))
+  base(O,r,mint)
+  open('radius');line(t,O,blue,2.6);close()
+  open('line');line(pt(-neg),pt(pos),orange,3);close()
+  open('angle')
+  if(v===90)corner(t,90,180,17*s,teal)
+  else{
+   arc(t,r*.28,180-v,v,teal,1.7,white)
+   dot(pt(2*r*dir[1]),orange,5.5,true)
+  }
+  label(polarAt(t,r*.5,180-v*.5),v+'°',teal,F)
+  close()
+  center()
+  pin(t,'T',orange,-15,-12,true)
+  return scene(v===90?'垂直，相切':'相交，两点',t,(x,y)=>Math.atan2(Math.abs(x-mid),Math.max(0,y-t[1]))/deg)
  }
- if(k===9||k===10){
- circle(O,R,C,'var(--card)');arc(0,v,R,k===10);line(O,xy(0));line(O,xy(v));dot(xy(v),'',H)
- read=k===9?'弧长 ≈ '+fmt(v*Math.PI/30)+' m':'面积 ≈ '+fmt(v*Math.PI/10)+' cm²　·　弧长 ≈ '+fmt(v*Math.PI/30)+' cm'
+
+ if(k===9){
+  const r=R-3,p=place(v,r),lane=r*.085
+  open('track')
+  circle(O,r,'none',border,2*lane)
+  circle(O,r-lane,'none',axis,1.2)
+  circle(O,r+lane,'none',axis,1.2)
+  circle(O,r,'none',white,2,'stroke-dasharray="6 6"')
+  close()
+  open('arc')
+  arc(O,r,0,v,orange,Math.max(5,r*.058))
+  close()
+  open('angle')
+  line(O,place(0,r),mut,1.6,'5 4')
+  line(O,p,blue,2.4)
+  arc(O,r*.25,0,v,blue,1.5,sky)
+  close()
+  open('radius');line(O,place(-125,r),teal,2.3)
+  pill(place(-125,r*.63),'6 m',teal,F-1,mint)
+  close()
+  center()
+  open('arc')
+  // Runner painted from above, facing along the tangent.
+  open('','transform="translate('+xy(p)+') rotate('+v+') scale('+s+')"')
+  oval([0,3],14,9,'#123441',.18)
+  const gait=4*Math.sin(v*deg*16)
+  for(const sign of [-1,1]){
+   line([-3,2*sign],[-10+sign*gait,5*sign],'#17364d',4.4)
+   line([-10+sign*gait,5*sign],[-13+sign*gait,5*sign],'#f49c20',3.8)
+   path('M0 '+(5*sign)+'L'+(4+sign*gait)+' '+(9*sign)+'L'+(8+sign*gait)+' '+(7*sign),'#b16b42',3.3)
+  }
+  box(-6,-7,11,14,'#ffb432',4,'#b56314')
+  circle([5,0],5.4,'#17364d','#e39454',1.7)
+  close();close()
+  return scene('弧长 ≈'+valueText(arcMeasure(v),2)+' m',p,fullTurn)
+ }
+ if(k===10){
+  const r=R+7,a=-v/2,n=Math.max(1,Math.ceil(v/15)),p=place(v/2,r)
+  circle(O,r,'none',axis,1,'stroke-dasharray="4 6"')
+  open('area')
+  const wash=fade('Paper','#b5eadd','#4dbfa6',true)
+  if(v>0){
+   arc(O,r,a,v,teal,1,wash)
+   for(let j=0;j<n;j++){
+    const u=a+v*j/n,w=v/n
+    if(j%2===1)arc(O,r-2,u,w,'none',0,'#105c5524')
+    line(place(u,r*.16),place(u,r-2),'#236c69',1.1,'','opacity=".45"')
+    if(w>7&&r>95){
+     const z=u+w*.5
+     polygon([place(z-2.3,r*.75),place(z,r*.82),place(z+2.3,r*.75),place(z,r*.68)],'#fffbdb8a')
+    }
+   }
+   arc(O,r*.89,a,v,'#fff7d9',1.3)
+  }
+  close()
+  open('arc');arc(O,r,a,v,orange,3.7);close()
+  open('radius')
+  for(const q of [a,-a])line(place(q,-r*.12),place(q,r),blue,4.2)
+  circle(O,7*s,white,blue,2)
+  circle(O,3*s,blue)
+  close()
+  open('angle')
+  arc(O,r*.28,a,v,teal,1.8)
+  pill([mid,cy+Math.min(35,r*.3)],v+'°',ink,Math.max(13,F-1),white)
+  close()
+  dot(p,orange,5.4,true)
+  return scene('面积 ≈'+valueText(areaMeasure(v),2)+' cm²',p,(x,y)=>snapAngle(2*Math.abs(normAngle(clockwise(O,[x,y])+180)-180)))
  }
  if(k===11){
- let n=360/v
- for(let j=0;j<v;j++){let p=xy(j*n);line(O,p,C,'3 4',1);line(p,xy((j+1)*n),B);circle(p,2,B,B)}
- line(O,xy(0),H);line(O,xy(n),H);arc(0,n,36);read='中心角 ≈ '+fmt(n)+'°　·　内角 ≈ '+fmt(180-n)+'°'
+  const a=360/v,p=place(0),q=place(a),m=vecAt(p,q,.5)
+  base(O,R,white)
+  open('polygon')
+  for(let i=0;i<v;i++){
+   const l=place(i*a),u=place((i+1)*a)
+   polygon([O,l,u],i%2===0?mint:sky)
+   line(O,l,axis,1.3,'4 4')
+   line(l,u,blue,2.6)
+   dot(l,blue,v>16?3.1:4.2)
+  }
+  close()
+  open('angle')
+  polygon([O,p,q],sand)
+  line(O,p,orange,2.7);line(O,q,orange,2.7);line(p,q,blue,2.6)
+  arc(O,R*.3,0,a,orange,2)
+  close()
+  open('apothem')
+  line(O,m,teal,2.2,'4 4')
+  if(v<=12)corner(m,clockwise(m,q),clockwise(m,O),9*s,teal)
+  dot(m,teal,3.4)
+  close()
+  label(place(0,R+16),'A',blue)
+  label(place(a,R+16),'B',blue)
+  center()
+  return scene('中心角 '+valueText(a,2)+'°',m)
  }
- if(k!==6||v)dot(O,'O',I,-22,20)
- return [g,read]
+ throw new RangeError('未知圆实验')
 }
-
-
-</script><script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
+</script>
+<script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
 const markPages=new Map(), markBar=el('markBar')
 let markMode='move',markList=[],markLayers=[],drawing=null
 const markObserver=new ResizeObserver(entries=>{
@@ -476,15 +1700,15 @@ function detachMarks(){
  finishMark()
  markObserver.disconnect()
  markLayers=[];drawing=null;markBar.hidden=true
- $('article').classList.remove('marking')
+ document.body.classList.remove('marking')
 }
 function markButtons(){
  el('backMark').disabled=el('cleanMark').disabled=!markList.length
 }
 function chooseMark(mode){
  finishMark();markMode=mode
- if(mode!=='move')stop()
- $('article').classList.toggle('marking',mode!=='move')
+ if(mode!=='move'){stop();displays.forEach(stage=>stage.closeLens())}
+ document.body.classList.toggle('marking',mode!=='move')
  for(const b of markBar.querySelectorAll('[data-tool]')){
   b.classList.toggle('on',b.dataset.tool===mode)
   b.setAttribute('aria-pressed',String(b.dataset.tool===mode))
@@ -500,8 +1724,7 @@ bind('cleanMark',()=>{
 function markFrame(c){
  const w=c.clientWidth,h=c.clientHeight
  if(!c.diagram)return [0,0,w,h]
- const unit=Math.min(w/432,h/380)
- return [w/2,h/2,unit,unit]
+ return [w/2,h/2,w/432,h/380]
 }
 function paintMarks(c){
  const w=c.clientWidth,h=c.clientHeight
@@ -538,7 +1761,7 @@ function attachMarks(id){
    const p=document.createElement('p');p.className='explanation';n.replaceWith(p);p.append(n)
   }
  }
- document.querySelectorAll('article h1,article .grid,article h2,article .fact,article .explanation').forEach((block,zone)=>{
+ ;[...document.querySelectorAll('#titleBlock h1,#stageA .grid,article h2,article .fact,article .explanation'),document.querySelector('#stageB .grid'),document.querySelector('.formulaCard')].forEach((block,zone)=>{
   const c=document.createElement('canvas')
   c.className='markLayer';c.zone=zone;c.diagram=block.classList.contains('grid')
   c.setAttribute('aria-hidden','true')
@@ -563,65 +1786,446 @@ function attachMarks(id){
  })
  chooseMark(markMode);markButtons()
 }
+</script>
+<script>function linkedItems(i,v){
+ const keys=['radius半径 trace轨迹 point笔尖','distance点距 radius半径 point位置','chord弦 angle圆心角 arc弧','chord弦 axis对称轴 fold折叠','chord弦 angle圆心角 arc弧','inscribed圆周角 central圆心角 arc弧','ab中垂线AB outer外接圆 ac中垂线AC','distance圆心距 radius半径 line直线','radius半径 angle夹角 line直线','angle圆心角 radius半径 arc弧长','radius半径 area面积 arc弧长','polygon多边形 apothem边心距 angle中心角'][i]
+ return keys.split(' ').map((s,j)=>{const key=s.match(/^[a-z]+/)[0];return [key,s.slice(key.length),['blue','teal','orange'][j]]}).filter(([key])=>key!=='outer'||v>0)
+}
+function factDisplay(i,original){return original}
+function derivation(i,v){
+ const op=v===5?' = ':v<5?' &lt; ':' &gt; ',n=valueText(v,2),a=n+'°',angle=v?valueText(360/v,2):0,share=readableRatio(Math.round(v*100),36000)
+ switch(i){
+ case 0:return [['固定圆心','O','绳子的一端固定在 O。','center'],['拉紧绳子','OP = 5','转动时保持绳长不变。','radius'],['观察轨迹','已转 '+a,'转满一周，笔尖的轨迹就是圆。','trace']]
+ case 1:return [['找半径','r = 5','先确定圆的大小。','radius'],['比较距离','OP = '+n+op+'r','量出点到圆心的距离。','distance'],['判断位置','P 在'+circlePosition(v),'距离小于、等于、大于半径依次对应圆内、圆上、圆外。','point']]
+ case 2:return [['确定两端','∠AOB = '+a,'两条半径确定 A、B 两点。','angle'],['连线段','AB '+(v===180?'=':'&lt;')+' 10','直径是圆中最长的弦。','chord'],['沿圆周走',v===180?'半圆':'劣弧 AB','弧是圆周的一部分，弦是线段。','arc']]
+ case 3:return [['找对称轴','OM ⊥ AB','过圆心作弦的垂线。','axis'],['沿直径折','已折 '+a,'折到 180°，弦的两个端点重合。','fold'],['平分弦','AM = BM = 4','由直角三角形得 AM² = 5² − 3²。','chord']]
+ case 4:return [['比较圆心角','圆心角均为 '+a,'两个圆半径相等。','angle'],['比较弧','所对劣弧相等','把两个圆心和角的两边分别重合。','arc'],['比较弦','对应弦相等','两端点分别重合，弦也就重合。','chord']]
+ case 5:return [['锁定弧','弧 AB','点 P 在另一段弧上移动。','arc'],['读圆心角','∠AOB = 110°','两边经过弧的两个端点。','central'],['取一半','∠APB = 55°','同弧所对的圆周角等于圆心角的一半。','inscribed']]
+ case 6:return [['从两点出发','OA = OB','圆心在 AB 的垂直平分线上。','ab'],['加入第三点','h = '+n,'圆心也必须位于 AC 的垂直平分线上。','ac'],[v?'找到唯一交点':'两线平行',v?'R ≈ '+valueText(circumradius(v),2):'三点共线','两条中垂线'+(v?'相交于外接圆圆心。':'没有交点，不能定圆。'),v?'outer':'points']]
+ case 7:return [['作垂线','d = '+n,'圆心到直线的距离取垂线段长。','distance'],['比较半径','d'+op+'r','半径为 5。','radius'],['数交点',relation(v)+' · '+(v<5?2:v===5?1:0)+' 个交点','只有 d 等于 r 时恰好有一个公共点。','line']]
+ case 8:return [['连接半径','OT = r','T 在圆上，直线经过 T。','radius'],['观察夹角','夹角为 '+a,'转动直线，观察第二个交点。','angle'],['判断切线',v===90?'相切':'相交','经过半径外端且垂直于这条半径的直线是切线。','line']]
+ case 9:return [['算整圈','C = 12π m','半径是 6 m，周长为 2πr。','radius'],['取比例','占整圈的 '+share,'用圆心角的度数除以 360。','angle'],['求弧长','ℓ ≈ '+valueText(arcMeasure(v),2)+' m','用周长乘刚才的比例。','arc']]
+ case 10:return [['算整圆','πr² = 36π cm²','扇骨长 6 cm。','radius'],['取比例','占整圆的 '+share,'圆心角为 '+a+'，面积和弧长按相同比例变化。','arc'],['求面积','S ≈ '+valueText(areaMeasure(v),2)+' cm²','也可以用弧长乘半径再除以 2。','area']]
+ case 11:return [['等分整圆','n = '+n,'连接圆心与各顶点，得到全等的等腰三角形。','polygon'],['求中心角','360° ÷ '+n+' ≈ '+angle+'°','每个三角形在圆心处的角相同。','angle'],['求内角','内角 ≈ '+valueText(180-360/v,2)+'°','一个内角等于相邻两个底角的和，与中心角互补。','polygon']]
+ }
+}
+function liveFormula(i,v){
+ const steps=derivation(i,v),items=linkedItems(i,v)
+ return linkedMath(items,t=>[['OP = r','比较 OP 与 r','弦与弧','垂径定理','等圆中','同弧所对的角','三点定圆','比较 d 与 r','切线判定','ℓ = nπr / 180','S = nπr² / 360','中心角 = 360° / n'][i],steps.slice(1).map(([,s,,key])=>{const j=items.findIndex(x=>x[0]===key);return j<0?s:t(j,s)}).join('　')],'compound')
+}
+</script>
+<script>document.body.dataset.course=lessonMode.id
+function stageHTML(i,side,init){
+ const secondary=side==='b',choices=choiceSet(i)
+ const [name,min,max,val,step=1]=labs[i][3]
+ const key=id=>secondary?id+'B':id
+ const stepper=lessonMode.nudge?.(i)
+ const nudge=(d,txt)=>stepper?'<button class="nudge" data-nudge="'+d+'" title="'+txt+'" aria-label="'+txt+'">'+icon(d<0?'left':'right',17)+'</button>':''
+ const tool=(id,glyph,title,cls='')=>'<button class="compact '+cls+'" id="'+key(id)+'" title="'+title+'" aria-label="'+title+'">'+icon(glyph,17)+'<span>'+title+'</span></button>'
+ return '<div class="figureHead"><div class="figTitle">'+icon(lessonMode.icon||'graph',21)+'<b>'+demoNames[i]+'</b><span class="sideLetter">'+side.toUpperCase()+'</span></div><div class="figTools">'+
+ (lessonMode.fold?.(i)?tool('foldBox','steps','折叠'):'')+tool('lens','zoom','放大镜','lensButton')+(secondary?tool('endCompare','x','结束对照'):tool('compare','compare','对照'))+
+ '</div></div><div class="grid"><svg class="scene" role="img" aria-label="'+demoNames[i]+'动态图"></svg><div class="magnifier" hidden></div></div>'+
+ '<div class="controls">'+
+ '<div class="param'+(choices?' gallery':'')+'"><label for="'+key('slider')+'">'+controlNames[i]+'</label>'+nudge(-1,'上一步')+'<input type="range" id="'+key('slider')+'" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+init+'">'+
+ (choices?'<div class="choices">'+choices.map((a,j)=>'<button data-index="'+(j+1)+'">'+a[4]+'</button>').join('')+'</div>':'')+
+ nudge(1,'下一步')+'<b id="'+key('val')+'"></b></div>'+
+ '<div class="transport"><button id="'+key('play')+'" class="primary"></button>'+tool('reset','reset','重置')+tool('replay','replay','回放')+'<output></output></div></div>'
+}
+function makeStage(root,i,state,side,onUpdate){
+ const [label,min,max,init,step=1]=labs[i][3]
+ const secondary=side==='b',choices=choiceSet(i),discrete=!!choices
+ const find=s=>root.querySelector(s),get=id=>el(secondary?id+'B':id)
+ const main=find('.scene'),grid=find('.grid'),range=get('slider'),lens=find('.magnifier'),play=get('play'),replay=get('replay')
+ let W=0,H=0,active=null,frame=0,foldFrame=0,fold=1,playing='',lastDraw=0,dead=false
+ let focus,map,lensPos=null,track=[],recording=null,recordAt=0
+ const lensBtn=get('lens')
+ let motion=null
+ const name='stage'+side
+ state.a??=50
+ const aim=document.createElement('i')
+ aim.className='lensAim';aim.hidden=true;grid.appendChild(aim)
+ function highlight(part){
+  for(const svg of root.querySelectorAll('.scene,.magnifier svg')){
+   const elements=[...svg.querySelectorAll('[data-part]')]
+   let found=false
+   for(const element of elements){
+    const yes=!!part&&element.dataset.part.split(' ').includes(part)
+    if(yes)found=true
+    element.classList.toggle('lit',yes)
+   }
+   svg.classList.toggle('spotlight',found)
+  }
+ }
+ function glass(rebuild){
+  if(lens.hidden||!W||!H)return
+  const target=lensPos?{x:lensPos.x*W,y:lensPos.y*H}:focus
+  const size=Math.min(174,Math.round(H*.56),Math.round(W*.43))
+  const zoom=2.35
+  if(rebuild){
+   const clone=main.cloneNode(true)
+   clone.setAttribute('aria-hidden','true')
+   clone.removeAttribute('role');clone.classList.remove('scene')
+   for(const d of clone.querySelectorAll('[id]'))d.id+='Glass'
+   for(const p of clone.querySelectorAll('[fill^="url"],[stroke^="url"],[clip-path^="url"]')){
+    for(const att of ['fill','stroke','clip-path']){
+     const ref=p.getAttribute(att)
+     if(ref?.startsWith('url(#'))p.setAttribute(att,ref.slice(0,-1)+'Glass)')
+    }
+   }
+   lens.replaceChildren(clone)
+  }
+  const svg=lens.firstElementChild
+  const w=size/zoom
+  svg.setAttribute('viewBox',[target.x-w/2,target.y-w/2,w,w].join(' '))
+  lens.style.width=lens.style.height=size+'px'
+  const shift=lensPos?.touch?size*.5+28:0
+  lens.style.left=Math.min(W-size-3,Math.max(3,target.x-size/2+(target.x<W/2?shift:-shift)))+'px'
+  lens.style.top=Math.min(H-size-3,Math.max(3,target.y-size/2-shift*.6))+'px'
+  aim.hidden=!shift;aim.style.left=target.x+'px';aim.style.top=target.y+'px'
+ }
+ function lensMode(enabled){
+  lensPos=null;lens.hidden=!enabled;root.classList.toggle('zoomOn',enabled)
+  lensBtn.classList.toggle('on',enabled);lensBtn.setAttribute('aria-pressed',enabled)
+  if(enabled){chooseMark('move');glass(true);announce('在图上拖动放大镜，再点一次关闭')}
+  else{lens.replaceChildren();aim.hidden=true}
+ }
+ function draw(){
+  if(dead||!W||!H)return
+  const v=state.v,[art,msg,p,info]=figure(i,v,W,H,name,fold,state.a,motion)
+  focus=p;map=info
+  main.innerHTML=art
+  main.setAttribute('aria-label',demoNames[i]+'，'+label+' '+v+'，'+msg)
+  if(!lens.hidden)glass(true)
+  range.value=v;range.style.setProperty('--fill',((v-min)/(max-min)*100)+'%')
+  get('val').textContent=discrete?choices[v-1][4]:lessonMode.param(i,v)
+  for(const b of root.querySelectorAll('[data-nudge]'))b.disabled=+b.dataset.nudge<0?v===min:v===max
+  if(choices)for(const c of root.querySelectorAll('[data-index]')){
+   const sel=+c.dataset.index===v;c.classList.toggle('on',sel);c.setAttribute('aria-pressed',sel)
+  }
+  const out=find('output')
+  const [title,...tail]=msg.split(' ')
+  if(tail.length>0&&!msg.includes('·'))out.innerHTML='<span>'+title+'</span><b>'+tail.join(' ')+'</b>'
+  else out.textContent=msg
+  onUpdate?.(v,highlight)
+ }
+ function resize(){
+  const width=grid.clientWidth,height=grid.clientHeight
+  if(width<1||height<1||width===W&&height===H)return
+  W=width;H=height;main.setAttribute('viewBox','0 0 '+W+' '+H);draw()
+ }
+ const observer=new ResizeObserver(resize);observer.observe(grid)
+ function playLabel(){
+  play.innerHTML=icon(playing?'pause':'play',16)+(playing?'暂停':'演示')
+  replay.disabled=track.length<2||!!playing
+  replay.title=replay.disabled?'操作滑块或演示后可回放':'回放最近一次操作'
+ }
+ function startRecord(){
+  recording=[[0,state.v,state.a,motion]];recordAt=performance.now()
+ }
+ function finishRecord(){
+  if(recording?.length>1)track=recording
+  recording=null;playLabel()
+ }
+ function set(value,angle=state.a,effect=null){
+  const v=+Math.max(min,Math.min(max,min+Math.round((value-min)/step)*step)).toFixed(3)
+  if(!Number.isFinite(v)||!Number.isFinite(angle)||(v===state.v&&angle===state.a&&effect===motion))return
+  state.v=v;state.a=angle;motion=effect
+  if(recording){
+   const t=performance.now()-recordAt
+   if(!discrete&&recording.length>1&&t-recording.at(-1)[0]<18)recording.pop()
+   recording.push([t,v,angle,motion])
+   if(recording.length>1000)recording.splice(0,200)
+  }
+  draw()
+ }
+ function halt(){
+  cancelAnimationFrame(frame);frame=0
+  if(playing||recording){playing='';finishRecord();if(typeof queueSave==='function')queueSave()}
+  if(foldFrame){cancelAnimationFrame(foldFrame);foldFrame=0;fold=1;draw()}
+ }
+ function tick(duration,update,mode){
+  const start=performance.now()
+  playing=mode;playLabel();lastDraw=0
+  function loop(now){
+   if(dead||!playing)return
+   const dt=Math.min(duration,Math.max(0,now-start))
+   if(now-lastDraw>=30||dt===duration){lastDraw=now;update(dt)}
+   if(dt<duration)frame=requestAnimationFrame(loop)
+   else halt()
+  }
+  frame=requestAnimationFrame(loop)
+ }
+ function demonstrate(){
+  if(playing){halt();return}
+  halt();chooseMark('move');lensPos=null
+  lessonMode.demo({i,min,max,step,discrete,state,set,tick,startRecord})
+ }
+ function trace(){
+  if(track.length<2)return
+  halt();chooseMark('move');lensPos=null
+  const total=track.at(-1)[0]||1,ms=Math.max(1600,Math.min(12500,total))
+  let j=1;set(...track[0].slice(1))
+  tick(ms,t=>{
+   const at=t/ms*total
+   while(j<track.length-1&&track[j][0]<at)j++
+   const [t0,a,alpha,fa]=track[j-1],[t1,b,beta,fb]=track[j]
+   if(t===ms||at>=t1)set(b,beta,fb)
+   else if(discrete||fa!=null||fb!=null||lessonMode.nudge?.(i))set(a,alpha,fa)
+   else{
+    const p=(at-t0)/(t1-t0||1),delta=((beta-alpha)%360+540)%360-180
+    set(a+(b-a)*p,alpha+delta*p)
+   }
+  },'replay')
+ }
 
-</script><script>let hnOnly=false,k=0,quiz=false,timer=0,scope=-1,level=-1,current=-1,history=[],answers={},active=0
+ play.onclick=demonstrate;replay.onclick=trace
+ get('reset').onclick=()=>{halt();lensMode(false);set(secondary?alternative[i]:init,50)}
+ lensBtn.onclick=()=>{halt();lensMode(lens.hidden)}
+ if(lessonMode.fold?.(i))get('foldBox').onclick=()=>{
+  halt();chooseMark('move');const start=performance.now()
+  function animate(now){
+   const f=Math.min(1,(now-start)/(reduceMotion()?350:2350))
+   fold=(1+Math.cos(f*2*Math.PI))/2;draw()
+   if(f<1)foldFrame=requestAnimationFrame(animate)
+   else foldFrame=0
+  }
+  foldFrame=requestAnimationFrame(animate)
+ }
+ range.onpointerdown=()=>{halt();startRecord()}
+ range.oninput=()=>{if(!recording){halt();startRecord()}set(+range.value)}
+ range.onchange=range.onpointercancel=range.onlostpointercapture=()=>{if(recording&&!playing)finishRecord()}
+ for(const b of root.querySelectorAll('[data-nudge]'))b.onclick=()=>{halt();startRecord();set(state.v+step*Number(b.dataset.nudge));finishRecord()}
+ for(const b of root.querySelectorAll('button[data-index]'))b.onclick=()=>{halt();startRecord();set(+b.dataset.index);finishRecord()}
+ function drag(e){
+  if(active!==e.pointerId)return
+  const box=main.getBoundingClientRect(),x=e.clientX-box.x,y=e.clientY-box.y
+  if(!lens.hidden){
+   lensPos={touch:e.pointerType==='touch',x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))}
+   glass(false);return
+  }
+  if(typeof map==='function'){
+   const update=map(x,y,state)
+   if(update!=null)set(...(Array.isArray(update)?update:[update]))
+  }else if(map)set((x-map.x0)/map.sx)
+  else set(min+(max-min)*((x-20)/(W-40)))
+ }
+ main.onpointerdown=e=>{
+  if(e.button!==0||active!=null)return
+  e.preventDefault();halt()
+  active=e.pointerId;main.setPointerCapture(active)
+  if(lens.hidden)startRecord()
+  drag(e)
+ }
+ main.onpointermove=drag
+ main.onlostpointercapture=main.onpointercancel=e=>{
+  if(active===e.pointerId){active=null;if(recording)finishRecord()}
+ }
+ main.oncontextmenu=e=>e.preventDefault()
+ playLabel();resize()
+ return {halt,highlight,resize,draw,set,closeLens(){lensMode(false)},destroy(){
+  dead=true;halt();observer.disconnect();cancelAnimationFrame(foldFrame);lens.replaceChildren()
+ }}
+}
+</script>
+<script>let hnOnly=false,k=0,quiz=false,scope=-1,level=-1,current=-1,history=[],answers={},active=0
 const states=labs.map(x=>({v:x[3][3],a:50,open:[]}))
 const num=i=>String(i+1).padStart(2,'0')
 const html=(s,t)=>$(s).innerHTML=t
+const displays=[],sessionViews=new Map()
 function jump(i){k=i;quiz=false;render()}
-function stop(){clearInterval(timer);timer=0;if(el('play'))el('play').textContent='▶ 演示'}
+function stop(){for(const stage of displays)stage.halt()}
 function render(){
- stop();$('dialog').close()
- el('learn').classList.toggle('on',!quiz);el('practice').classList.toggle('on',quiz)
- el('crumb').textContent='初三数学　/　圆'
- html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')">'+l[1]+'</button>':'').join('')).join(''))
- detachMarks();if(quiz)showQuiz();else{lesson();attachMarks(k)}
- pageKey(quiz?'q'+current:'l'+k);scrollTo(0,0);if(typeof trackLesson==="function")trackLesson()
+ stop()
+ displays.splice(0).forEach(d=>d.destroy())
+ el('catalog').close()
+ document.body.classList.toggle('quizMode',quiz)
+ document.body.classList.remove('comparing','veiled')
+ for(const id of ['learn','practice']){
+  const on=(id==='learn')!==quiz
+  el(id).classList.toggle('on',on);el(id).setAttribute('aria-current',on?'page':'false')
+ }
+ html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')"><span>'+num(j)+'</span>'+l[1]+icon('right',17)+'</button>':'').join('')).join(''))
+ detachMarks()
+ if(quiz){el('titleBlock').replaceChildren();showQuiz()}
+ else{lesson();attachMarks(k)}
+ pageKey(quiz?'q'+current:'l'+k)
+ scrollTo(0,0);dockTools()
+ if(typeof trackLesson==='function')trackLesson()
 }
 function lesson(){
- const [ch,title,question,[label,min,max,init,step=1],fact,explain,problem,hint,solution,trap]=labs[k],s=states[k]
- const detail=(t,d,i)=>'<details '+(s.open[i]?'open':'')+'><summary>'+t+'</summary>'+d+'</details>'
- html('article',`<div class="tag">第 ${num(ch)} 单元　/　${chapters[ch]}　 ·　探索 ${num(k)} / 12</div>
- <h1>${title}</h1><div class="split"><div class="panel">
- <div class="grid"><svg viewBox="-216 -190 432 380" aria-label="${title}"></svg></div>
- <output></output><div class="row"><label for="slider">${label}</label><input id="slider" type="range" min="${min}" max="${max}" step="${step}" value="${s.v}"><b id="val"></b></div>
- <div class="row"><button id="play" class="primary">▶ 演示</button><button id="reset" class="soft">重置</button><small>拖动画面或滑块</small></div></div>
- <div class="panel"><div class="tag">先猜一猜</div><h2>${question}</h2>
- ${detail('揭晓规律','<div class="fact">'+fact+'</div>'+explain,0)}
- ${detail('紧跟例题','<h2>'+problem+'</h2>'+detail('第一步 · 从哪里入手？',hint,2)+detail('第二步 · 看完整推理',solution,3)+detail('辨析与拓展',trap,4),1)}
- </div></div>`)
- document.querySelectorAll('details').forEach((d,j)=>d.ontoggle=()=>s.open[j]=d.open)
- html('footer',`<button id="prev" class="soft" ${k===0?'disabled':''}>‹ 上一页</button><button id="local">练习本单元 ↗</button><button class="primary" id="next">${k===11?'整章练习':'下一页　›'}</button>`)
- bind('prev',()=>jump(k-1));bind('next',()=>k<11?jump(k+1):start(-1));bind('local',()=>start(ch))
- const svg=$('.grid svg'),r=el('slider')
- function set(x){
- s.v=+Math.max(min,Math.min(max,Math.round(x/step)*step)).toFixed(2);r.value=s.v
- const [g,m]=figure(k,s.v,s.a);svg.innerHTML=g;$('output').textContent=m;el('val').textContent=s.v
+ const [ch,title,question,range,fact,explain,problem,hint,solution,trap]=labs[k].map(x=>typeof x==="string"?mathText(x):x),s=states[k]
+ const page=k,bindSteps=!!lessonMode.bindSteps?.(k),lastStep=derivation(k,s.v).length-1
+ if(!sessionViews.has(k))sessionViews.set(k,{b:{v:alternative[k]===s.v?range[3]:alternative[k]},step:-1})
+ const view=sessionViews.get(k)
+ const details=(t,body,j,glyph)=>'<details '+(s.open[j]?'open':'')+'><summary>'+(glyph?'<span class="subjectIcon">'+icon(glyph,20)+'</span>':'')+t+icon('down',17)+'</summary>'+body+'</details>'
+ const prose=t=>'<p class="explanation">'+t+'</p>'
+ const example='<h2>'+problem+'</h2>'+details('第一步 · 从哪里入手？',prose(hint),2)+details('第二步 · 完整推理',prose(solution),3)+details('辨析与拓展',prose(trap),4)
+ html('#titleBlock','<div class="chapterKicker"><span>第 '+num(ch)+' 单元</span><i></i>'+chapters[ch]+'</div><h1>'+title+'</h1>')
+ html('article','<div class="split">'+
+  '<div class="panel experiment" id="stageA">'+stageHTML(k,'a',s.v)+'</div>'+
+  '<div class="panel study" id="study">'+
+   '<div class="think"><div class="thinkHead"><b>'+icon('bulb',21)+'先猜一猜</b><button id="curtain" class="compact"></button></div><h2>'+question+'</h2></div>'+
+   '<div class="revealArea"><div class="reveals">'+
+    '<div class="formulaCard"><div class="formulaHead"><b>实时算式<span class="linkTip">'+icon('tap',15)+'点按联动</span></b><button id="derive">'+icon('steps',17)+'分步推导'+icon('right',15)+'</button></div>'+
+     '<div id="liveMath"></div><div id="steps" hidden><div id="stepContent"></div><div class="stepControls"><button id="prevStep" aria-label="上一步推导">'+icon('left',17)+'</button><div class="stepDots"></div><button id="nextStep">下一步</button></div></div></div>'+
+     details('揭晓规律','<div class="fact">'+factDisplay(k,fact)+'</div>'+prose(explain),0,'book')+
+     details('配套例题',example,1,'example')+
+    '</div>'+veilHTML()+'</div></div>'+
+  '<div class="panel experiment" id="stageB" hidden>'+stageHTML(k,'b',view.b.v)+'</div></div>')
+ Array.from(document.querySelectorAll('article details')).forEach((d,j)=>d.ontoggle=()=>{if(d.isConnected)s.open[j]=d.open})
+ const last=k===labs.length-1
+ html('footer','<button id="prev" '+(k===0?'disabled':'')+'>'+icon('left')+'上一节</button>'+
+ '<div class="progress" aria-label="课程进度"><span><b>'+num(k)+'</b> / '+num(labs.length-1)+'</span><div>'+labs.map((lab,j)=>'<button aria-label="第 '+(j+1)+' 节 '+lab[1]+'" title="'+lab[1]+'" onclick="jump('+j+')" class="'+(j===k?'here':j<k?'before':'')+'"></button>').join('')+'</div></div>'+
+ '<button id="local">'+icon('edit',18)+'单元练习</button><button class="primary" id="next">'+(last?'整章练习':'下一节')+icon('right')+'</button>')
+ bind('prev',()=>jump(k-1));bind('next',()=>last?start(-1):jump(k+1));bind('local',()=>start(ch))
+ let chosen='',lastV=null,applyLight=null
+ const live=el('liveMath')
+ function light(part){
+  chosen=part
+  applyLight?.(part)
+  for(const b of live.querySelectorAll('[data-link]')){
+   const pressed=b.dataset.link===part
+   b.classList.toggle('selected',pressed);b.setAttribute('aria-pressed',pressed)
+  }
  }
- r.oninput=()=>{stop();set(+r.value)}
- bind('reset',()=>{stop();s.a=50;set(init)})
- bind('play',()=>{
- if(timer){stop();return}
- let t=Date.now(),from=s.v>=max?min:s.v
- el('play').textContent='Ⅱ 暂停'
- timer=setInterval(()=>{set(from+(max-min)*(Date.now()-t)/5400);if(s.v>=max)stop()},33)
- })
- function drag(e){
- let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
- let a=(Math.atan2(p.x,-p.y)/rad+360)%360,x=a
- if(k===1){s.a=a;x=Math.hypot(p.x,p.y)/24;if(Math.abs(x-5)<.23)x=5}
- if(k===2||k===4)x=2*Math.min(a,360-a)
- if(k===3||k===11)x=min+(max-min)*(p.x+150)/300
- if(k===6)x=Array.from({length:11},(_,i)=>i/2).sort((u,w)=>Math.abs(triangle(u).top-p.y)-Math.abs(triangle(w).top-p.y))[0]
- if(k===7)x=-p.y/24
- if(k===8)x=Math.atan2(Math.abs(p.x),Math.abs(p.y+120))/rad
- set(x)
+ function update(v,glow){
+  applyLight=glow
+  if(v!==lastV){
+   lastV=v;live.innerHTML=liveFormula(page,v)
+   if(bindSteps&&view.step>=0&&view.step!==v)phase(v,false)
+   if(view.step>=0)el('stepContent').innerHTML=stepContent(page,v,view.step)
+   if(view.step>=0)chosen=derivation(page,v)[view.step][3]
+   else if(!linkedItems(page,v).some(x=>x[0]===chosen))chosen=''
+  }
+  light(chosen)
  }
- svg.onpointerdown=e=>{stop();svg.setPointerCapture(e.pointerId);drag(e)}
- svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
- set(s.v)
+ live.onclick=e=>{
+  const b=e.target.closest('[data-link]')
+  if(!b)return
+  stop()
+  light(chosen===b.dataset.link?'':b.dataset.link)
+  if(chosen&&!reduceMotion())for(const item of document.querySelectorAll('#stageA .scene .lit'))item.animate([{opacity:.25},{opacity:1}],{duration:360,easing:'ease-out'})
+ }
+ function phase(index,seek=true){
+  if(seek&&index>=0)stop()
+  view.step=index
+  const active=index>=0
+  if(bindSteps&&active&&seek&&s.v!==index)displays[0].set(index)
+  el('steps').hidden=!active
+  el('derive').innerHTML=icon('steps',17)+(active?'收起推导':'分步推导')+icon(active?'down':'right',15)
+  el('derive').setAttribute('aria-expanded',active)
+  if(active){
+   el('stepContent').innerHTML=stepContent(k,s.v,index)
+   el('stepContent').firstElementChild.classList.add('enterStep')
+   el('prevStep').disabled=!index
+   el('nextStep').innerHTML=index===lastStep?'完成'+icon('check',16):'下一步'+icon('right',16)
+   html('.stepDots',Array.from({length:lastStep+1},(_,j)=>'<button aria-label="推导第 '+(j+1)+' 步" data-go="'+j+'" class="'+(j===index?'current':'')+'"></button>').join(''))
+   for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>phase(+b.dataset.go)
+  }
+  light(active?derivation(k,s.v)[index][3]:'')
+ }
+ bind('derive',()=>phase(view.step<0?(bindSteps?s.v:0):-1))
+ bind('prevStep',()=>phase(view.step-1))
+ bind('nextStep',()=>phase(view.step===lastStep?-1:view.step+1))
+ displays.push(makeStage(el('stageA'),k,s,'a',update))
+ phase(view.step)
+ const curtain=useCurtain(el('study'),el('curtain'))
+ function compare(on){
+  stop()
+  if(on&&!$('aside').hidden)el('board').click()
+  if(on&&curtain.isCovered())curtain.show(1)
+  el('study').hidden=on;el('stageB').hidden=!on
+  document.body.classList.toggle('comparing',on)
+  $('.split').classList.toggle('compareOn',on)
+  const b=el('compare')
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+  b.innerHTML=icon('compare',17)+'<span>'+(on?'返回讲解':'对照')+'</span>'
+  if(on){
+   light('')
+   if(view.b.v===s.v&&!displays[1])view.b.v=s.v===alternative[k]?range[3]:alternative[k]
+   if(!displays[1])displays.push(makeStage(el('stageB'),k,view.b,'b'))
+   displays[1].resize()
+  }else if(displays[1]){displays[1].closeLens();if(view.step!==-1)light(derivation(k,s.v)[view.step][3])}
+  displays[0].resize()
+ }
+ bind('compare',()=>compare(el('stageB').hidden));bind('endCompareB',()=>compare(false))
 }
-function start(ch){
+
+function veilHTML(){
+ return '<div class="veil" hidden><button class="veilGrip" aria-label="拖动幕布，使用上下方向键也可调节"><i></i></button><div class="veilTools"><button class="revealMore">'+icon('down',17)+'揭开一段</button><button class="revealAll">全部揭开</button></div></div>'
+}
+function useCurtain(root,button){
+ const shade=root.querySelector('.veil'),content=root.querySelector('.reveals'),region=shade.parentNode
+ const handle=shade.querySelector('.veilGrip')
+ let at=1,drag=null
+ function show(fraction){
+  const v=Math.min(1,Math.max(0,fraction))
+  at=1-v<57/Math.max(1,region.clientHeight)?1:v
+  const hidden=at===1
+  shade.hidden=hidden;shade.style.top=at*100+'%'
+  shade.querySelector('.veilTools').hidden=(1-at)*region.clientHeight<103
+  button.innerHTML=hidden?icon('hide',17)+'幕布':icon('eye',17)+'全部揭开'
+  button.classList.toggle('on',!hidden);button.setAttribute('aria-pressed',!hidden)
+  root.classList.toggle('closed',!hidden)
+  document.body.classList.toggle('veiled',at===0)
+  content.inert=!hidden
+  content.style.clipPath=hidden?'':'inset(0 0 '+((1-at)*100)+'% 0)'
+ }
+ const by=e=>{
+  if(e.pointerId!==drag)return
+  const r=region.getBoundingClientRect()
+  show(Math.min((e.clientY-r.y)/r.height,1-60/r.height))
+ }
+ handle.onpointerdown=e=>{e.preventDefault();drag=e.pointerId;handle.setPointerCapture(drag)}
+ handle.onpointermove=by
+ handle.onlostpointercapture=()=>{drag=null}
+ handle.onpointerup=e=>{
+  if(drag===e.pointerId&&e.clientY>=region.getBoundingClientRect().bottom-48)show(1)
+ }
+ handle.onkeydown=e=>{
+  if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){
+   e.preventDefault();show(at+(e.key==='ArrowUp'?-.2:.2))
+  }
+ }
+ button.onclick=()=>{stop();show(at===1?0:1)}
+ shade.querySelector('.revealAll').onclick=()=>show(1)
+ shade.querySelector('.revealMore').onclick=()=>{
+  const box=region.getBoundingClientRect()
+  const candidates=[...content.querySelectorAll(':scope > *, .stepText, .fact, p, summary, h2')]
+  const heights=candidates.map(e=>e.getBoundingClientRect().bottom-box.y).filter(y=>y>at*box.height+18).sort((a,b)=>a-b)
+  show(heights.length?(heights[0]+3)/box.height:1)
+ }
+ show(1)
+ return {show,isCovered:()=>at<1}
+}
+// Preserve the classroom answer and recommendation logic. Add presentation controls to its DOM.
+function stylePractice(){
+ const panel=$('article .quiz')
+ if(!panel)return
+ document.body.classList.remove('veiled')
+ const head=panel.querySelector('h2'),tag=panel.querySelector('p.tag')
+ if(!tag||!head)return
+ const hide=document.createElement('button')
+ hide.className='compact'
+ const group=document.createElement('div')
+ group.className='quizTitle'
+ tag.before(group);group.append(tag,hide)
+ const area=document.createElement('div'),content=document.createElement('div')
+ area.className='revealArea';content.className='reveals'
+ while(head.nextSibling)content.appendChild(head.nextSibling)
+ area.appendChild(content);area.insertAdjacentHTML('beforeend',veilHTML())
+ panel.append(area)
+ for(const b of panel.querySelectorAll('.option')){
+  const first=document.createElement('span'),answer=document.createElement('div')
+  first.textContent=b.textContent.charAt(0);answer.className='choiceText'
+  b.firstChild.textContent=b.firstChild.textContent.slice(1).trimStart()
+  while(b.firstChild)answer.appendChild(b.firstChild)
+  b.append(first,answer)
+ }
+ useCurtain(panel,hide)
+}
+</script>
+<script>function start(ch){
  scope=ch;level=-1;quiz=true;pick()
 }
 function pick(){
@@ -640,7 +2244,7 @@ function pick(){
 }
 const opts=(arr,v,all)=>[all,...arr].map((x,i)=>'<option value="'+(i-1)+'" '+(i-1===v?'selected':'')+'>'+x+'</option>').join('')
 function showQuiz(){
- let q=bank[current],a=answers[current]
+ let q=displayBank[current],a=answers[current]
  html('article',`<div class="panel quiz"><div class="row"><select aria-label="选择单元" id="scope">${opts(chapters,scope,'整章')}</select><select aria-label="难度" id="level">${opts(levels,level,'智能推荐')}</select><button id="hnOnly" class="${hnOnly?'on':'soft'}" aria-pressed="${hnOnly}">只练湖南${hnOnly?' ✓':''}</button><small>已完成 ${history.length}　独立首答正确 ${history.filter(i=>answers[i].good).length}</small></div>
  ${q?`<p class="tag">${chapters[labs[q[0]][0]]}　·　${levels[q[1]]}　/　${q[7]==null?'原创':'改编自 '+sources[q[7]][0]}</p><h2>${q[2]}</h2>${hnSketch(current)}${student?.target===q[0]?'<small>本题匹配教师指定重点</small>':''}
  ${q[3].map((o,i)=>'<button class="option '+(a&&q[4]===i?'on':a?.choice===i?'bad':'')+'" '+(a?'disabled':'')+' onclick="answer('+i+')">'+'ABC'[i]+'　'+o+(a&&q[4]===i?'　✓':a?.choice===i?'　×':'')+'</button>').join('')}
@@ -648,11 +2252,11 @@ function showQuiz(){
  ${diagnostics(current,a)}${a&&q[7]!=null?'<a target="_blank" rel="noopener" href="'+sources[q[7]][1]+'">查看题源</a>':''}`:'<h2>当前范围没有新题了</h2><p>可换个单元、切换难度或关闭“只练湖南”。已完成的题目不会自动重复。</p>'}
  </div>`)
  html('footer','<button id="back">‹ 回到讲解</button>'+(q?'<button id="review">回看相关知识</button><button id="more" class="primary">'+(a?'下一题':'跳过此题')+'</button>':'')+'<button id="end" class="soft">结束练习</button>')
- bind('hnOnly',()=>{hnOnly=!hnOnly;pick()})
+ stylePractice();bind('hnOnly',()=>{hnOnly=!hnOnly;pick()})
  for(let id of ['scope','level'])el(id).onchange=e=>{if(id==='scope')scope=+e.target.value;else level=+e.target.value;pick()}
  bind('back',()=>jump(k));bind('end',()=>{
  html('article','<div class="panel quiz"><div class="tag">本次课堂 · 圆</div><h1>练习小结</h1><h2>独立首答正确 '+history.filter(i=>answers[i].good).length+' / '+history.length+'</h2><p>跳过 '+Object.values(answers).filter(a=>a.skip).length+' 题，未计入正确率。以下为答错或使用提示后的回顾入口。</p>'+[...new Set(history.filter(i=>!answers[i].good).map(i=>bank[i][0]))].map(i=>'<button class="option" onclick="jump('+i+')">'+labs[i][1]+'　↗</button>').join('')+'<button class="primary" onclick="jump(k)">返回课堂</button></div>')
- html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
+ document.body.classList.remove('veiled');html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
 })
  if(el('hint'))bind('hint',()=>{active=1;showQuiz()})
  if(q){bind('review',()=>{if(!a)active=1;jump(q[0])});bind('more',()=>{if(!a)answers[current]={skip:true};pick()})}
@@ -664,16 +2268,8 @@ function answer(i){
 bind('learn',()=>jump(k))
 bind('practice',()=>{if(current<0)start(-1);else{quiz=true;render()}})
 render()
-
-
-
-
-
-
-
-
-
-</script><script>const parentLab=[-1,0,0,2,2,4,3,1,7,4,9,4]
+</script>
+<script>const parentLab=[-1,0,0,2,2,4,3,1,7,4,9,4]
 function homeStats(people){
  return '<div class="hero"><div class="tag">初三数学　/　圆</div><h1>教师首页</h1><div class="row">'+
  [['学生',people.length],['已归档课堂',people.reduce((a,p)=>a+p.count,0)],['建议回顾',people.filter(p=>p.need!=null).length]].map(([n,v])=>'<div class="datum"><b>'+v+'</b>'+n+'</div>').join('')+'</div></div>'
@@ -699,7 +2295,7 @@ function knowledgeCard(i){
  return `<div class="entry"><div class="row bar"><b>${labs[i][1]}</b><span class="tag">${e.status}</span></div>
  <p>课堂浏览 ${e.attended} 次　·　独立首答 ${e.total?e.good+' / '+e.total:'待评估'}　·　使用辅助 ${e.help} 次　·　答错 ${e.wrong} 次</p>
  <p>进阶与挑战独立正确　${e.higher.length?e.higher.filter(r=>r.good).length+' / '+e.higher.length:'待评估'}<br>跨课表现　${e.independent>1?e.independent+' 节课有独立答对记录':'证据不足'}</p>
- ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+bank[r.id][2]+'</details>').join('')}
+ ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+displayBank[r.id][2]+'</details>').join('')}
  <div class="row"><button class="primary" onclick="desk.close();jump(${i})">打开实验</button>
  ${prev<0?'':'<button class="soft" onclick="courseView(2,'+prev+')">回看前置知识</button>'}
  <button class="soft" onclick="openDesk('plan');planView(${i})">用此主题备课</button></div></div>`
@@ -740,9 +2336,10 @@ function planView(selected,draft=student.planNote){
  el('planTopic').onchange=ev=>{planView(+ev.target.value,el('planNote').value)}
  bind('adopt',()=>{student.target=i;student.planNote=el('planNote').value;if(saveStudent())el('saved').textContent='已保存，智能推荐将优先匹配该知识点。'})
 }
+</script>
 
 
-</script><script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
+<script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
 function decodeArchive(raw){
  const data=JSON.parse(raw)
  const check=ok=>{if(!ok)throw Error('不支持的备份格式或档案损坏。原档案未修改。')}
@@ -832,7 +2429,8 @@ function restoreView(){
  }
 }
 
-</script><script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
+</script>
+<script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
 const desk=el('desk'),prefix='shujing.circle.v1.'
 let student=null,opened=Date.now(),visited=new Set(),observation='',saveTimer
 const safe=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
@@ -870,7 +2468,7 @@ function queueSave(){
  clearTimeout(saveTimer);saveTimer=setTimeout(saveStudent,180)
 }
 function switchTo(person,s=person?.session||{}){
- clearTimeout(saveTimer);stop();detachMarks();line=null;student=person
+ clearTimeout(saveTimer);stop();detachMarks();scratch.clear();sessionViews.clear();student=person
  hnOnly=!!s.hnOnly;k=s.k??0;quiz=!!s.quiz;scope=s.scope??-1;level=s.level??-1;current=s.current??-1
  history=s.history||[];answers=s.answers||{};active=s.active||0
  opened=s.opened||Date.now();visited=new Set(s.visited||[]);observation=s.observation||''
@@ -968,7 +2566,7 @@ function stats(t){
  <h2>下次备课建议</h2>
  ${weak(t).length?'<p>先用下列实验回顾，再换一道未做过的题独立检测。点击可回到讲解。</p><div class="targets">'+weak(t).map(i=>'<button class="soft" onclick="desk.close();jump('+i+')">'+labs[i][1]+' ↗</button>').join('')+'</div>':rows.length?'本节已答题目均独立答对，下次可安排新情境检测。':'尚无答题记录，暂不判断掌握程度。'}
  ${causeSummary(t)}<h2>答题依据</h2>${t.history.map(i=>{
- const a=t.answers[i],q=bank[i]
+ const a=t.answers[i],q=displayBank[i]
  return '<details><summary>'+levels[q[1]]+' · '+(a.good?'独立正确':a.choice===q[4]?'辅助后正确':'答错')+'　'+q[2]+'</summary><p>学生选择　'+q[3][a.choice]+'<br>正确答案　'+q[3][q[4]]+'</p>'+(a.cause==null?'':'<b>'+causes[a.cause]+' · '+advice[a.cause]+'</b><br>')+q[6]+'</details>'
  }).join('')||'暂无记录'}`
 }
@@ -1010,16 +2608,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent
 
 
 desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
-
-
-
-
-</script></html>
-
-
-
-
-
-
-
-
+</script>
+</body></html>

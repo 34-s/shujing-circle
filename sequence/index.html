@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>数境 · 高二数学 · 等比数列</title>
 <style>*{box-sizing:border-box}
 body{--bg:#f2f5f4;--card:white;--ink:#173243;--mut:#57707c;--green:#057669;--pale:#ddf4ec;--border:#dbe5e4;--orange:#c45523;--grid:#e0ebe8;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Microsoft YaHei",sans-serif}
@@ -27,7 +29,7 @@ small,#crumb{color:var(--mut);font-size:15px}
 .tag{color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px}
 .split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .grid{border-radius:16px;position:relative;overflow:hidden}
-.grid svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
+.grid > svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
 output{color:var(--green);font-size:20px;font-weight:600}
 input{accent-color:var(--green);height:42px;flex:1;min-width:65px}
 summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:bold}
@@ -94,74 +96,854 @@ canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:non
 #hnOnly.on{outline:1px solid var(--green)}
 #desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
 #desk .check input{flex:none;margin:0;width:23px;height:23px}
-.grid svg{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-.fact{overflow-wrap:anywhere;line-height:1.55}
-.panel h2{font-size:clamp(20px,1.9vw,27px)}
-output{display:block;font-weight:600;text-align:center;min-height:2em}
-#examOnly.on{outline:1px solid var(--green)}
 </style>
-<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#097e72"/><circle cx="17" cy="19" r="10" stroke="white" fill="none" stroke-width="2"/><path d="M9 26L26 9" stroke="white" stroke-width="2"/><circle cx="25" cy="10" r="4" fill="#ffc76c"/></svg>数境</strong>
-<button id="menu">☰ 目录</button><button id="teacher" class="soft">教师首页</button><span id="crumb"></span>
-<nav><button id="learn">知识学习</button><button id="practice">课堂练习</button></nav>
-<button id="board">✎ 板书</button><button id="theme" aria-label="切换深浅色">◐</button><button id="full">⛶ 全屏</button></header>
-<div id="markBar" hidden role="toolbar" aria-label="学习页批注">
-<button data-tool="move">操作</button>
-<button data-tool="pen"><i></i>手写</button>
-<button data-tool="high"><i></i>荧光笔</button>
-<button data-tool="erase">橡皮</button>
-<button id="backMark">撤销</button>
-<button id="cleanMark">清空本页</button>
+<style>/* Shared presentation layer for offline classrooms. */
+[hidden]{display:none!important}
+body{
+ --bg:#f3f6f8;--card:#fff;--ink:#142e42;--mut:#526879;--green:#047a68;--pale:#def5ec;
+ --border:#dce5e9;--orange:#cc530e;--peach:#ffebd8;--blue:#3667c4;--ice:#e5efff;
+ --light:#f6f9fb;--subtle:#eef4f5;--graph:#f9fcfc;--axis:#91aab5;--chartGrid:#dce8ec;
+ --solidText:#fff;--grid:#d6e2e5;--accent:#087969;--accentHover:#066557;--paper:#f0faf6;
+ --shadow:0 5px 17px rgba(26,55,78,.035),0 1px 3px rgba(26,55,78,.025);
+ --gap:clamp(12px,1.45vw,25px);--pad:clamp(16px,1.75vw,28px);--max:1480px;
+ --page:min(calc(100% - 7vw),var(--max));--chartH:clamp(283px,calc(100svh - 478px),510px);
+ --font:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+ font:16px/1.62 var(--font);letter-spacing:.005em;
+ background:radial-gradient(ellipse at 10% 5%,#e5f2ef88,transparent 53%),var(--bg);
+ min-height:100vh;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+ padding-bottom:env(safe-area-inset-bottom)
+}
+body.dark{
+ --bg:#101d29;--card:#192d3b;--ink:#eef7ff;--mut:#b1c7d6;--green:#60e1be;--pale:#154e48;
+ --border:#304858;--orange:#ffac68;--peach:#583a29;--blue:#97bdff;--ice:#223e5e;
+ --light:#1c3444;--subtle:#243c4a;--graph:#152835;--axis:#678799;--chartGrid:#2a4250;
+ --solidText:#103445;--grid:#385466;--accent:#086f61;--accentHover:#075f54;--paper:#17393a;
+ --shadow:0 6px 17px #06111a33;background:var(--bg)
+}
+button,select{font-size:15px;font-weight:550;min-height:42px;padding:7px 13px;border-radius:11px;line-height:1.4;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{background:var(--light);border-color:transparent}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45}
+button.primary{background:var(--accent);color:white;box-shadow:0 2px 4px #07584919}
+button.primary:hover{background:var(--accentHover)}
+button.on,button.on:hover{background:var(--pale);color:var(--green);border-color:transparent}
+.symbol{flex:none;vertical-align:middle}
+.separator{width:1px;height:20px;background:var(--border);margin:0 5px;flex:none}
+body .iconBtn{width:40px;min-height:40px;padding:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:72px;padding:0 max(3.5vw,calc((100% - var(--max))/2));box-shadow:0 1px 3px #1d393e03}
+.identity,.utilities,.heading,.plate,.figTitle,.figTools,.transport,.thinkHead,.formulaHead,.progress,.progress>div,.boardHead,.boardFoot,.quizTitle{display:flex;align-items:center}
+.identity,.utilities{gap:5px;white-space:nowrap}
+.identity strong{font-weight:800;font-size:23px;gap:9px;line-height:1;margin-right:10px;letter-spacing:.045em}
+#crumb{display:inline-flex;align-items:center;border-left:1px solid var(--border);padding-left:16px;gap:8px;color:var(--mut);font-weight:550;font-size:15px}
+#crumb b{opacity:.44;font-weight:400}
+#menu{margin-left:8px;background:var(--light);border-color:var(--border);min-height:37px;padding:6px 11px}
+header nav{order:0;background:var(--subtle);padding:4px;gap:2px;border-radius:13px;margin:0 auto}
+nav button{min-height:37px;padding:6px 17px;color:var(--mut);font-size:16px;border-radius:10px}
+nav button.on,nav button.on:hover{color:var(--green);background:var(--card);box-shadow:0 2px 5px #142e4214,0 0 0 1px #19364208}
+.utilities{justify-content:flex-end;min-width:0}
+.utilities button{padding:6px 10px;color:var(--mut)}
+#teacher{display:block}
+#full{color:var(--ink);margin:0}
+header #board{font-size:15px}
+.heading,main,footer{width:var(--page);margin:0 auto;gap:var(--gap)}
+.heading{justify-content:space-between;min-height:115px;padding:16px 0}
+.chapterKicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.chapterKicker span{color:var(--green)}
+.chapterKicker i{height:4px;width:4px;border-radius:50%;background:var(--axis)}
+h1{margin:4px 0 0;line-height:1.35;font-size:clamp(26px,2.55vw,40px);font-weight:750;letter-spacing:.014em}
+.heading #markBar:not([hidden]){position:static;gap:3px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:5px;border-radius:15px;flex-wrap:nowrap;white-space:nowrap}
+.heading #markBar button{font-size:15px;min-height:39px;padding:5px 11px;border-radius:10px;border:0}
+.heading #markBar .iconBtn{padding:0;width:38px}
+[data-tool=pen] .symbol{color:var(--blue)}
+[data-tool=high] .symbol{color:#cc820a;fill:#ffed6e77}
+.dark [data-tool=high] .symbol{color:#ffe752}
+#exitStage{display:none}
+#warning{padding:10px 16px}
+#notice{position:fixed;z-index:30;bottom:26px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:10px 19px;color:var(--card);background:var(--ink);border-radius:12px;box-shadow:var(--shadow);font-size:15px;pointer-events:none}
+.split{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.split>*,.experiment,.study,.controls,.param,.figureHead,.quiz{min-width:0}
+.panel,aside,dialog{box-shadow:var(--shadow);border:1px solid var(--border);border-radius:21px}
+.panel{padding:var(--pad)}
+.experiment{padding:0;position:sticky;top:14px;overflow:hidden}
+.figureHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px var(--pad);min-height:61px}
+.figTitle{font-size:18px;gap:9px;line-height:1.2}
+.figTitle .symbol{color:var(--green)}
+.sideLetter{display:none}
+.figTools{gap:6px}
+.compact{min-height:35px;font-size:14px;padding:4px 9px;gap:5px;color:var(--mut);border:1px solid var(--border);border-radius:9px;white-space:nowrap}
+.compact:hover:not(.on){border-color:var(--axis)}
+.grid{border-radius:0;background:linear-gradient(135deg,var(--graph),var(--light));border-block:1px solid var(--border);height:var(--chartH);margin:0;isolation:isolate;user-select:none}
+.grid>.scene{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:ew-resize}
+.grid svg{font:550 15px var(--font);font-variant-numeric:tabular-nums}
+.grid text{font-family:inherit}
+[data-part]{transition:opacity .18s ease,filter .18s ease}
+.spotlight [data-part]:not(.lit){opacity:.22}
+.spotlight [data-part].lit{filter:drop-shadow(0 0 3px #208c8e44)}
+.spotlight [data-part].lit path[stroke-width="3.15"]{stroke-width:4.8}
+.magnifier{pointer-events:none;position:absolute;background:var(--graph);border:3px solid var(--green);border-radius:50%;overflow:hidden;box-shadow:0 7px 23px #18344c30,0 0 0 4px var(--card);z-index:2}
+.magnifier svg{width:100%;height:100%}
+.zoomOn .scene{cursor:crosshair}
+
+.controls{padding:10px var(--pad) 18px}
+.param{display:flex;align-items:center;gap:15px;min-height:50px;white-space:nowrap}
+.param label{font-size:16px;font-weight:620;color:var(--mut)}
+.param b{background:var(--pale);color:var(--green);border-radius:8px;font-size:17px;line-height:1.8;min-width:69px;text-align:center;padding:0 8px}
+.param input[type=range]{cursor:pointer;appearance:none;-webkit-appearance:none;margin:0;min-width:55px;flex:1;height:42px;border:none;background:transparent;touch-action:pan-y}
+.param input::-webkit-slider-runnable-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:20px;width:20px;background:var(--card);border:5px solid var(--green);border-radius:50%;margin-top:-7px;box-shadow:0 1px 5px #18344c30}
+.param input::-moz-range-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-moz-range-thumb{width:12px;height:12px;background:var(--card);border:4px solid var(--green);border-radius:50%}
+.gallery b,.gallery input,.gallery label{display:none}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;margin:4px 0 6px}
+.choices:has(button:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}
+.choices button{font-size:14px;border:1px solid var(--border);padding:4px;min-height:36px;white-space:nowrap}
+.choices button.on{border-color:var(--green)}
+.transport{gap:7px;margin-top:7px;min-height:43px}
+.transport .primary{padding:7px 15px}
+.transport .compact{border:0;font-size:15px;min-height:41px}
+output{margin-left:auto;color:var(--green);font-size:18px;font-weight:650;display:flex;align-items:baseline;gap:8px;line-height:1.25;text-align:right}
+output span{font-size:14px;font-weight:500;color:var(--mut)}
+output b{font-size:clamp(19px,1.85vw,27px);font-weight:700;white-space:nowrap}
+.veiled .transport output{visibility:hidden}
+.study{min-height:calc(var(--chartH) + 189px);display:flex;flex-direction:column}
+.thinkHead,.formulaHead,.stepControls,.quizTitle{justify-content:space-between;gap:8px}
+.thinkHead b,.formulaHead b{display:flex;align-items:center;gap:8px}
+.thinkHead b{font-weight:670;font-size:17px;color:var(--ink)}
+.thinkHead b svg{color:#c07604;fill:#ffd36270}
+.thinkHead .compact,.quizTitle .compact{border-color:transparent;padding:4px 7px}
+.thinkHead .compact:hover,.quizTitle .compact:hover{border-color:var(--border)}
+.study h2{font-size:clamp(20px,1.75vw,28px);margin:9px 0 19px;line-height:1.64;font-weight:630;overflow-wrap:anywhere}
+.revealArea{position:relative;min-height:145px;flex:1;display:flex;flex-direction:column}
+.reveals{flex:1;display:flex;flex-direction:column;min-width:0}
+.formulaCard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;background:var(--paper);border:1px solid color-mix(in srgb,var(--green) 16%,var(--card));padding:12px 17px 13px;border-radius:16px;color:var(--ink);margin-bottom:16px;container-type:inline-size}
+.formulaHead{display:flex;align-items:center}
+.formulaHead b{color:var(--green);font-size:15px;letter-spacing:.03em}
+.formulaHead button{min-height:34px;font-size:14px;gap:5px;color:var(--green);padding:3px 4px;font-weight:620}
+.formulaHead button:hover{background:var(--pale)}
+#liveMath{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1}
+.mathLine,.symbolic,.deduce,.fact{font-family:"Cambria Math","Cambria",var(--font);overflow-wrap:anywhere}
+.mathLine{display:flex;gap:.32em;justify-content:center;align-items:center;font-size:clamp(21px,7.25cqw,34px);line-height:1.4;min-height:76px;white-space:nowrap}
+.math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.6cqw,28px)}
+.math5{font-size:clamp(16px,5.3cqw,26px)}
+.overline{text-decoration:overline}
+.frac,.limit{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;vertical-align:middle}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;width:100%;text-align:center;padding:0 .22em .1em}
+.frac>span:last-child{padding:.1em .2em 0}
+.mathSlash{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.limit small{font-size:.57em;line-height:1.2}
+.teal{--tone:var(--green);--tint:var(--pale)}
+.orange{--tone:var(--orange);--tint:var(--peach)}
+.blue{--tone:var(--blue);--tint:var(--ice)}
+.term{min-height:1.25em;padding:0 .1em;font:inherit;color:var(--tone);font-weight:600;border-radius:6px;line-height:1.25}
+.term.selected,.term:hover,.legend:hover,.legend.selected{background:var(--tint);color:var(--tone)}
+.term.selected{box-shadow:0 0 0 1px var(--tone)}
+.deriveArrow{font-family:"Cambria Math",serif;color:var(--mut);margin:0 .25em}
+.formulaSep{height:1em;width:1px;background:var(--axis);margin:0 .1em}
+.legendRow{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2cqw,14px);flex-wrap:wrap;margin-top:3px}
+.legend{font-size:14px;color:var(--mut);gap:6px;min-height:33px;padding:4px 7px;font-weight:500;border-radius:7px;white-space:nowrap}
+.legend i{height:3px;width:15px;background:var(--tone);border-radius:4px}
+.legend[data-link=run] i,.legend[data-link=rise] i{height:0;background:none;border-top:3px dashed var(--tone)}
+#steps{margin-top:6px;padding:12px 0 0;border-top:1px solid var(--border)}
+.stepControls{display:flex;align-items:center}
+.stepControls button{padding:5px 8px;min-height:36px;font-size:14px}
+#nextStep{font-weight:600;color:var(--green);background:var(--card)}
+.stepDots button{width:25px;padding:0;background:transparent}
+.stepDots button:after{content:"";height:7px;width:7px;border-radius:12px;background:var(--axis)}
+.stepDots .current:after{background:var(--green);width:18px}
+.stepText p{font-size:16px;color:var(--mut);margin:6px 0;line-height:1.65}
+.stepText b{font-size:16px;color:var(--green)}
+.deduce{font-size:clamp(19px,5.9cqw,26px);text-align:center;margin:10px 0}
+.study details{margin:0}
+.study .reveals>details:nth-of-type(1){border-top:0}
+.study summary{list-style:none;display:flex;align-items:center;color:var(--ink);gap:11px;font-size:17px;font-weight:650;padding:10px 0;min-height:57px}
+.study summary::-webkit-details-marker{display:none}
+.study summary>.symbol{margin-left:auto;color:var(--mut);transition:transform .2s}
+.study details[open]>summary>.symbol{transform:rotate(180deg)}
+.study summary:hover{color:var(--green)}
+.subjectIcon{display:grid;place-items:center;color:var(--green);background:var(--pale);width:33px;height:33px;border-radius:10px}
+.study .reveals>details:nth-of-type(2) .subjectIcon{background:var(--ice);color:var(--blue)}
+.study details details summary{font-size:16px;color:var(--green);min-height:49px}
+.study details h2{font-size:clamp(19px,1.7vw,25px)}
+.fact{line-height:1.65;font-size:clamp(21px,1.95vw,31px);font-weight:600;text-align:center;padding:16px}
+.explanation{font-size:clamp(17px,1.43vw,22px);line-height:1.78;overflow-wrap:anywhere}
+
+footer{display:flex;align-items:center;gap:12px;padding:17px 0 20px}
+footer button{min-height:45px}
+footer .primary{padding-inline:22px}
+#prev,#back{background:var(--card);border:1px solid var(--border)}
+#local{color:var(--green);font-weight:600;margin-left:auto}
+.progress{gap:15px;position:absolute;left:50%;transform:translateX(-50%);color:var(--mut);font-size:15px}
+.progress b{font-size:18px;color:var(--green)}
+.progress button{border:0;background:none;width:clamp(21px,2.35vw,34px);padding:0 2px}
+.progress button:after{content:"";width:100%;height:6px;background:var(--border);border-radius:9px}
+.progress button.here:after,.progress button:hover:after{background:var(--green)}
+.progress button.before:after{background:color-mix(in srgb,var(--green) 42%,var(--card))}
+.veil{position:absolute;z-index:4;inset:0;background:repeating-linear-gradient(125deg,transparent 0 9px,#ffffff05 9px 12px),linear-gradient(155deg,#143f4b,#0a625b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.veilGrip{cursor:ns-resize;touch-action:none;width:100%;min-height:44px;background:#ffffff0b;border-radius:0}
+.veilGrip:hover,.veilTools button:hover{background:#ffffff20}
+.veilGrip i{width:45px;height:4px;background:#d8eeed;border-radius:5px}
+.veilTools{display:flex;gap:10px;margin-top:min(3vh,18px);padding-bottom:8px}
+.veilTools button{color:#fff;border:1px solid #ffffff50;font-weight:600}
+.veilTools .revealMore,.veilTools .revealMore:hover{background:#fff;color:#075f53}
+.compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compareOn .experiment{position:relative;top:0}
+.compareOn .sideLetter{display:grid;place-items:center;background:var(--pale);color:var(--green);font-weight:700;width:23px;height:23px;font-size:15px;border-radius:6px}
+.compareOn #stageB .sideLetter{background:var(--ice);color:var(--blue)}
+#catalog{padding:20px 23px}
+#catalog .row{justify-content:space-between;position:sticky;top:-20px;background:var(--card);z-index:1;padding-block:8px;font-size:20px;border-bottom:1px solid var(--border)}
+#catalog section h2{font-size:15px;color:var(--mut);margin-top:18px}
+#catalog section button{display:flex;justify-content:flex-start;font-size:17px;gap:13px;border-color:transparent;padding:10px}
+#catalog section button span{font-size:14px;font-weight:700;color:var(--green)}
+#catalog section button svg{margin-left:auto;color:var(--mut)}
+#catalog section button:hover{background:var(--light)}
+#catalog section button.on{background:var(--pale)}
+.quizMode .heading{min-height:0;padding:0}
+.quizMode main{margin-top:clamp(16px,4vh,48px)}
+.quizMode:not(:has(aside:not([hidden]))) footer{max-width:940px}
+.quizMode .quiz{max-width:940px;padding:clamp(17px,2.4vw,38px)}
+.quiz .row:first-child{padding-bottom:13px;border-bottom:1px solid var(--border);gap:10px}
+.quiz .row:first-child small{margin-left:auto}
+.quiz .quizTitle{margin-top:19px}
+.quizTitle .tag{font-size:15px;margin:0}
+.quiz h2{font-size:clamp(22px,2vw,31px);font-weight:650;margin:14px 0 20px;overflow-wrap:anywhere}
+.quiz .option{display:flex;justify-content:flex-start;align-items:center;gap:14px;font-size:clamp(18px,1.6vw,23px);margin:0 0 12px;padding:14px 16px;overflow-wrap:anywhere}
+.quiz .option>span{display:grid;place-items:center;background:var(--light);border:1px solid var(--border);border-radius:10px;width:35px;height:35px;font-size:16px;font-weight:700;flex:none}
+.quiz .option:disabled{opacity:.72}
+.quiz .option.on,.quiz .option.bad{opacity:1}
+.quiz .option.on,.quiz .option:hover:not(:disabled){background:var(--paper);border-color:var(--green)}
+.quiz .option.bad{background:var(--peach);border-color:var(--orange)}
+.quiz .fact{padding:12px;font:650 19px/1.55 var(--font)}
+.quiz p:not(.tag){font-size:19px;overflow-wrap:anywhere}
+#hint{align-self:flex-start}
+#examOnly.on{border-color:var(--green)}
+#desk button{max-width:100%;overflow-wrap:anywhere}
+#desk .on{font-weight:650}
+aside{position:sticky;top:14px;padding:0;flex:.74;height:clamp(395px,calc(100svh - 216px),850px);max-height:96svh}
+aside:not([hidden]){display:flex;flex-direction:column}
+aside canvas{min-height:0;flex:1;touch-action:none;width:100%;height:auto;background-color:var(--graph)}
+.boardHead,.boardFoot{gap:3px;padding:7px 10px;border-bottom:1px solid var(--border)}
+.boardHead b,.boardFoot small{margin-right:auto}
+.boardHead button,.boardFoot button{min-height:40px;min-width:39px;padding:6px}
+.boardFoot{border-bottom:0;border-top:1px solid var(--border)}
+.boardFoot small{font-size:14px}
+#exitBoard{color:var(--mut)}
+main:has(aside:not([hidden])) .experiment{position:relative;top:0}
+main:has(aside:not([hidden])) .study{min-height:unset}
+body.immersive{--page:min(96%,1800px);--chartH:clamp(314px,calc(100svh - 370px),800px)}
+.immersive header{display:none}
+.immersive .chapterKicker{display:none}
+.immersive .heading{min-height:72px;padding:9px 0;gap:12px}
+.immersive #titleBlock{margin-right:auto}
+.immersive h1{font-size:clamp(23px,2.15vw,34px)}
+.immersive #exitStage{display:flex;white-space:nowrap;background:var(--card);border:1px solid var(--border)}
+.immersive.quizMode main{margin-top:0}
+.immersive .study h2{font-size:clamp(21px,2vw,32px)}
+.immersive aside{height:calc(100svh - 108px)}
+@keyframes showStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideTerm{from{opacity:.35;transform:translateX(-11px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .stepText.enterStep,.study details[open]>.explanation,.study details[open]>.fact,.study details[open]>h2,.think,.quiz h2{animation:showStep .27s ease-out both}
+ .enterStep .deduce{animation:slideTerm .33s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Projectors and tablets. Leave enough room for the graph and the lesson controls together. */
+@media(min-width:1420px){
+ .identity strong{font-size:25px}
+ .study{padding:26px 30px}
+ .formulaCard{padding:14px 23px 17px}
+ .figTitle{font-size:20px}
+ .heading #markBar button,.legend,.compact{font-size:16px}
+ .controls{padding-bottom:21px}
+ .study summary{font-size:19px}
+ .thinkHead b,.param label{font-size:18px}
+}
+@media(max-height:780px) and (min-width:761px){
+ body{--chartH:clamp(236px,calc(100svh - 406px),378px);--pad:16px}
+ header{min-height:62px}
+ .heading{padding-block:11px;min-height:88px}
+ .heading h1{margin-top:1px;font-size:clamp(24px,2.4vw,31px)}
+ .figureHead{min-height:50px;padding-block:7px}
+ .controls{padding-block:4px 12px}
+ .transport{margin-top:0}
+ .study{min-height:calc(var(--chartH) + 162px)}
+ .study h2{margin:4px 0 12px;font-size:clamp(18px,1.7vw,23px)}
+ .study summary{min-height:49px;padding:7px 0}
+ .formulaCard{gap:3px;padding-block:6px;margin-bottom:9px}
+ .mathLine{min-height:53px;font-size:clamp(21px,6.3cqw,28px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.2cqw,25px)}
+ .legendRow{margin-top:0}
+ footer{padding-block:11px}
+ body.immersive{--chartH:clamp(240px,calc(100svh - 325px),500px)}
+}
+@media(max-width:1120px){
+ body{--page:95%;--pad:17px}
+ header{padding:0 2.5vw}
+ #crumb{display:none}
+ .identity strong{margin-right:0}
+ .utilities{gap:0}
+ nav button{padding-inline:13px}
+ .heading #markBar button{padding-inline:9px}
+ .study h2{font-size:20px}
+ .transport{gap:3px}
+ .transport .compact{padding-inline:7px}
+ .formulaCard{padding-inline:12px}
+ .legend{font-size:13px;padding:3px 4px}
+ .figTools{gap:4px}
+ .compareOn .transport .compact span{display:none}
+}
+@media(max-width:1000px){
+ body{--page:96%;--pad:15px}
+ .split{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+ .compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study h2{font-size:19px}
+ #teacher{max-width:6.8em}
+ header{padding:0 2%;grid-template-columns:1fr auto 1fr}
+ header .identity{gap:3px}
+ .identity strong{gap:6px;font-size:21px}
+ #menu{font-size:14px;padding:5px 9px;margin-left:7px}
+ .utilities button{padding:6px 7px}
+ nav{order:0;width:auto}
+ nav button{font-size:15px;padding-inline:11px}
+ header .separator{display:none}
+ .heading #markBar button{font-size:14px;gap:5px;padding-inline:7px}
+ .heading #markBar .iconBtn{width:34px}
+ .heading #markBar .symbol{width:17px}
+ .heading #markBar .separator{margin:0 2px}
+ .figureHead{padding-inline:12px}
+ .figTitle{font-size:17px;gap:6px}
+ .compact{padding-inline:7px}
+ .transport .compact{font-size:14px;padding-inline:6px}
+ .transport .primary{padding-inline:12px;font-size:15px}
+ output span{font-size:13px}
+ output{font-size:16px;gap:5px}
+ output b{font-size:18px}
+ .progress{gap:10px;left:45%}
+ .legendRow{gap:3px}
+ .choices:has(button:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .formulaCard{padding-inline:11px}
+ .study summary{font-size:16px}
+ .boardHead,.boardFoot{padding-inline:6px;gap:0}
+ .boardHead .separator,.boardFoot small{display:none}
+ .boardFoot{justify-content:center}
+ aside{flex:.9}
+ .immersive #exitStage{font-size:0;gap:0;padding-inline:11px}
+}
+@media(max-width:920px){
+ .heading #markBar button{padding-inline:6px}
+ .utilities .iconBtn{width:34px}
+ .transport .compact span,.figTools .compact span{display:none}
+ .transport .compact{width:38px}
+ .figTools .compact{width:38px}
+ #board{font-size:0!important;gap:0;padding:8px 9px}
+ .split .grid{max-height:440px}
+ .compareOn .grid{max-height:365px}
+ .immersive .split .grid{max-height:530px}
+ .immersive .heading h1{font-size:22px}
+ .progress button{width:19px}
+ .param{gap:10px}
+ .formulaCard{padding-inline:10px}
+ .mathLine{font-size:clamp(19px,7cqw,27px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(14px,5.05cqw,23px)}
+ .compareOn .figTitle>.symbol{display:none}
+}
+@media(min-width:761px) and (max-width:920px) and (orientation:portrait){
+ body{--chartH:363px;--pad:16px}
+ .heading{min-height:104px}
+ .study h2{font-size:20px}
+ .heading h1{font-size:25px}
+ .transport{flex-wrap:wrap}
+ .study{min-height:555px}
+ .immersive{--chartH:425px}
+}
+@media(max-width:760px){
+ body{--page:94%;--pad:15px;--gap:13px;--chartH:clamp(250px,73vw,358px)}
+ header{grid-template-columns:auto 1fr;gap:6px;padding:8px 3% 9px}
+ header nav{grid-column:1/-1;order:4;margin:0;width:100%}
+ header nav button{flex:1;font-size:15px}
+ .identity strong{font-size:19px;letter-spacing:0}
+ .identity strong>svg{width:31px;height:31px}
+ #menu{min-height:35px;padding:3px 7px;margin-left:6px;font-size:14px}
+ #menu svg{display:none}
+ #teacher{font-size:14px;max-width:6.3em}
+ .heading{min-height:0;padding:16px 0 0;gap:11px;flex-wrap:wrap}
+ .heading h1{font-size:clamp(22px,6vw,27px);margin:3px 0}
+ .chapterKicker{font-size:13px}
+ #titleBlock{flex:1 1 100%}
+ .heading #markBar:not([hidden]){width:100%;justify-content:space-between;border-radius:13px;padding:4px;gap:0}
+ .heading #markBar button{font-size:14px;min-height:36px;padding:5px 6px;gap:4px}
+ .heading #markBar .iconBtn{width:31px}
+ .heading #markBar .separator{display:none}
+ .heading #markBar .symbol{height:16px;width:16px}
+ main{margin-top:12px}
+ main .split{grid-template-columns:minmax(0,1fr)}
+ .split .experiment{position:relative;top:0}
+ .figureHead{min-height:51px;padding:7px 13px}
+ .figTitle{font-size:16px}
+ .figTools .compact span{display:inline}
+ .figTools .compact{min-width:35px;width:auto;font-size:13px}
+ .figTools .compact:has(~.compact ~.compact) span{display:none}
+ .controls{padding:4px 13px 12px}
+ .param label{font-size:15px}
+ .param b{font-size:16px;min-width:62px}
+ .transport{margin:0;gap:4px}
+ output{font-size:15px;gap:4px}
+ output span{font-size:13px}
+ .transport .primary{padding-inline:12px}
+ .study{min-height:0}
+ .study h2{margin:6px 0 13px;font-size:20px;line-height:1.6}
+ .formulaCard{margin-bottom:8px;min-height:178px;padding:8px 14px 11px}
+ .legendRow{gap:4px}
+ .legend{font-size:14px;padding-inline:6px}
+ .study summary{font-size:17px;min-height:52px;padding-block:8px}
+ .study details h2,.quiz .option{font-size:18px}
+ .quiz .row:first-child small{margin:0;flex-basis:100%;font-size:14px}
+ .quiz .row:first-child{gap:7px}
+ .quiz select,.quiz #examOnly{font-size:14px;padding-inline:6px}
+ .quizTitle .tag{font-size:14px;letter-spacing:0}
+ .quiz h2{font-size:20px}
+ .quiz p:not(.tag){font-size:17px}
+ aside:not([hidden]){position:fixed;inset:auto 0 0;width:100%;top:auto;height:65svh;max-height:92svh;z-index:10;border-radius:18px 18px 0 0;box-shadow:0 -15px 75px #142e4238;padding-bottom:env(safe-area-inset-bottom)}
+ .boardHead,.boardFoot{justify-content:space-between;padding-inline:9px}
+ .boardHead b{margin-right:0}
+ .boardHead .separator,.boardFoot small{display:block}
+ .immersive .heading{flex-wrap:wrap;padding-top:10px;padding-bottom:0}
+ .immersive #titleBlock{flex:1 1 calc(100% - 76px)}
+ .immersive #markBar{order:4}
+ .quizMode:not(.immersive) .heading{display:none}
+ .quizMode.immersive .heading{min-height:55px}
+ .quizMode.immersive main{margin-top:10px}
+ body.immersive{--chartH:clamp(270px,86vw,430px)}
+ footer{gap:7px;padding-block:11px 18px}
+ footer button{font-size:15px;gap:5px}
+ footer .primary{padding-inline:13px}
+ .progress{position:static;transform:none;justify-content:center;width:100%;order:-1;gap:10px}
+ .progress button{width:clamp(16px,6.3vw,32px);min-height:34px}
+ .progress b{font-size:16px}
+}
+@media(max-width:415px){
+ .heading #markBar button{font-size:13px;padding-inline:5px}
+ .heading #markBar .iconBtn{width:29px}
+ .legend{font-size:13px;gap:4px}
+ .legend i{width:12px}
+ .legendRow{gap:0}
+ .transport .compact{width:32px;padding:4px}
+ .transport .primary{font-size:14px;padding-inline:9px;gap:5px}
+ .figTitle .symbol{display:none}
+ .compareOn .figTools .compact span{display:none}
+ .boardFoot small{font-size:13px}
+ .boardHead .separator{display:none}
+}
+@media(max-width:365px){
+ #menu{margin-left:2px}
+ #teacher{max-width:5em}
+ .utilities .iconBtn{width:30px;padding-inline:5px}
+ .heading #markBar [data-tool] svg,.figTools .compact span{display:none}
+ .progress button{width:20px}
+ .identity strong{font-size:17px}
+ .boardFoot small{display:none}
+ .transport output span{font-size:12px}
+ .formulaCard{padding-inline:7px}
+ footer button{padding-inline:6px}
+}
+@media(hover:none){.compact:not(.on):hover{background-color:transparent}}
+
+/* A second line keeps the symbolic relation visible while numbers change. */
+.linkTip{color:var(--mut);display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;letter-spacing:0}
+.equation{padding:6px 0}
+.symbolic{text-align:center;font-size:clamp(20px,6.4cqw,31px);color:var(--ink);font-weight:500;line-height:1.5}
+.symbolic+.mathLine{min-height:1.7em;margin:3px auto 1px;font-size:clamp(18px,6.6cqw,30px)}
+.symbolic+.math5{font-size:clamp(14px,5.65cqw,26px)}
+.symbolic+.math7,.symbolic+.math8,.symbolic+.math9{font-size:clamp(15px,5.6cqw,28px)}
+.mathLine .term{padding-inline:.055em}
+.deriveArrow{color:var(--green)}
+.deriveArrow:before{content:'求导';display:block;font-family:var(--font);font-weight:500;font-size:.47em;line-height:.55;text-align:center;margin-top:.3em}
+.deduce s{position:relative;display:inline-block;color:var(--mut);text-decoration:none}
+.deduce s:after{content:"";position:absolute;height:2px;background:var(--orange);border-radius:3px;left:-2px;right:-2px;top:52%;transform:rotate(-23deg);transform-origin:0 50%}
+.deduce .frac s:after{transform:rotate(-40deg);top:78%}
+@keyframes eliminate{0%,28%{scale:0 1}85%,100%{scale:1 1}}
+@media(prefers-reduced-motion:no-preference){.enterStep s:after{animation:eliminate 1s ease both}}
+@container(max-width:325px){
+ .linkTip{display:none}
+ .symbolic+.math5{font-size:5.45cqw;letter-spacing:-.01em}
+ .formulaHead button{font-size:13px}
+ .mathLine{gap:.2em}
+}
+@media(max-height:780px){.equation{padding:0}.symbolic{font-size:clamp(19px,6cqw,28px)}}
+@media(max-width:370px){
+ .transport{gap:1px}
+ .transport .compact{width:29px}
+ .heading #markBar button{padding-inline:3px}
+ .boardHead b{font-size:14px}
+ .boardHead button{min-width:35px;padding:4px}
+}
+
+#stageBoard{display:none}
+.immersive #stageBoard{display:flex;background:var(--card);border:1px solid var(--border);white-space:nowrap}
+.immersive:has(aside:not([hidden])) #stageBoard{background:var(--pale);color:var(--green)}
+body .heading.docked #markBar:not([hidden]){
+ position:fixed;top:max(6px,env(safe-area-inset-top));right:max(3.5vw,calc((100% - var(--max))/2));z-index:8;
+ box-shadow:0 6px 22px #152e4422
+}
+body:has(.heading.docked) summary{scroll-margin-top:76px}
+.lensAim{position:absolute;z-index:3;pointer-events:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--card);transform:translate(-50%,-50%)}
+@media(max-width:1100px){.immersive #stageBoard,.immersive #exitStage{font-size:0;padding-inline:10px;gap:0}}
+@media(max-width:760px){
+ body .heading.docked #markBar:not([hidden]){left:3%;width:94%;right:auto}
+ .immersive #titleBlock{flex-basis:calc(100% - 112px)}
+}
+.param:has(.nudge){gap:10px}
+.param .nudge{min-width:36px;min-height:36px;border:1px solid var(--border);padding:3px}
+.param .nudge:not(:disabled){color:var(--green)}
+.sharedEquation .mathLine{white-space:normal;flex-wrap:wrap;min-height:1.4em;font-size:clamp(20px,7.3cqw,36px);line-height:1.4}
+.sharedEquation .mathLine .term{white-space:nowrap;padding-inline:.1em;line-height:1.3}
+.sharedEquation .symbolic{font-size:clamp(18px,6.1cqw,30px);line-height:1.45}
+.sharedEquation.compound .mathLine{font-size:clamp(16px,5.9cqw,28px)}
+.sharedEquation.compound .symbolic{font-size:clamp(17px,5.65cqw,28px)}
+.sharedEquation .frac{font-size:.96em}
+.sharedEquation .symbolic+.mathLine{margin-top:8px}
+.sharedEquation .symbolic .frac{font-size:.87em}
+@media(max-width:830px){
+ .param:has(.nudge){gap:6px}
+ .param .nudge{min-width:32px}
+ .param:has(.nudge) input[type=range]{min-width:42px}
+}
+@media(max-width:390px){
+ .param:has(.nudge) label{font-size:14px}
+ .param:has(.nudge) b{padding-inline:4px;min-width:49px}
+ .param:has(.nudge){gap:4px}
+}
+
+</style>
+<style>body[data-course=sequence] .grid{background:linear-gradient(130deg,var(--graph),var(--paper))}
+body[data-course=sequence] .experiment .scene{overflow:visible}
+body[data-course=sequence] .transport output b{font-size:clamp(18px,1.7vw,26px)}
+body[data-course=sequence] .param:has(.nudge) b{white-space:nowrap}
+body[data-course=sequence] .legendRow{column-gap:clamp(4px,1.6cqw,13px)}
+.sharedEquation.powers .mathLine{font-size:clamp(19px,7.25cqw,34px)}
+.sharedEquation .groupMath{display:inline-flex;align-items:center;gap:6px}
+body[data-course=sequence] .deduce{line-height:1.7}
+body[data-course=sequence] .doubled{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .shiftIn{animation:shiftRight .53s cubic-bezier(.15,.8,.2,1) both}
+ .arrive{animation:appearRow .28s ease-out both}
+ .removeTerm{stroke-dasharray:1;animation:strikeLine .42s ease-out both}
+}
+@keyframes shiftRight{from{opacity:.3;transform:translateX(var(--shiftBy,-48px))}to{opacity:1;transform:none}}
+@keyframes appearRow{from{opacity:.2;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes strikeLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@container(max-width:340px){
+ .sharedEquation.powers .mathLine{font-size:clamp(17px,6.9cqw,25px)}
+}
+
+</style>
+</head><body>
+<header>
+ <div class="identity">
+  <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+   <rect width="40" height="40" rx="12" fill="#05786b"/>
+   <path d="M6 29Q21 29 30 7" fill="none" stroke="#eafff9" stroke-width="3.1" stroke-linecap="round"/>
+   <path d="M10 34L34 10" stroke="#9bf4d9" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="22" cy="22" r="4.2" stroke="#05786b" stroke-width="1.4" fill="#ffbd53"/>
+  </svg>数境</strong>
+  <span id="crumb">高二数学 <b>/</b> 等比数列</span>
+  <button id="menu" data-symbol="menu">目录</button>
+ </div>
+ <nav aria-label="课堂"><button id="learn" data-symbol="book">知识学习</button><button id="practice" data-symbol="edit">课堂练习</button></nav>
+ <div class="utilities">
+  <button id="teacher">教师首页</button><span class="separator"></span>
+  <button id="board" data-symbol="board" aria-pressed="false">板书</button>
+  <button id="theme" class="iconBtn" aria-label="切换深浅色" title="切换深浅色" data-symbol="moon"></button>
+  <button id="full" class="iconBtn" data-symbol="expand" aria-label="全屏演示" title="全屏演示"></button>
+ </div>
+</header>
+<div id="warning" role="alert" hidden></div>
+<div class="heading">
+ <div id="titleBlock"></div>
+ <div id="markBar" hidden role="toolbar" aria-label="学习页批注">
+  <button data-tool="move" data-symbol="mouse">操作</button>
+  <button data-tool="pen" data-symbol="pen">手写</button>
+  <button data-tool="high" data-symbol="marker">荧光笔</button>
+  <button data-tool="erase" data-symbol="eraser">橡皮</button>
+  <span class="separator"></span>
+  <button id="backMark" class="iconBtn" data-symbol="undo" aria-label="撤销" title="撤销"></button>
+  <button id="cleanMark" class="iconBtn" data-symbol="trash" aria-label="清空本页批注" title="清空本页批注"></button>
+ </div>
+ <button id="stageBoard" data-symbol="board" aria-label="板书" title="板书">板书</button>
+ <button id="exitStage" data-symbol="shrink" aria-label="退出全屏">退出全屏</button>
 </div>
-<div id="warning" role="alert" hidden></div><main><article></article><aside hidden><div class="row"><b>演算板</b><button id="ink" class="on">笔</button><button id="rub">擦</button><button id="undo">撤销</button><button id="clearBoard">清空</button></div><canvas></canvas></aside></main>
-<footer></footer><dialog><button onclick="this.parentElement.close()">关闭目录</button><section></section></dialog>
-<dialog id="desk" aria-label="教师工作台"></dialog><script>const $=s=>document.querySelector(s), el=id=>$('#'+id)
+<main>
+ <article></article>
+ <aside hidden aria-label="演算板">
+  <div class="boardHead"><b>演算板</b>
+   <button id="ink" class="on" data-symbol="pen" aria-label="笔" title="笔"></button>
+   <button id="rub" data-symbol="eraser" aria-label="橡皮" title="橡皮"></button>
+   <button id="pan" data-symbol="hand" aria-label="移动画布" title="移动画布"></button>
+   <span class="separator"></span>
+   <button id="undo" data-symbol="undo" aria-label="撤销板书" title="撤销"></button>
+   <button id="clearBoard" data-symbol="trash" aria-label="清空板书" title="清空"></button>
+   <button id="exitBoard" data-symbol="x" aria-label="关闭演算板" title="关闭演算板"></button>
+  </div>
+  <canvas aria-label="手写区域，双指移动和缩放"></canvas>
+  <div class="boardFoot"><small>双指移动、缩放</small><button id="zoomOut" data-symbol="minus" aria-label="缩小"></button><button id="actual" title="恢复原始比例">100%</button><button id="zoomIn" data-symbol="plus" aria-label="放大"></button><button id="fitBoard">看全板</button></div>
+ </aside>
+</main>
+<footer></footer>
+<dialog id="catalog" aria-label="等比数列目录"><div class="row"><b>等比数列 · 课程目录</b><button class="iconBtn" aria-label="关闭目录" data-symbol="x" onclick="this.closest('dialog').close()"></button></div><section></section></dialog>
+<dialog id="desk" aria-label="教师工作台"></dialog>
+<script>const $=selector=>document.querySelector(selector),el=id=>document.getElementById(id)
 const bind=(id,fn)=>el(id).onclick=fn
-const notes={},canvas=$('canvas'),ctx=canvas.getContext('2d')
-let key='',pen=true,line=null
-function repaint(){
- const w=canvas.clientWidth,h=canvas.clientHeight
- if(!w||!h)return
- canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio
- ctx.scale(devicePixelRatio,devicePixelRatio)
- ctx.lineCap=ctx.lineJoin='round'
- for(const l of notes[key]||[]){
-  ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
-  ctx.strokeStyle='#277ecd';ctx.lineWidth=l.pen?3:24;ctx.beginPath()
-  for(const [x,y] of l.p)ctx.lineTo(x*w,y*h)
-  ctx.stroke()
+// Small line icons stay sharp when projected, without a network or icon font.
+const symbols={
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ edit:'M12 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-6M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3',
+ menu:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+ board:'M3 4h18v13H3zM8 21l2-4m4 0 2 4M7 13l4-5 2 4 4-4',
+ moon:'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
+ shrink:'M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5',
+ mouse:'M4 3l17 8-7 2 5 6-3 2-5-6-3 6Z',
+ pen:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Z M15 5l4 4M4 16l4 4',
+ marker:'M4 18l4-4-1-2L17 2l5 5-10 10-2-1-4 4ZM7 12l5 5M3 22h14',
+ eraser:'M9 20l-6-6L14 3l7 7-10 10H9ZM7 10l7 7M11 20h10',
+ undo:'M9 4L3 10l6 6M3 10h11q7 0 7 6v3',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6',
+ hand:'M7 12V6a1.6 1.6 0 0 1 3.2 0V4a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v6a7 7 0 0 1-12.7 4L3 12q-1-3 2-2l2 2ZM10.2 6v4m3.2-5v5m3.2-4v5',
+ x:'M6 6l12 12M18 6 6 18',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 12l6-6m-5 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+ stacks:'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4',
+ graph:'M3 3v18h18M6 16q10 0 13-12M8 19 20 7',
+ zoom:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5',
+ compare:'M3 5h7v14H3zM14 5h7v14h-7z',
+ play:'M7 4L20 12 7 20Z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',replay:'M4 10a8 8 0 1 1 1 7M4 4v6h5M11 9l4 3-4 3Z',
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6l-2-2m2 2 2-2',
+ formula:'M5 19V5h14M5 12h7M17 15v6m-3-3h6',
+ example:'M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h5',
+ steps:'M3 18h6v-5h6V8h6M17 4l4 4-4 4',
+ left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+ eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ hide:'M3 3l18 18M9 5q7-3 13 7l-3 4M5 7l-3 5q6 10 14 6M9 10a3 3 0 0 0 5 5',
+ tap:'M10 13V5a1.8 1.8 0 0 1 3.6 0v5l6 2v4a5 5 0 0 1-5 5h-2L5 14q-1-4 2-3l3 2M6 6a6 6 0 0 1 12 0',
+ check:'M4 12l5 5L20 6',swap:'M4 8h16l-4-4m4 12H4l4 4',
+ pin:'M12 21v-5M5 16l4-5V5H7V3h10v2h-2v6l4 5Z',
+ line:'M3 17l5-5 4 4 9-10M16 6h5v5'
+}
+function icon(name,size=19){
+ return '<svg class="symbol" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[name]+'"/></svg>'
+}
+for(const b of document.querySelectorAll('[data-symbol]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.symbol))
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+function announce(msg){
+ let n=el('notice')
+ if(!n){n=document.createElement('div');n.id='notice';n.setAttribute('role','status');document.body.append(n)}
+ n.textContent=msg;n.hidden=false;clearTimeout(n.timeout);n.timeout=setTimeout(()=>n.hidden=true,2100)
+}
+bind('theme',()=>{
+ const dark=document.body.classList.toggle('dark')
+ el('theme').innerHTML=icon(dark?'sun':'moon')
+ el('theme').setAttribute('aria-pressed',dark)
+ if(typeof repaint==='function')repaint()
+})
+function setStage(on){
+ document.body.classList.toggle('immersive',on)
+ el('full').setAttribute('aria-pressed',on)
+}
+async function toggleStage(){
+ if(document.body.classList.contains('immersive')){
+  setStage(false)
+  if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+ }else{
+  setStage(true)
+  scrollTo(0,0)
+  try{await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{/* Page layout alone still offers presentation mode. */}
  }
 }
-function pageKey(k){key=k;line=null;notes[k]??=[];repaint()}
-new ResizeObserver(repaint).observe(canvas)
-function add(e){
- if(line?.id!==e.pointerId)return
- let r=canvas.getBoundingClientRect()
- line.p.push([(e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height]);repaint()
+bind('full',toggleStage);bind('exitStage',toggleStage)
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setStage(false)})
+bind('menu',()=>{stop();el('catalog').showModal();el('catalog').querySelector('.on')?.scrollIntoView({block:'nearest'})})
+el('catalog').addEventListener('click',e=>{
+ if(e.target!==el('catalog'))return
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+})
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||$('dialog[open]'))return
+ if(!$('aside').hidden)el('board').click()
+ else if($('.zoomOn'))$('.zoomOn .lensButton')?.click()
+ else if($('.compareOn'))el('compare').click()
+ else if(document.body.classList.contains('immersive'))toggleStage()
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+
+bind('stageBoard',()=>el('board').click())
+// Keep the pen controls reachable while the class works through a long solution.
+let dockFrame=0
+function dockTools(){
+ if(dockFrame)return
+ dockFrame=requestAnimationFrame(()=>{
+  dockFrame=0
+  const bar=el('markBar'),heading=$('.heading')
+  if(!bar||!heading)return
+  if(bar.hidden||scrollY<30){
+   heading.classList.remove('docked');heading.style.minHeight='';return
+  }
+  const rect=heading.getBoundingClientRect(),fixed=heading.classList.contains('docked')
+  if(!fixed&&rect.bottom<55){
+   heading.style.minHeight=rect.height+'px'
+   heading.classList.add('docked')
+  }else if(fixed&&rect.bottom>64){
+   heading.classList.remove('docked');heading.style.minHeight=''
+  }
+ })
 }
-canvas.onpointerdown=e=>{
- if(line)return
- canvas.setPointerCapture(e.pointerId);line={pen,id:e.pointerId,p:[]}
- notes[key].push(line);add(e);add(e)
-}
-canvas.onpointermove=add
-canvas.onlostpointercapture=e=>{if(line?.id===e.pointerId)line=null}
-bind('board',()=>{const a=$('aside');a.hidden=!a.hidden;el('board').classList.toggle('on',!a.hidden)})
-for(const id of ['ink','rub'])bind(id,()=>{pen=id==='ink';el('ink').classList.toggle('on',pen);el('rub').classList.toggle('on',!pen)})
-bind('undo',()=>{notes[key].pop();repaint()})
-bind('clearBoard',()=>{if(confirm('清空当前页板书？')){notes[key]=[];repaint()}})
-bind('theme',()=>document.body.classList.toggle('dark'))
-bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focus')}})
-bind('menu',()=>$('dialog').showModal())
-</script><script>const chapters=['认识等比数列','通项与性质','前 n 项和','错位相减与应用']
+window.addEventListener('scroll',dockTools,{passive:true})
+window.addEventListener('resize',dockTools)
+</script>
+<script>// Keep the existing portable {pen,p} stroke format. Camera coordinates are session-only.
+const notes={},canvas=$('aside canvas'),ctx=canvas.getContext('2d')
+let key='',line=null
+const scratch=(()=>{
+ const held=new Map(),views=new Map(),unit=640
+ let mode='ink',gesture=null,cam={x:0,y:0,z:1},frame=0
+ const bounds=(v,a,b)=>Math.min(b,Math.max(a,v))
+ const project=p=>[(p.x-cam.x)/(unit*cam.z),(p.y-cam.y)/(unit*cam.z)]
+ function position(e){
+  const box=canvas.getBoundingClientRect()
+  return {x:e.clientX-box.left,y:e.clientY-box.top}
+ }
+ function fit(){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+  for(const l of notes[key]||[])for(const [x,y] of l.p){
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)
+  }
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!Number.isFinite(x0)){cam={x:0,y:0,z:1}}
+  else{
+   const z=bounds(Math.min((w-48)/((x1-x0)*unit||1),(h-48)/((y1-y0)*unit||1)),0.0000001,1.5)
+   cam={x:w/2-(x0+x1)*unit*z/2,y:h/2-(y0+y1)*unit*z/2,z}
+  }
+  views.set(key,cam);schedule()
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+ function paint(){
+  frame=0
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!views.has(key))fit()
+  const d=Math.min(devicePixelRatio,2)
+  if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d)
+  if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d)
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+  ctx.lineCap=ctx.lineJoin='round'
+  const scale=unit*cam.z,blue=document.body.classList.contains('dark')?'#88bdff':'#2061c3'
+  for(const l of notes[key]||[]){
+   ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
+   ctx.strokeStyle=blue;ctx.lineWidth=(l.pen?2.6:27)*Math.max(.15,cam.z);ctx.beginPath()
+   for(const [x,y] of l.p)ctx.lineTo(cam.x+x*scale,cam.y+y*scale)
+   ctx.stroke()
+  }
+  let gap=23*cam.z
+  while(gap<14)gap*=2
+  while(gap>36)gap/=2
+  canvas.style.backgroundSize=gap+'px '+gap+'px'
+  canvas.style.backgroundPosition=(cam.x%gap-gap/2)+'px '+(cam.y%gap-gap/2)+'px'
+  el('actual').textContent=(cam.z<.01?'<1':Math.round(cam.z*100))+'%'
+  el('undo').disabled=el('clearBoard').disabled=!notes[key]?.length
+ }
+ function zoom(z,c={x:canvas.clientWidth/2,y:canvas.clientHeight/2},anchor=project(c)){
+  cam.z=bounds(z,Math.min(cam.z,.08),8)
+  cam.x=c.x-anchor[0]*unit*cam.z;cam.y=c.y-anchor[1]*unit*cam.z;schedule()
+ }
+ function pair(){
+  const [a,b]=held.values()
+  return {center:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ }
+ function cancel(){held.clear();gesture=null;line=null}
+ function change(page){
+  cancel();key=page;notes[key]??=[]
+  cam=views.get(key)||{x:0,y:0,z:1}
+  schedule()
+ }
+ function setMode(next){
+  mode=next;cancel()
+  for(const id of ['ink','rub','pan']){
+   el(id).classList.toggle('on',id===mode);el(id).setAttribute('aria-pressed',id===mode)
+  }
+  canvas.style.cursor=mode==='pan'?'grab':'crosshair'
+ }
+ for(const id of ['ink','rub','pan'])bind(id,()=>setMode(id))
+ setMode('ink')
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||held.size>=2||[...held.values()].some(p=>p.pen))return
+  if(e.pointerType==='pen'&&held.size){if(line)notes[key].pop();cancel()}
+  e.preventDefault();canvas.setPointerCapture(e.pointerId)
+  const p=position(e);p.pen=e.pointerType==='pen';held.set(e.pointerId,p)
+  if(held.size===2){
+   if(line){if(line.p.length<=4||performance.now()-gesture.time<160)notes[key].pop();line=null}
+   const {center,distance}=pair()
+   gesture={distance,z:cam.z,anchor:project(center)};schedule();return
+  }
+  gesture={time:performance.now(),anchor:project(p)}
+  if(mode==='pan')return
+  const pt=project(p)
+  line={pen:mode==='ink',p:[pt,pt]}
+  notes[key].push(line);schedule()
+ }
+ canvas.onpointermove=e=>{
+  if(!held.has(e.pointerId))return
+  const p=position(e);Object.assign(held.get(e.pointerId),p)
+  if(held.size===2){
+   const {center,distance}=pair()
+   zoom(gesture.z*distance/gesture.distance,center,gesture.anchor)
+  }else if(line){
+   const pts=e.getCoalescedEvents?.()
+   for(const pt of pts?.length?pts:[e])line.p.push(project(position(pt)))
+   schedule()
+  }else if(gesture)zoom(cam.z,p,gesture.anchor)
+ }
+ function finish(e){
+  if(!held.has(e.pointerId))return
+  if(line&&e.type==='pointerup')line.p.push(project(position(e)))
+  held.delete(e.pointerId);line=null
+  gesture=held.size?{anchor:project(held.values().next().value)}:null;schedule()
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finish
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault();zoom(cam.z*Math.exp(-e.deltaY*.0015),position(e))
+ },{passive:false})
+ bind('zoomIn',()=>zoom(cam.z*1.3));bind('zoomOut',()=>zoom(cam.z/1.3))
+ bind('actual',()=>zoom(1));bind('fitBoard',fit)
+ bind('undo',()=>{cancel();notes[key]?.pop();schedule()})
+ bind('clearBoard',()=>{if(confirm('清空当前页板书？')){cancel();notes[key]=[];fit()}})
+ function toggle(){
+  stop();cancel()
+  const a=$('aside');a.hidden=!a.hidden
+  el('board').classList.toggle('on',!a.hidden);el('board').setAttribute('aria-pressed',!a.hidden)
+  if(!a.hidden){if($('.compareOn'))el('compare').click();schedule()}
+ }
+ bind('board',toggle);bind('exitBoard',toggle)
+ new ResizeObserver(schedule).observe(canvas)
+ return {schedule,change,clear(){cancel();views.clear();setMode('ink');el('board').setAttribute('aria-pressed','false')}}
+})()
+function repaint(){scratch.schedule()}
+function pageKey(k){scratch.change(k)}
+</script>
+<script>const chapters=['认识等比数列','通项与性质','前 n 项和','错位相减与应用']
 const labs=[
 [0,'折一次，厚度增加多少？','一张厚 0.1 mm 的纸，每次对折后层数翻倍。折 5 次，是 5 层、10 层，还是更多？',['对折次数',0,9,3],'后一项 ÷ 前一项 = 同一个非零常数 q','从第 2 项起，相邻两项的比始终相等，才是等比数列。每一项都不能为 0。实验是理想模型，不考虑实际折叠限制。','数列 6，−3，1.5，−0.75，…（以后每项都是前一项的 −0.5 倍）是否等比？','注意比较顺序，用后一项除以前一项。','各相邻比值都是 −0.5，且递推规则始终成立，所以公比为 −0.5。','有限几个数的规律不能替代对后续各项的说明。非零常数列的公比为 1。'],
 [0,'公比决定了什么？','固定首项为 4。试着把 q 拖到 −2、−1、−0.5 和 1，先预测每一项的符号和大小。',['公比 q',-2,2,-1.5,0.25],'符号看 q 的正负，绝对值看 |q| 与 1 的大小。','q 为负时正负交替。|q| 大于 1 时绝对值增长，小于 1 时绝对值衰减。图上各点对应整数项，纵轴随数据缩放。','若首项为 −8，公比为 1/2，数列怎样变化？','写出前四项，区分数值与绝对值。','−8，−4，−2，−1，… 各项逐渐增大并趋近于 0，绝对值逐渐减小。','q = 0 会让后续比值无意义。q = −1 时绝对值不变，但数列并非常数列。'],
 [1,'第 n 项要乘几次公比？','首项为 3，每次乘 2。从第 1 项走到第 6 项，要经过几次乘法？',['项号 n',1,8,4],'aₙ = a₁ · qⁿ⁻¹','从第 1 项到第 n 项共有 n − 1 个间隔。更一般地，aₙ = aₘ · qⁿ⁻ᵐ。','已知 a₃ = 12，a₆ = −96，求 a₁。','跳过首项，先把第 6 项与第 3 项直接比较。','q³ = −96/12 = −8，故 q = −2。再用 a₃ = a₁q² 得 a₁ = 3。','若间隔为偶数，求公比时可能有两个实数解。先看题目是否限制了符号。'],
 [1,'等比中项为何可能有两个？','在 2 和 18 之间插入一个数 G。只要两段的倍数相同，G 一定是正数吗？',['中间项 G',-9,9,6],'G² = ab，且 a、G、b 都不为 0','由 G/a = b/G 得 G² = ab。实数中 a、b 同号时有两个等比中项，异号时没有。试试 G = −6。','在 −4 和 −9 之间插入等比中项，若要求公比为负，应取哪个值？','先找出所有可能的中项，再检查公比。','G² = 36，可取 ±6。要求 G/(−4) < 0，故 G = 6。','正数的几何平均数只取正根；题目问等比中项时应检查正负两个根。'],
 [1,'下标和不变，乘积会变吗？','在 1，2，4，…，256 中移动两个端点，让它们始终关于第 5 项对称。两项乘积怎样变化？',['距中项的步数',0,4,2],'m + n = p + k 时，aₘaₙ = aₚaₖ','两项乘积都可写成首项的平方乘以 q 的幂，指数等于两下标之和减 2。下标为正整数。','已知 a₂a₈ = 12，求 a₃a₇ + a₄a₆。','比较三对下标的和。','2 + 8 = 3 + 7 = 4 + 6 = 10，两个乘积都等于 12，和为 24。','等比数列这里保持不变的是乘积，不能照搬等差数列的两项和。'],
-[2,'一直取剩下的一半','第一块占整个长条的一半，第二块占四分之一。连续取 n 块，离填满还差多少？',['取块数 n',1,9,4],'Sₙ = a₁(1 − qⁿ) / (1 − q)　(q ≠ 1)','取前 n 项的和记作 Sₙ。本实验里首项和公比都是 1/2，剩余部分为 1/2ⁿ。若 q = 1，直接用 Sₙ = na₁。','首项是 5，公比为参数 t（t ≠ 0）。求前 4 项和。','先写 5 + 5t + 5t² + 5t³，再检查是否能用分式。','t = 1 时 S₄ = 20；t ≠ 1 时 S₄ = 5(1 − t⁴)/(1 − t)。多项式对两种情况都成立。','有限次取块都还留有空隙。不要把越来越接近 1 写成已经等于 1。'],
+[2,'一直取剩下的一半','第一块占整个正方形的一半，第二块占四分之一。连续取 n 块，离填满还差多少？',['取块数 n',1,9,4],'Sₙ = a₁(1 − qⁿ) / (1 − q)　(q ≠ 1)','取前 n 项的和记作 Sₙ。本实验里首项和公比都是 1/2，剩余部分为 1/2ⁿ。若 q = 1，直接用 Sₙ = na₁。','首项是 5，公比为参数 t（t ≠ 0）。求前 4 项和。','先写 5 + 5t + 5t² + 5t³，再检查是否能用分式。','t = 1 时 S₄ = 20；t ≠ 1 时 S₄ = 5(1 − t⁴)/(1 − t)。多项式对两种情况都成立。','有限次取块都还留有空隙。不要把越来越接近 1 写成已经等于 1。'],
 [2,'把整行乘 q，为什么会消掉？','观察 S₅ = 1 + 2 + 4 + 8 + 16。把每一项乘 2 后，哪些数可以上下抵消？',['推导步骤',0,3,0],'(1 − q)Sₙ = a₁ − a₁qⁿ','写出 Sₙ，乘 q，按相同幂次对齐，再作差。原式中的第 2 项到第 n 项与下一行的前 n − 1 项相消。','若 a₁ = 2，q = −2，求 S₅。','相减时末项的符号最容易出错。','S₅ = 2[1 − (−2)⁵] / [1 − (−2)] = 22。验算 2 − 4 + 8 − 16 + 32 = 22。','当 q = 1 时等式变成 0 = 0，不能继续除以 1 − q。'],
-[2,'把连续几项打成一包','首项为 1，公比为 2。将连续数列按相同项数分成三组。第二组与第一组相差多少倍？',['每组项数 m',1,4,2],'后一组的和 = 前一组的和 × qᵐ','后一组每一项都由前一组对应项乘 qᵐ 得到。若第一组和为 0，所有组和都是 0，此时不能称为等比数列。','已知 S₃ = 7，S₆ = 63，求 S₉。','分成三组，前两组的和分别是 7 和 56。','第二组是第一组的 8 倍，第三组为 56 × 8 = 448，所以 S₉ = 511。','S₆ 是前两组的总和，第二组本身为 S₆ − S₃。'],
+[2,'把连续几项打成一包','首项为 1，公比为 2。将连续数列按相同项数分成三组。第二组的和是第一组的几倍？',['每组项数 m',1,4,2],'后一组的和 = 前一组的和 × qᵐ','后一组每一项都由前一组对应项乘 qᵐ 得到。若第一组和为 0，所有组和都是 0，此时不能称为等比数列。','已知 S₃ = 7，S₆ = 63，求 S₉。','分成三组，前两组的和分别是 7 和 56。','第二组是第一组的 8 倍，第三组为 56 × 8 = 448，所以 S₉ = 511。','S₆ 是前两组的总和，第二组本身为 S₆ − S₃。'],
 [3,'系数也在变，怎么错位相减？','1，4，12，32，80 的倍数不固定。把各项写成序号乘 2 的幂，整体乘 2 再相减会留下什么？',['推导步骤',0,3,0],'Tₙ = 1 + 2·2 + … + n·2ⁿ⁻¹','令 Tₙ 的每项系数依次为 1 至 n。减去 2Tₙ 后，相同幂次的系数差为 1，剩下等比和与末项。','证明 Tₙ = (n − 1)·2ⁿ + 1。','留意第一项没有配对，最后一项也没有配对。','−Tₙ = (1 + 2 + … + 2ⁿ⁻¹) − n·2ⁿ = 2ⁿ − 1 − n·2ⁿ。两边变号即可。','当 n = 1 时右式为 1。错位相减要先认准等比因子，不能按系数去乘。'],
 [3,'弹球到落地一共走了多远？','球从 8 米高处落下，每次反弹到前一次高度的一半。第 n 次落地前，哪些高度走了两遍？',['落地次数 n',1,6,3],'总路程 = 首次下落 + 2 × 前 n − 1 次反弹高度之和','第一次只下落，之后每次完整的反弹都有上升和下降。先明确统计的终点，再写等比和。','若每次回到上一高度的 3/4，从 16 米开始，到第 4 次落地共走多少米？','在第 4 次落地时已经完成了 3 次反弹。','依次反弹 12、9、6.75 米。路程为 16 + 2 × (12 + 9 + 6.75) = 71.5 米。','第 n 次落地和第 n 次反弹至最高点是两个不同的时刻。轨迹图的横向间隔仅用来区分各次运动。']]
 const parentLab=[-1,0,0,2,2,2,5,6,6,5]
@@ -210,7 +992,9 @@ bank.forEach((q,i)=>{
  const shift=(i*i+Math.floor(i/3)+1)%3
  q[3]=q[3].slice(shift).concat(q[3].slice(0,shift));q[4]=(q[4]+3-shift)%3
 })
-</script><script>const causes=['概念不清','漏看条件','思路受阻','计算失误','前置知识薄弱']
+</script>
+
+<script>const causes=['概念不清','漏看条件','思路受阻','计算失误','前置知识薄弱']
 const advice=['复述定义，再操作一次实验。','圈出限制条件，尝试举反例。','从例题第一步出发，自己补出后续推理。','逐项复算，核对单位和数量级。','先回顾前置知识并进行口头检测。']
 const exampleFamilies=[];function stem(s){
  return s.normalize('NFKC').replace(/[B-RT-Zb-rt-z]+/g,'@').replace(/\d+(?:\.\d+)?/g,'#').replace(/[\s，。、,？?：:！!]/g,'')
@@ -268,7 +1052,7 @@ function poolView(){
  function refresh(){
   const out=[],word=el('wordFilter').value.trim().toLowerCase()
   let count=0
-  bank.forEach((q,i)=>{
+  displayBank.forEach((q,i)=>{
    const reason=blocked(i),src=sources[q[7]],tag=src?'改编自 '+src[0]:'原创'
    if(![labs[q[0]][1],q[2],families[i],tag].join(' ').toLowerCase().includes(word))return
    if([['topic',labs[q[0]][0]],['hard',q[1]],['source',src?isExam(q)?0:2:1],['status',reason?1:0]].some(([f,v])=>+el(f+'Filter').value>=0&&+el(f+'Filter').value!==v))return
@@ -285,94 +1069,459 @@ function poolView(){
  for(const e of desk.querySelectorAll('#inside select,#wordFilter'))e.oninput=refresh
  refresh()
 }
+</script>
+<script>// Keep scoring/search text literal. Only the display copy can enter the HTML templates.
+function mathText(value){
+ return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  .replace(/e\^\((−\d?x)\)/g,'e<sup>$1</sup>')
+  .replace(/e²ˣ/g,'e<sup>2x</sup>')
+}
+const displayBank=bank.map(([topic,difficulty,text,options,answer,hint,solution,...src])=>[
+ topic,difficulty,mathText(text),options.map(mathText),answer,mathText(hint),mathText(solution),...src])
 
-</script><script>const C='var(--green)',I='var(--ink)',H='var(--orange)',M='var(--mut)',F='var(--card)',P='var(--pale)'
-function figure(k,v){
- let g='',out=''
- const t=(x,y,str,c=I,size=18,w=500)=>g+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="middle" dominant-baseline="middle">'+str+'</text>'
- const line=(x,y,a,b,c=M,w=2)=>g+='<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
- const box=(x,y,w,h,c,r=6)=>g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
- const dot=(x,y,c=C,r=6)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
- const f=x=>+x.toFixed(3)
- const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
- if(k===0){
-  const n=2**v,h=28+v*18
-  t(0,-154,'纸张横截面 · 示意图',M)
-  box(-120,100-h,240,h,C,4)
-  for(let i=1;i<Math.min(n,64);i++)line(-118,100-h+i*h/Math.min(n,64),118,100-h+i*h/Math.min(n,64),F,1)
-  g+='<path fill="#75ccb3" d="M-120 '+(100-h)+'l44 -30h240l-44 30Z"/>'
-  g+='<path fill="#429187" d="M120 '+(100-h)+'l44 -30v'+h+'l-44 30Z"/>'
-  t(0,139,n+' 层',C,29,700);out='对折 '+v+' 次　·　厚度 '+f(n/10)+' mm'+(v>6?'（层线简化）':'')
- }
- if(k===1||k===2){
-  const a=k===1?seq(6,i=>4*v**i):seq(8,i=>3*2**i),max=Math.max(...a.map(Math.abs)),y=k===1?0:95
-  t(0,-156,k===1?'a₁ = 4      q = '+v:'每跨一格 × 2',M,20)
-  line(-195,y,195,y)
-  a.forEach((z,i)=>{
-   const x=-190+380*(i+.5)/a.length,h=z/max*(k===1?102:180),c=k===2?(i+1===v?H:i+1<v?C:M):z<0?H:C
-   if(k===1&&v===0&&i>0){t(x,y-24,'×',H);return}
-   box(x-14,Math.min(y,y-h),28,Math.max(2,Math.abs(h)),c,3)
-   t(x,y-h+(z<0?19:-16),f(z),c,15,700);t(x,155,'第'+(i+1)+'项',M,14)
-  })
-  out=k===2?'a'+String(v).replace(/./,x=>'₀₁₂₃₄₅₆₇₈₉'[x])+' = 3 × 2^'+(v-1)+' = '+a[v-1]:v===0?'q 不能为 0，后续会出现除以零。':'q = '+v+'　·　'+(v<0?'正负交替':'各项同号')+'，绝对值'+(Math.abs(v)===1?'不变':Math.abs(v)>1?'增大':'减小')
- }
- if(k===3){
-  const ok=Math.abs(v)===6
-  t(0,-140,'两次乘的倍数相等吗？',M,20)
-  line(-146,0,146,0)
-  ;[2,v,18].forEach((z,i)=>{dot((i-1)*150,0,i===1&&!ok?H:C,41);t((i-1)*150,0,z,'white',27,700)})
-  t(-75,-64,'× '+f(v/2),C);t(75,-64,v?'× '+f(18/v):'未定义',ok?C:H)
-  t(0,98,'G² = '+v*v+'　'+(ok?'=':'≠')+'　2 × 18',ok?C:H,23)
-  out=ok?'成立！公比为 '+v/2:v?'还不相等，试试另一个 G。':'G = 0 时无法计算 18 ÷ G。'
- }
- if(k===4){
-  t(0,-148,'关于第 5 项对称',M,20)
-  const x=44*v
-  if(x)g+='<path d="M-'+x+' 0 Q0 -190 '+x+' 0" fill="none" stroke="'+H+'" stroke-width="3"/>'
-  line(-188,0,188,0)
-  seq(9,i=>{const a=44*(i-4),sel=Math.abs(a)===x;dot(a,0,sel?H:C,sel?10:5);t(a,33,2**i,sel?H:I,17,700);t(a,63,'a'+'₁₂₃₄₅₆₇₈₉'[i],M,15)})
-  t(0,127,(2**(4-v))+' × '+2**(4+v)+' = 256',C,26,700);out='下标和 '+(5-v)+' + '+(5+v)+' = 10'
- }
- if(k===5){
-  t(0,-148,'每次取走剩余面积的一半',M,19)
-  let x=-124,y=-112,w=248,h=248;box(x,y,w,h,'#f8d19f',0)
-  seq(v,i=>{if(i%2===0)w/=2;else h/=2;box(x,y,w-1,h-1,i%2?'#206783':'#067868',0);if(w>25&&h>18)t(x+w/2,y+h/2,'1/'+2**(i+1),'white',w<55?12:18);if(i%2===0)x+=w;else y+=h})
-  out='已取 '+(2**v-1)+'/'+2**v+'　·　剩余 1/'+2**v
- }
- if(k===6||k===8){
-  const weighted=k===8
-  t(0,-154,['① 写出原式','② 乘 2 并向右错一位','③ 两行相减','④ 变号得到结果'][v],M,20)
-  const row=(y,arr,c)=>arr.forEach((a,i)=>{if(a!==null){box(-168+i*57,y-22,52,44,P);t(-142+i*57,y,a,c,18,700)}})
-  t(-190,-81,'S',I);row(-81,weighted?[1,4,12,32,80]:[1,2,4,8,16],I)
-  if(v>=1){t(-190,-19,'2S',H);row(-19,weighted?[null,2,8,24,64,160]:[null,2,4,8,16,32],H)}
-  if(v>=2){line(-205,20,180,20);t(-190,64,'−S',C);row(64,weighted?[1,2,4,8,16,-160]:[1,0,0,0,0,-32],C)}
-  if(v===3)t(0,134,weighted?'S = 160 − 31 = 129':'S = 32 − 1 = 31',C,24,700)
-  out=weighted?'S 表示本例 T₅　·　同列系数相差 1':'对齐同次幂　·　注意末项符号'
- }
- if(k===7){
-  t(0,-156,'每组 '+v+' 项，观察对应位置',M)
-  seq(3,j=>{const y=-98+j*95;box(-197,y-28,394,56,P)
-   seq(v,i=>{t(-152+i*65,y,2**(j*v+i),I,17,600);if(i>0)t(-184+i*65,y,'+',M,14)})
-   t(127,y,'= '+(2**v-1)*2**(j*v),C,19,700)
-   if(j<2)t(128,y+48,'× '+2**v,H,17)
-  });out='相邻组和之比 = 2^'+v+' = '+2**v
- }
- if(k===9){
-  line(-189,112,194,112)
-  t(0,-150,'从 8 m 高处自由下落',M,21);line(-165,-103,-165,112,C,4)
-  dot(-165,-103,H,8)
-  for(let j=1;j<v;j++){
-   const x=-165+(j-1)*68,h=215/2**j
-   g+='<path d="M'+x+' 112 q34 '+(-2*h)+' 68 0" fill="none" stroke="'+C+'" stroke-width="3"/>'
-   t(x+34,92-h,8/2**j,H,15)
-  }
-  seq(v,j=>{dot(-165+68*j,112,H);t(-165+68*j,140,'第'+(j+1)+'次',M,15)})
-  out='累计路程 '+(24-16/2**(v-1))+' m　·　已反弹 '+(v-1)+' 次'
- }
- return [g,out]
+// Each colored symbol in the equation is a real control for its diagram.
+function fraction(a,b){
+ return '<span class="frac"><span>'+a+'</span><span class="mathSlash">/</span><span>'+b+'</span></span>'
 }
 
-</script><script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
+function stepContent(i,v,index){
+ const [title,expr,line,part]=derivation(i,v)[index]
+ return '<div class="stepText" data-phase="'+index+'"><b>'+title+'</b><div class="deduce">'+expr+'</div><p>'+line+'</p></div>'
+}
+
+const valueText=(x,places=4)=>String(+x.toFixed(places))
+const indexed=(prefix,n)=>prefix+String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])
+const power=(x,n)=>x+String(n).replace(/[\d-]/g,d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])
+function readableRatio(a,b,mixed=false){
+ if(!b)return '无定义'
+ if(!a)return '0'
+ const neg=a*b<0?'−':''
+ a=Math.abs(a);b=Math.abs(b)
+ let m=a,n=b
+ while(n){const rem=m%n;m=n;n=rem}
+ const p=a/m,q=b/m
+ return neg+(q===1?p:mixed?fraction(p,q):p+'/'+q)
+}
+// Render only expressions authored in the local course, never student input.
+function linkedMath(items,make,layout=''){
+ const linked=(pos,content)=>{
+  const [part,name,tone]=items[pos]
+  return '<button type="button" data-link="'+part+'" class="term '+tone+'" title="在图中突出'+name+'" aria-label="'+name+' '+String(content).replace(/<[^>]+>/g,'')+'">'+content+'</button>'
+ }
+ const [symbol,expr]=make(linked)
+ const legends=items.map(([part,name,tone])=>'<button class="legend '+tone+'" data-link="'+part+'"><i></i>'+name+'</button>').join('')
+ return '<div class="equation sharedEquation '+layout+'">'+(symbol?'<div class="symbolic">'+symbol+'</div>':'')+'<div class="mathLine">'+expr+'</div></div><div class="legendRow">'+legends+'</div>'
+}
+
+</script>
+<script>// Pure SVG in logical screen pixels. Every plot and its lens have separate IDs.
+const clipNumber=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
+const vecAt=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]
+const across=(p,dx=0,dy=0)=>[p[0]+dx,p[1]+dy]
+function makeDiagram(W,H,id){
+ const ink='var(--ink)',mut='var(--mut)',teal='var(--green)',blue='var(--blue)',orange='var(--orange)',white='var(--card)'
+ const mint='var(--pale)',sky='var(--ice)',sand='var(--peach)',border='var(--border)',axis='var(--axis)',solid='var(--solidText)'
+ const small=W<425,tiny=W<350,scale=clipNumber(Math.min(W/500,H/310),.8,1.35),font=Math.round(scale*16)
+ let svg=''
+ const val=n=>+n.toFixed(2),xy=p=>val(p[0])+','+val(p[1])
+ function raw(s){svg+=s}
+ function open(part='',attr=''){raw('<g '+(part?'data-part="'+part+'" ':'')+attr+'>')}
+ function close(){raw('</g>')}
+ function text(p,s,c=ink,size=font,weight=600,align='middle',attr=''){
+  raw('<text x="'+val(p[0])+'" y="'+val(p[1])+'" text-anchor="'+align+'" dominant-baseline="central" fill="'+c+'" font-size="'+val(size)+'" font-weight="'+weight+'" '+attr+'>'+s+'</text>')
+ }
+ function box(x,y,w,h,fill,r=8,stroke='none',extra=''){
+  raw('<rect x="'+val(x)+'" y="'+val(y)+'" width="'+val(Math.max(w,0))+'" height="'+val(Math.max(h,0))+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" '+extra+'/>')
+ }
+ function path(d,stroke=ink,width=2,fill='none',extra=''){
+  raw('<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="'+fill+'" '+extra+'/>')
+ }
+ function polygon(points,fill,c='none',width=1,extra=''){path('M'+points.map(xy).join('L')+'Z',c,width,fill,extra)}
+ function line(p,q,c=ink,width=2,dash='',extra=''){path('M'+xy(p)+'L'+xy(q),c,width,'none',(dash?'stroke-dasharray="'+dash+'" ':'')+extra)}
+ function circle(p,r,fill='none',c='none',width=1,extra=''){
+  raw('<circle cx="'+val(p[0])+'" cy="'+val(p[1])+'" r="'+val(Math.max(0,r))+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>')
+ }
+ function oval(p,rx,ry,fill,alpha=1){
+  raw('<ellipse cx="'+val(p[0])+'" cy="'+val(p[1])+'" rx="'+val(rx)+'" ry="'+val(ry)+'" fill="'+fill+'" opacity="'+alpha+'"/>')
+ }
+ function dot(p,c=ink,sz=5.5,halo=false){
+  if(halo)circle(p,sz+6,c,'none',0,'opacity=".16"')
+  circle(p,sz,c,white,2)
+ }
+ function approx(s,z){
+  return [...String(s)].reduce((m,ch)=>m+(ch===' '?0.31:/[.·:]/.test(ch)?.31:/[㐀-鿿（）]/.test(ch)?1.02:/[₀-₉]/.test(ch)?.43:.64)*z,0)
+ }
+ function pill(pt,s,c=ink,z=font,bg=white,weight=600,pad=7){
+  const w=approx(s,z)+2*pad,h=z+10,x=clipNumber(pt[0],w/2+2,W-w/2-2),y=clipNumber(pt[1],h/2+2,H-h/2-2)
+  box(x-w/2,y-h/2,w,h,bg,Math.min(9,h/2),'none','opacity=".96"')
+  text([x,y],s,c,z,weight)
+ }
+ function arrow(p,q,c=mut,width=1.8,sz=6){
+  const a=Math.atan2(q[1]-p[1],q[0]-p[0])
+  line(p,q,c,width)
+  for(const b of [a+.59,a-.59])line(q,across(q,-Math.cos(b)*sz,-Math.sin(b)*sz),c,width)
+ }
+ function fade(key,from,to,vertical=false){
+  const name=id+key
+  raw('<defs><linearGradient id="'+name+'" x1="0" x2="'+(vertical?0:1)+'" y1="0" y2="'+(vertical?1:0)+'"><stop stop-color="'+from+'"/><stop offset="1" stop-color="'+to+'"/></linearGradient></defs>')
+  return 'url(#'+name+')'
+ }
+ function scene(msg,p=[W/2,H/2],map=null){return [svg,msg,{x:p[0],y:p[1]},map]}
+ return {ink,mut,teal,blue,orange,white,mint,sky,sand,border,axis,solid,small,tiny,scale,font,val,xy,raw,open,close,text,box,path,polygon,line,circle,oval,dot,approx,pill,arrow,fade,scene}
+}
+
+</script>
+<script>const demoNames=['纸张的厚度','公比与增长','项与间隔','等比中项','对称取项','面积分割','等比求和','分组求和','错位相减','小球反弹']
+const controlNames=['对折次数','公比 q','项号 n','中项 G','间隔','取块数 n','推导步骤','每组项数','推导步骤','落地次数']
+const alternative=[6,.5,7,-6,4,8,3,3,3,6]
+const choiceSet=()=>null
+const lessonMode={
+ id:'sequence',icon:'stacks',
+ nudge:i=>i!==1&&i!==3,
+ bindSteps:i=>i===6||i===8,
+ param:(i,v)=>(i===6||i===8)?(v+1)+' / 4':valueText(v,2)+(i===0||i===9?' 次':''),
+ demo({i,min,max,state,set,tick,startRecord}){
+  if(i===0&&!reduceMotion()){
+   const start=state.v>=max?0:state.v
+   set(start);startRecord()
+   tick((max-start)*1190,ms=>{
+    const x=start+ms/1190,n=Math.min(max,Math.floor(x)),p=x-n
+    set(n,50,n===max?null:{phase:p})
+   },'demo');return
+  }
+  if(i===9&&!reduceMotion()){
+   // Relative flight times are proportional to the square roots of the heights.
+   const lengths=[1,...Array.from({length:max-1},(_,j)=>2*Math.sqrt(1/2**(j+1)))]
+   const total=lengths.reduce((a,b)=>a+b)
+   set(1,50,{phase:0});startRecord()
+   tick(9100,t=>{
+    if(t>=9100){set(max);return}
+    let u=t/9100*total,j=0
+    while(j<max-1&&u>lengths[j])u-=lengths[j++]
+    set(j+1,50,{phase:u/lengths[j]})
+   },'demo');return
+  }
+  const sequence=i===3?[-9,-6,-3,0,3,6,9]:i===1?[-2,-1.5,-1,-.5,0,.5,1,1.5,2]:
+    Array.from({length:max-min+1},(_,j)=>min+j)
+  const ms=[6,8].includes(i)?2180:[0,2,4,5].includes(i)?960:1350
+  set(sequence[0]);startRecord()
+  tick(ms*sequence.length,t=>set(sequence[Math.min(sequence.length-1,Math.floor(t/ms))]),'demo')
+ }
+}
+function seqValues(q){return Array.from({length:6},(_,j)=>4*q**j)}
+function seqText(z){
+ if(z===0)return '0'
+ if(String(Math.abs(z)).length<7)return String(z).replace('-','−')
+ return readableRatio(Math.round(z*1024),1024)
+}
+
+</script>
+<script>function figure(k,v,W=560,H=320,id='sequence',fold=1,angle=50,motion=null){
+ const d=makeDiagram(W,H,id)
+ const {teal,orange,blue,white,ink,mut,mint,sky,sand,axis,border,solid,small,scale,font,val,xy,open,close,raw,box,line,arrow,path,polygon,circle,dot,oval,text,pill,fade,scene}=d
+ const mid=W/2,cy=H/2,F=font,s=scale
+ const row=(n,fn)=>Array.from({length:n},(_,j)=>fn(j))
+ const nice=x=>valueText(x).replace('-','−')
+ const band=(x,y,w,h,fill)=>box(x,y,w,h,fill,10)
+ const m=motion?.phase
+ if(k===0){
+  const n=2**v,goal=n/10
+  const ease=t=>(1-Math.cos(Math.PI*clipNumber(t,0,1)))/2
+  const theta=Math.PI*ease(((m??0)-.14)/.79)
+  const folding=motion!=null&&theta>0
+  const width=Math.min(.51*W,.86*H),depth=width*.26,h=H*(.022+.34*(v/9)**1.33)
+  const totalW=width*(1+ease(((m??0)-.4)/.6))
+  const a=totalW/2*(1+Math.cos(theta))
+  const left=mid-.5*(Math.max(a,totalW*.5)+depth)-s*20
+  const floor=H*.475+(h+depth*.69)/2,front=floor-h,backY=front-depth*.69
+  const plate=(x1,x2,dy=0)=>[[x1,front-dy],[x2,front-dy],[x2+depth,backY-dy],[x1+depth,backY-dy]]
+  const frontPaint=fade('Paper','#0a7a6d','#39bca2'),sidePaint=fade('Edge','#064f56','#137b71')
+  const titleY=Math.max(21,H*.092)
+  pill([mid,titleY],'第 '+v+' 次对折后',mut,F-1,white)
+  const flapW=totalW*.5*Math.cos(theta)
+  const piece=m==null?width:totalW*.5
+  const right=left+piece
+  const rise=piece*Math.sin(theta)
+  // The free half rotates about the fold. Display scale is adjusted between folds.
+  const fitted=folding?Math.min(1,(backY-14)/Math.max(1,rise)):1
+  open('fold layers thickness','transform="translate('+mid+' '+floor+') scale('+fitted+') translate('+(-mid)+' '+(-floor)+')"')
+  oval([left+(piece+depth)/2,floor+6*s],(piece+depth)*.61,9*s,ink,.08)
+  box(left,front,piece,h,frontPaint,1)
+  polygon([[right,front],[right+depth,backY],[right+depth,backY+h],[right,floor]],sidePaint)
+  for(let j=1;j<Math.min(n,34);j++){
+   const y=front+h*j/Math.min(n,34)
+   line([left,y],[right,y],white,1,'','opacity=".49"')
+   line([right,y],[right+depth,y-depth*.69],white,.85,'','opacity=".36"')
+  }
+  polygon(plate(left,right),'#b5ede0','#1a8e7f',1)
+  if(m!=null){
+   const far=right+flapW
+   if(flapW>0)polygon([[right,front],[far,front-rise],[far,front-rise+h],[right,floor]],teal)
+   polygon([[right,front],[far,front-rise],[far+depth,backY-rise],[right+depth,backY]],theta<Math.PI/2?'#7ad9c5':'#ffcc74',theta<Math.PI/2?'#0a7566':'#c27a19',1.2)
+   line([right,front],[right+depth,backY],teal,1.8,'4 4')
+  }else{
+   line([left+piece/2,front],[left+piece/2+depth,backY],teal,1.6,'5 4')
+  }
+  close()
+  open('thickness')
+  if(m==null){
+   const x=right+depth+12*s,y=backY
+   line([x,y],[x,y+h],orange,1.9)
+   for(const dy of [0,h])line([x-5,y+dy],[x+5,y+dy],orange,1.9)
+   const tag=nice(goal)+' mm',z=small?12:F-1
+   if(x+10+d.approx(tag,z)<W-3)text([x+10,y+h/2],tag,orange,z,700,'start')
+   else pill([Math.min(W-35,x),y-19],tag,orange,z,sand)
+  }
+  close()
+  open('layers')
+  text([mid,H*.87],n+' 层',teal,F*1.4,720)
+  text([mid,H*.95],n>32?'层线简化显示，厚度按实际层数计算':'厚度放大示意',mut,Math.max(11,F-3),500)
+  close()
+  return scene('厚度 '+nice(goal)+' mm',[mid,front+h/2])
+ }
+ if(k===1){
+  const a=seqValues(v),lim=Math.max(...a.map(Math.abs))
+  const span=(W-22)/6,y0=v<0?H*.477:H*.765,maxH=v<0?H*.265:H*.55
+  const center=j=>11+(j+.5)*span
+  const bar=Math.min(43*s,span*.55)
+  open('ratio')
+  text([mid,H*.084],v===0?'从第 3 项开始，分母会是 0':'a₁ = 4     ·     q = '+nice(v),v===0?orange:mut,F)
+  close()
+  for(const j of [-1,0,1]){
+   if(j===1&&v>=0)continue
+   line([12,y0+j*maxH],[W-12,y0+j*maxH],j?border:axis,j?1:1.5,j?'4 5':'')
+  }
+  a.forEach((z,j)=>{
+   const x=center(j),height=z/lim*maxH
+   if(j>0&&v===0){
+    open('ratio');text([x,y0-20],j===1?'0':'—',orange,F,650);close()
+   }else{
+    const c=j===0?blue:z<0?orange:teal
+    open(j===0?'first terms':'terms')
+    box(x-bar/2,height>0?y0-Math.max(1.4,height):y0,bar,Math.max(1.4,Math.abs(height)),c,Math.min(5,Math.abs(height)/2),'none','opacity=".9"')
+    const str=seqText(z),end=y0-height
+    if(str.includes('/')&&d.approx(str,F*.92)>span-2){
+     const [n,r]=str.split('/'),y=end+(height>0?-24:24)
+     text([x,y-8],n,c,Math.max(11,F-3));line([x-13,y],[x+13,y],c,1)
+     text([x,y+8],r,c,Math.max(11,F-3))
+    }else text([x,end+(height>0?-16:16)],str,c,Math.max(11,Math.min(F,span/Math.max(1,str.length)*1.58)),660)
+    close()
+   }
+   text([x,H*.917],indexed('a',j+1),mut,F)
+  })
+  const trend=v===0?'公比不能为 0':(v<0?'正负交替':'各项同号')
+  return scene(trend,[center(v===0?2:5),y0-a[5]/lim*maxH])
+ }
+ if(k===2){
+  const pad=small?17:28,sx=(W-pad*2)/7
+  const px=j=>pad+j*sx,py=j=>H*.728-j*H*.073
+  const tone=j=>j===v-1?orange:j<v-1?teal:mut
+  for(let j=0;j<8;j++){
+   const x=px(j),y=py(j)
+   open(j===v-1?'term':'terms')
+   line([x,y+12],[x,H*.83],border,1.1,'3 4')
+   text([x,H*.9],indexed('a',j+1),tone(j),F)
+   close()
+   if(j){
+    open(j<v?'gap':'future')
+    const p=[px(j-1)+9,py(j-1)],q=[x-9,y]
+    if(j<v)arrow(p,q,teal,2.6,5)
+    else line(p,q,axis,1.6,'4 4')
+    close()
+   }
+  }
+  row(8,j=>{
+   const x=px(j),y=py(j),c=tone(j)
+   open(j===v-1?'term':j===0?'first terms':'terms')
+   dot([x,y],c,j===v-1?7.5:5.2,j===v-1)
+   text([x,y-24*s],3*2**j,c,F+(j===v-1?2:0),700)
+   close()
+  })
+  open('gap')
+  pill([W*.235,H*.15],v===1?'还没乘 2':'× 2　共 '+(v-1)+' 次',teal,F,mint,660,12)
+  close()
+  return scene(indexed('a',v)+' = '+(3*2**(v-1)),[px(v-1),py(v-1)],{x0:pad-sx,sx})
+ }
+
+ if(k===3){
+  const valid=Math.abs(v)===6,pts=[W*.15,mid,W*.85],r=Math.min(W*.092,H*.15)
+  const left=readableRatio(v,2),right=readableRatio(18,v)
+  open('in')
+  arrow([pts[0]+r+6,cy],[mid-r-7,cy],blue,2.3,7)
+  pill([W*.33,cy-r-18],'× '+left,blue,F,sky)
+  close()
+  open('out')
+  arrow([mid+r+6,cy],[pts[2]-r-7,cy],teal,2.3,7)
+  pill([W*.67,cy-r-18],v?'× '+right:'未定义',teal,F,mint)
+  close()
+  ;[2,v,18].forEach((a,j)=>{
+   const x=pts[j],color=j===1?orange:j?teal:blue
+   open(['in','middle','out'][j])
+   circle([x,cy],r+4,white,border)
+   circle([x,cy],r,j===1?sand:j?mint:sky,color,1.6)
+   text([x,cy],nice(a),color,F*1.55,720)
+   text([x,cy+r+22],['a','G','b'][j],mut,F)
+   close()
+  })
+  open('middle')
+  text([mid,H*.884],v===0?'G 不能为 0':v*v+(valid?' = ':' ≠ ')+'2 × 18',valid?teal:orange,F+4,650);close()
+  return scene(valid?'公比 '+nice(v/2):v?'两段倍数不同':'不能除以 0',[mid,cy])
+ }
+ if(k===4){
+  const sx=(W-48)/8,x=i=>24+sx*i,y=H*.57
+  for(let j=4;j>=1;j--){
+   const a=x(4-j),b=x(4+j)
+   open(j===v?'pair':'possible')
+   path('M'+a+' '+(y-12)+' C '+a+' '+(y-H*.145*j)+' '+b+' '+(y-H*.145*j)+' '+b+' '+(y-12),j===v?orange:border,j===v?2.7:1.4,'none',j===v?'':'stroke-dasharray="4 5"')
+   close()
+  }
+  line([x(0),y],[x(8),y],axis,1.6)
+  open('middle')
+  line([mid,H*.115],[mid,H*.85],blue,1.2,'5 4')
+  band(mid-sx*.42,y-17,sx*.84,H*.31,sky)
+  close()
+  row(9,j=>{
+   const chosen=Math.abs(j-4)===v,co=chosen?orange:j===4?blue:mut
+   open(j===4&&v===0?'middle pair':chosen?'pair':j===4?'middle':'terms')
+   dot([x(j),y],co,chosen?7:5,chosen)
+   text([x(j),y+H*.11],2**j,co,Math.min(F+1,sx*.42),chosen?750:600)
+   text([x(j),y+H*.205],indexed('a',j+1),co,F-1)
+   close()
+  })
+  open('product')
+  text([mid,H*.92],(2**(4-v))+' × '+2**(4+v)+' = 256',teal,F+3,710)
+  close()
+  return scene('下标和 10',[x(4+v),y],xPos=>Math.abs(xPos-mid)/sx)
+ }
+ if(k===5){
+  const size=Math.min(W*.61,H*.8),left=(W-size)/2-20*s,top=cy-size/2
+  let x=left,y=top,w=size,h=size
+  box(x,y,w,h,white,2,axis)
+  for(let j=1;j<=v;j++){
+   if(j%2)w/=2;else h/=2
+   const newBlock=j===v
+   open(newBlock?'piece sum':'sum')
+   const fill=newBlock?'#148574':j%2?'#15635e':'#366d95'
+   box(x+1,y+1,w-2,h-2,fill,2)
+   const label='1/'+(2**j),z=Math.min(F+2,w/(label.length*.65+1))
+   if(z>=11&&h>=z+6)text([x+w/2,y+h/2],label,'white',z)
+   close()
+   if(j%2)x+=w;else y+=h
+  }
+  open('rest')
+  box(x+.8,y+.8,w-1.6,h-1.6,sand,1,orange)
+  const p=[x+w/2,y+h/2],labelX=(left+size+W)/2
+  line(p,[labelX,p[1]],orange,1.6,'3 3')
+  dot(p,orange,Math.min(5,w/3))
+  text([labelX,p[1]-38], '剩余',mut,F-2)
+  text([labelX,p[1]-18],'1/'+2**v,orange,F,680)
+  close()
+  return scene('已取 '+(2**v-1)+'/'+2**v,p)
+ }
+ if(k===6||k===8){
+  const hard=k===8,title=hard?'T':'S'
+  const stepLabels=['写出原式','乘 2，右移一列','逐列相减','变号求和']
+  const span=(W-(small?65:100))/6,x=j=>(small?51:72)+(j+.5)*span
+  const y=j=>H*(.284+.203*j),h=Math.min(47*s,H*.151),z=Math.min(F+2,span*.36)
+  const values=hard?[[1,4,12,32,80],[null,2,8,24,64,160],[1,2,4,8,16,-160]]:
+   [[1,2,4,8,16],[null,2,4,8,16,32],[1,0,0,0,0,-32]]
+  text([mid,H*.1],(v+1)+'　'+stepLabels[v],mut,F,650)
+  for(let j=0;j<=Math.min(v,2);j++){
+   const c=[blue,orange,teal][j],y0=y(j)
+   open(['original','shift','diff'][j])
+   text([small?25:35,y0],['','2','−'][j]+title+'₅',c,F)
+   if(j===2)line([12,y0-H*.108],[W-12,y0-H*.108],axis,1.7)
+   open('',j===1&&v===1?'class="shiftIn" style="--shiftBy:-'+span+'px"':j===2?'class="arrive"':'')
+   values[j].forEach((term,m)=>{
+    if(term==null)return
+    const midX=x(m),color=!hard&&v>=2&&m>0&&m<5?mut:c
+    const tint=[sky,sand,mint][j]
+    box(midX-span*.45,y0-h/2,span*.9,h,tint,6)
+    text([midX,y0],nice(term),color,z,j===2?700:590)
+    if(!hard&&v>=2&&j<2&&m!==0&&m!==5){
+     line([midX-span*.28,y0+h*.27],[midX+span*.28,y0-h*.27],orange,2,'','class="removeTerm" pathLength="1"')
+    }
+   })
+   close();close()
+  }
+  if(v===3){
+   open('result','class="arrive"')
+   text([mid,H*.895],hard?'T₅ = 160 − 31 = 129':'S₅ = 32 − 1 = 31',teal,F+4,700)
+   close()
+  }else if(v<2)text([mid,H*.82],v?'看右移后每一列的变化':'点下一步，让下一行对齐',mut,F-1,500)
+  return scene(v===3?(hard?'结果 129':'结果 31'):['原式','同次幂对齐','留意末项负号'][v],[x(3),y(Math.min(v,2))])
+ }
+ if(k===7){
+  const ratio=2**v,gap=(W-38)*.68/v,x=j=>19+(j+.5)*gap
+  const xSum=W*.844,z=small?F-1:F+1,h=H*.18
+  for(let j=0;j<3;j++){
+   const y=H*(.176+j*.323)
+   open('terms')
+   box(13,y-h/2,W-26,h,white,12,border)
+   row(v,m=>{
+    if(m===0)box(x(m)-gap*.4,y-h*.36,gap*.8,h*.72,sky,7)
+    if(m>0)text([x(m)-gap*.5,y],'+',mut,F-1)
+    text([x(m),y],2**(j*v+m),m?ink:blue,z,650)
+   })
+   close()
+   open('sums')
+   text([xSum,y],'= '+(ratio-1)*ratio**j,teal,F+2,710)
+   close()
+   if(j<2){
+    open('ratio')
+    arrow([x(0),y+h*.56],[x(0),y+H*.323-h*.56],blue,1.6,5)
+    text([xSum,y+H*.161],'× '+ratio,orange,F,650)
+    close()
+   }
+  }
+  return scene('组和公比 '+ratio,[xSum,cy])
+ }
+
+ if(k===9){
+  const x0=W*.119,dx=(W-x0-27)/5,base=H*.79,height=H*.633
+  let focus
+  const p=m??1
+  const ball=fade('Ball','#ffce5f','#e96a11',true)
+  open('floor')
+  box(10,base,W-20,8*s,mint,3)
+  line([10,base],[W-10,base],axis,1.3)
+  for(let i=0;i<6;i++)text([x0+i*dx,base+28*s],(small?'':'第')+(i+1)+'次',i+1===v?orange:i<v?teal:mut,Math.max(11,F-2),550)
+  close()
+  open('down')
+  const top=[x0,base-height]
+  line(top,[x0,base],blue,2,'4 5')
+  if(v>1||p>0)line(top,[x0,v>1?base:top[1]+height*p*p],blue,3)
+  dot(top,blue,4)
+  pill([x0,H*.068],'8 m',blue,F)
+  close()
+  if(v===1)focus=[x0,top[1]+height*p*p]
+  for(let j=1;j<v;j++){
+   const x=x0+(j-1)*dx,h=height/2**j,u=j===v-1?p:1
+   const arc=t=>'M'+xy([x,base])+'Q'+xy([x+dx*t/2,base-2*h*t])+' '+xy([x+dx*t,base-4*h*t*(1-t)])
+   open(j===v-1?'rebound last':'rebound')
+   if(u<1)path(arc(1),axis,1.9,'none','stroke-dasharray="3 4"')
+   path(arc(u),teal,3)
+   const labelY=base-Math.max(h+17,25)
+   text([x+dx/2,labelY],8/2**j+' m',teal,small?11:F-2,630)
+   focus=[x+dx*u,base-4*h*u*(1-u)]
+   close()
+  }
+  open('floor')
+  for(let j=0;j<v;j++)dot([x0+dx*j,base],j===v-1?orange:teal,4.7)
+  close()
+  open('ball')
+  const radius=small?7.5:10
+  const center=across(focus,0,-radius)
+  oval([center[0],base+2],radius*1.2,3,ink,.13)
+  circle(center,radius,ball,'#b35914',1)
+  circle(across(center,-radius*.29,-radius*.32),radius*.21,'#ffecad')
+  close()
+  return scene('落地累计 '+(24-16/2**(v-1))+' m',center,{x0:x0-dx,sx:dx})
+ }
+ throw new RangeError('未知数列实验')
+}
+</script>
+<script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
 const markPages=new Map(), markBar=el('markBar')
 let markMode='move',markList=[],markLayers=[],drawing=null
 const markObserver=new ResizeObserver(entries=>{
@@ -403,15 +1552,15 @@ function detachMarks(){
  finishMark()
  markObserver.disconnect()
  markLayers=[];drawing=null;markBar.hidden=true
- $('article').classList.remove('marking')
+ document.body.classList.remove('marking')
 }
 function markButtons(){
  el('backMark').disabled=el('cleanMark').disabled=!markList.length
 }
 function chooseMark(mode){
  finishMark();markMode=mode
- if(mode!=='move')stop()
- $('article').classList.toggle('marking',mode!=='move')
+ if(mode!=='move'){stop();displays.forEach(stage=>stage.closeLens())}
+ document.body.classList.toggle('marking',mode!=='move')
  for(const b of markBar.querySelectorAll('[data-tool]')){
   b.classList.toggle('on',b.dataset.tool===mode)
   b.setAttribute('aria-pressed',String(b.dataset.tool===mode))
@@ -427,8 +1576,7 @@ bind('cleanMark',()=>{
 function markFrame(c){
  const w=c.clientWidth,h=c.clientHeight
  if(!c.diagram)return [0,0,w,h]
- const unit=Math.min(w/432,h/380)
- return [w/2,h/2,unit,unit]
+ return [w/2,h/2,w/432,h/380]
 }
 function paintMarks(c){
  const w=c.clientWidth,h=c.clientHeight
@@ -465,7 +1613,7 @@ function attachMarks(id){
    const p=document.createElement('p');p.className='explanation';n.replaceWith(p);p.append(n)
   }
  }
- document.querySelectorAll('article h1,article .grid,article h2,article .fact,article .explanation').forEach((block,zone)=>{
+ ;[...document.querySelectorAll('#titleBlock h1,#stageA .grid,article h2,article .fact,article .explanation'),document.querySelector('#stageB .grid'),document.querySelector('.formulaCard')].forEach((block,zone)=>{
   const c=document.createElement('canvas')
   c.className='markLayer';c.zone=zone;c.diagram=block.classList.contains('grid')
   c.setAttribute('aria-hidden','true')
@@ -490,66 +1638,517 @@ function attachMarks(id){
  })
  chooseMark(markMode);markButtons()
 }
+</script>
+<script>function linkedItems(i,v){
+ if(i===6||i===8)return [['original','原式','blue'],['shift','右移','orange'],['diff','相减','teal'],['result','结果','teal']].slice(0,v+1)
+ const items=[
+  [['fold','折痕','teal'],['layers','层数','teal'],['thickness','厚度','orange']],
+  [['first','首项','blue'],['ratio','公比','orange'],['terms','各项','teal']],
+  [['gap','乘法次数','teal'],['term','目标项','orange']],
+  [['in','左边的比','blue'],['middle','中项','orange'],['out','右边的比','teal']],
+  [['pair','对称两项','orange'],['middle','中间项','blue'],['product','乘积','teal']],
+  [['sum','已取','teal'],['piece','新取一块','teal'],['rest','剩余','orange']],
+  [],
+  [['terms','组内项','blue'],['ratio','组间倍数','orange'],['sums','组和','teal']],
+  [],
+  [['down','首次下落','blue'],['rebound','反弹','teal'],['ball','小球','orange']]
+ ]
+ if(i===9&&v===1)return [items[9][0],items[9][2]]
+ return items[i]
+}
+function liveFormula(i,v){
+ const n=2**v,power2=power(2,v),a=j=>indexed('a',j)
+ const layout=[1,3,4,5,6,8,9].includes(i)?'compound':'powers'
+ return linkedMath(linkedItems(i,v),t=>{
+  if(i===0)return ['每折一次，层数翻倍',t(0,power2)+' = '+t(1,n+' 层')+' → '+t(2,valueText(n/10)+' mm')]
+  if(i===1){
+   const vals=seqValues(v)
+   if(v===0)return ['公比必须非零',t(0,'4')+' → '+t(1,'0')+' → 无法再作比']
+   return ['aₙ = a₁ · qⁿ⁻¹','a₃ = '+t(0,4)+' × '+t(1,power('('+String(v).replace('-','−')+')',2))+' = '+t(2,seqText(vals[2]))]
+  }
+  if(i===2)return [a(v)+' 距首项 '+(v-1)+' 步',a(v)+' = 3 × '+t(0,power(2,v-1))+' = '+t(1,3*2**(v-1))]
+  if(i===3)return ['G = '+t(1,String(v).replace('-','−')),t(0,fraction('G','2'))+(v===0?' 与 ':Math.abs(v)===6?' = ':' ≠ ')+t(2,fraction('18','G'))+(v===0?' 无法比较':'')]
+  if(i===4)return [(5-v)+' + '+(5+v)+' = 10',t(0,a(5-v)+' · '+a(5+v))+' = '+t(1,'a₅²')+' = '+t(2,256)]
+  if(i===5)return ['已取面积 ＋ 剩余面积 = 1',t(0,fraction(n-1,n))+' + '+t(2,fraction(1,n))+' = 1']
+  if(i===6||i===8){
+   const weighted=i===8,name=weighted?'T₅':'S₅'
+   return [
+    ()=>['写下前五项',t(0,name)+' = '+(weighted?'1 + 4 + 12 + 32 + 80':'1 + 2 + 4 + 8 + 16')],
+    ()=>['每一项乘 2',t(1,'2'+name)+' = '+(weighted?'2 + 8 + … + 160':'2 + 4 + … + 32')],
+    ()=>[t(0,name)+' − '+t(1,'2'+name)+' = '+t(2,'−'+name),t(2,'−'+name)+' = '+(weighted?'31 − 160':'1 − 32')],
+    ()=>['两边同时变号',name+' = '+(weighted?'160 − 31':'32 − 1')+' = '+t(3,weighted?129:31)]
+   ][v]()
+  }
+  if(i===7)return ['组间公比 = '+t(1,power2),t(0,n-1)+' × '+t(1,n)+' = '+t(2,(n-1)*n)]
+  return ['第 '+v+' 次落地时的总路程',v===1?t(0,'8 m')+' + 0 = '+t(1,'8 m'):t(0,'8')+' + 2 × '+t(1,valueText(8-8/2**(v-1)))+' = '+t(2,valueText(24-16/2**(v-1))+' m')]
+ },layout)
+}
+function factDisplay(i,original){
+ if(i===2)return 'aₙ = a₁ · qⁿ⁻¹'
+ if(i===5)return 'Sₙ = '+fraction('a₁(1 − qⁿ)','1 − q')+'　(q ≠ 1)'
+ return original
+}
 
-</script><script>let examOnly=false,k=0,quiz=false,timer=0,scope=-1,level=-1,current=-1,history=[],answers={},active=0
+function derivation(i,v){
+ const n=2**v,sign=String(v).replace('-','−'),a=j=>indexed('a',j)
+ switch(i){
+ case 0:return [
+  ['第一次折之前','0 次 → 1 层','折纸之前已经有一层。对折次数比数列的项号少 1。','layers'],
+  ['按倍数增长','1 × '+power(2,v)+' = '+n,'每次折叠把已有的每一层分成两层。','fold'],
+  ['从层数得到厚度','0.1 × '+n+' = '+valueText(n/10)+' mm','假设折痕和空气都不额外增加厚度。','thickness']]
+ case 1:return [
+  ['先从首项出发','a₂ = 4 × ('+sign+') = '+seqText(4*v),'后一项是前一项乘同一个公比。','first'],
+  ['检查是否等比',v?'a₂ / a₁ = '+sign:'a₃ / a₂ = 0 / 0',v?'相邻两项作比，顺序是后一项除以前一项。':'若按乘 0 递推，会出现 0 作分母，不符合等比数列的定义。','ratio'],
+  ['判断变化',v?'|q| '+(Math.abs(v)===1?'=':Math.abs(v)>1?'>':'<')+' 1':'q ≠ 0',v?(v>0?'所有项均为正，':'各项正负交替，')+'绝对值'+(Math.abs(v)===1?'不变。':Math.abs(v)>1?'递增。':'递减。'):'拖动公比，试试 1 和 −1。','terms']]
+ case 2:return [
+  ['从第 1 项开始','a₁ = 3','第 1 项还没有乘过公比。','terms'],
+  ['数相邻两项之间的间隔',v+' − 1 = '+(v-1),'从第 1 项走到第 '+v+' 项，每走一步乘一次 2。','gap'],
+  ['代入通项',a(v)+' = 3 × '+power(2,v-1)+' = '+(3*2**(v-1)),'检查 n=1 的情况，2⁰=1，所以公式也适用于首项。','term']]
+ case 3:return [
+  ['算左边的公比','G / 2 = '+readableRatio(v,2),'把中间的数除以首项。','in'],
+  ['算右边的公比',v?'18 / G = '+readableRatio(18,v):'18 / 0 无意义',v?'要让三项等比，右边的比必须与左边相等。':'先排除 G=0。','out'],
+  ['令两个比相等','G² = 2 × 18 = 36','求平方根得到 G=6 或 G=−6，分别对应公比 3 和 −3。','middle']]
+ case 4:return [
+  ['记下下标和',(5-v)+' + '+(5+v)+' = 10','两个下标同时向外移动相同的步数。','pair'],
+  ['把每一项写成幂',power(2,4-v)+' × '+power(2,4+v)+' = 2⁸','指数和就是下标和减 2。','pair'],
+  ['与第 5 项比较','a₅² = 16² = 256','即使两个下标都取 5，规律仍成立。','middle']]
+ case 5:return [
+  ['每次将余下部分平分','a₁ = 1/2，q = 1/2','橙色区域代表尚未取走的面积。','piece'],
+  ['先求剩余面积','(1/2)'+power('',v)+' = '+fraction(1,n),'最初面积为 1，每取一块剩下的部分就减半。','rest'],
+  ['从整体中减去剩余面积',indexed('S',v)+' = 1 − '+fraction(1,n)+' = '+fraction(n-1,n),'取再多的有限块，仍会留下一小块。','sum']]
+ case 6:return [
+  ['列出原式','S₅ = 1 + 2 + 4 + 8 + 16','先观察每一项与下一项之间的关系。','original'],
+  ['整体乘公比','2S₅ = 2 + 4 + 8 + 16 + 32','把第二行向右错一格，让相等的数上下对齐。','shift'],
+  ['上面一行减去下面一行','−S₅ = 1 − 32','中间四列分别相消，最后一列只有减数。','diff'],
+  ['变号得到和','S₅ = 32 − 1 = 31','一般情形为 (1−q)Sₙ=a₁(1−qⁿ)。只有 q≠1 时才能除以 1−q。','result']]
+ case 7:return [
+  ['先算第一组','A = '+Array.from({length:v},(_,j)=>2**j).join(' + ')+' = '+(n-1),'从首项开始，每 '+v+' 项作为一组。','terms'],
+  ['对照两组的首项','B / A = '+power(2,v)+' = '+n,'后一组的每一项都比前一组的对应项多乘 '+v+' 次 2。因此组和也变为原来的 '+n+' 倍。','ratio'],
+  ['计算第三组','C = '+(n*(n-1))+' × '+n+' = '+n*n*(n-1),'每组项数相等，组和也依次构成等比数列。','sums']]
+ case 8:return [
+  ['先看系数','T₅ = 1·1 + 2·2 + … + 5·16','系数是连续整数，后面的幂每次乘 2。','original'],
+  ['把幂对齐','2T₅ = 1·2 + 2·4 + … + 5·32','第二行右移一列，同一列上下两数使用相同的 2 的幂。','shift'],
+  ['相减，保留末项','−T₅ = 1 + 2 + 4 + 8 + 16 − 160','每个重叠列的系数相差 1，首项留下 1，末项留下 −5×32。','diff'],
+  ['用等比求和收尾','T₅ = 160 − (2⁵ − 1) = 129','一般地，Tₙ = n·2ⁿ − (2ⁿ−1) = (n−1)·2ⁿ + 1。','result']]
+ case 9:return [
+  ['先数落地次数',v+' − 1 = '+(v-1)+' 次完整反弹','第一次只有下落，第一次落地后才开始反弹。','down'],
+  ['每次反弹都要上升和下降','反弹高度和 = '+valueText(8-8/2**(v-1))+' m',v===1?'第一次落地时还没有反弹。':'从 4 m 开始，高度每次减半。图中横向间隔只表示先后。',v===1?'down':'rebound'],
+  ['把两部分相加','8 + 2 × '+valueText(8-8/2**(v-1))+' = '+valueText(24-16/2**(v-1))+' m','首次下落只计一次，每次完整反弹的高度要计两次。','ball']]
+ }
+}
+</script>
+<script>document.body.dataset.course=lessonMode.id
+function stageHTML(i,side,init){
+ const secondary=side==='b',choices=choiceSet(i)
+ const [name,min,max,val,step=1]=labs[i][3]
+ const key=id=>secondary?id+'B':id
+ const stepper=lessonMode.nudge?.(i)
+ const nudge=(d,txt)=>stepper?'<button class="nudge" data-nudge="'+d+'" title="'+txt+'" aria-label="'+txt+'">'+icon(d<0?'left':'right',17)+'</button>':''
+ const tool=(id,glyph,title,cls='')=>'<button class="compact '+cls+'" id="'+key(id)+'" title="'+title+'" aria-label="'+title+'">'+icon(glyph,17)+'<span>'+title+'</span></button>'
+ return '<div class="figureHead"><div class="figTitle">'+icon(lessonMode.icon||'graph',21)+'<b>'+demoNames[i]+'</b><span class="sideLetter">'+side.toUpperCase()+'</span></div><div class="figTools">'+
+ (lessonMode.fold?.(i)?tool('foldBox','steps','折叠'):'')+tool('lens','zoom','放大镜','lensButton')+(secondary?tool('endCompare','x','结束对照'):tool('compare','compare','对照'))+
+ '</div></div><div class="grid"><svg class="scene" role="img" aria-label="'+demoNames[i]+'动态图"></svg><div class="magnifier" hidden></div></div>'+
+ '<div class="controls">'+
+ '<div class="param'+(choices?' gallery':'')+'"><label for="'+key('slider')+'">'+controlNames[i]+'</label>'+nudge(-1,'上一步')+'<input type="range" id="'+key('slider')+'" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+init+'">'+
+ (choices?'<div class="choices">'+choices.map((a,j)=>'<button data-index="'+(j+1)+'">'+a[4]+'</button>').join('')+'</div>':'')+
+ nudge(1,'下一步')+'<b id="'+key('val')+'"></b></div>'+
+ '<div class="transport"><button id="'+key('play')+'" class="primary"></button>'+tool('reset','reset','重置')+tool('replay','replay','回放')+'<output></output></div></div>'
+}
+function makeStage(root,i,state,side,onUpdate){
+ const [label,min,max,init,step=1]=labs[i][3]
+ const secondary=side==='b',choices=choiceSet(i),discrete=!!choices
+ const find=s=>root.querySelector(s),get=id=>el(secondary?id+'B':id)
+ const main=find('.scene'),grid=find('.grid'),range=get('slider'),lens=find('.magnifier'),play=get('play'),replay=get('replay')
+ let W=0,H=0,active=null,frame=0,foldFrame=0,fold=1,playing='',lastDraw=0,dead=false
+ let focus,map,lensPos=null,track=[],recording=null,recordAt=0
+ const lensBtn=get('lens')
+ let motion=null
+ const name='stage'+side
+ state.a??=50
+ const aim=document.createElement('i')
+ aim.className='lensAim';aim.hidden=true;grid.appendChild(aim)
+ function highlight(part){
+  for(const svg of root.querySelectorAll('.scene,.magnifier svg')){
+   const elements=[...svg.querySelectorAll('[data-part]')]
+   let found=false
+   for(const element of elements){
+    const yes=!!part&&element.dataset.part.split(' ').includes(part)
+    if(yes)found=true
+    element.classList.toggle('lit',yes)
+   }
+   svg.classList.toggle('spotlight',found)
+  }
+ }
+ function glass(rebuild){
+  if(lens.hidden||!W||!H)return
+  const target=lensPos?{x:lensPos.x*W,y:lensPos.y*H}:focus
+  const size=Math.min(174,Math.round(H*.56),Math.round(W*.43))
+  const zoom=2.35
+  if(rebuild){
+   const clone=main.cloneNode(true)
+   clone.setAttribute('aria-hidden','true')
+   clone.removeAttribute('role');clone.classList.remove('scene')
+   for(const d of clone.querySelectorAll('[id]'))d.id+='Glass'
+   for(const p of clone.querySelectorAll('[fill^="url"],[stroke^="url"],[clip-path^="url"]')){
+    for(const att of ['fill','stroke','clip-path']){
+     const ref=p.getAttribute(att)
+     if(ref?.startsWith('url(#'))p.setAttribute(att,ref.slice(0,-1)+'Glass)')
+    }
+   }
+   lens.replaceChildren(clone)
+  }
+  const svg=lens.firstElementChild
+  const w=size/zoom
+  svg.setAttribute('viewBox',[target.x-w/2,target.y-w/2,w,w].join(' '))
+  lens.style.width=lens.style.height=size+'px'
+  const shift=lensPos?.touch?size*.5+28:0
+  lens.style.left=Math.min(W-size-3,Math.max(3,target.x-size/2+(target.x<W/2?shift:-shift)))+'px'
+  lens.style.top=Math.min(H-size-3,Math.max(3,target.y-size/2-shift*.6))+'px'
+  aim.hidden=!shift;aim.style.left=target.x+'px';aim.style.top=target.y+'px'
+ }
+ function lensMode(enabled){
+  lensPos=null;lens.hidden=!enabled;root.classList.toggle('zoomOn',enabled)
+  lensBtn.classList.toggle('on',enabled);lensBtn.setAttribute('aria-pressed',enabled)
+  if(enabled){chooseMark('move');glass(true);announce('在图上拖动放大镜，再点一次关闭')}
+  else{lens.replaceChildren();aim.hidden=true}
+ }
+ function draw(){
+  if(dead||!W||!H)return
+  const v=state.v,[art,msg,p,info]=figure(i,v,W,H,name,fold,state.a,motion)
+  focus=p;map=info
+  main.innerHTML=art
+  main.setAttribute('aria-label',demoNames[i]+'，'+label+' '+v+'，'+msg)
+  if(!lens.hidden)glass(true)
+  range.value=v;range.style.setProperty('--fill',((v-min)/(max-min)*100)+'%')
+  get('val').textContent=discrete?choices[v-1][4]:lessonMode.param(i,v)
+  for(const b of root.querySelectorAll('[data-nudge]'))b.disabled=+b.dataset.nudge<0?v===min:v===max
+  if(choices)for(const c of root.querySelectorAll('[data-index]')){
+   const sel=+c.dataset.index===v;c.classList.toggle('on',sel);c.setAttribute('aria-pressed',sel)
+  }
+  const out=find('output')
+  const [title,...tail]=msg.split(' ')
+  if(tail.length>0&&!msg.includes('·'))out.innerHTML='<span>'+title+'</span><b>'+tail.join(' ')+'</b>'
+  else out.textContent=msg
+  onUpdate?.(v,highlight)
+ }
+ function resize(){
+  const width=grid.clientWidth,height=grid.clientHeight
+  if(width<1||height<1||width===W&&height===H)return
+  W=width;H=height;main.setAttribute('viewBox','0 0 '+W+' '+H);draw()
+ }
+ const observer=new ResizeObserver(resize);observer.observe(grid)
+ function playLabel(){
+  play.innerHTML=icon(playing?'pause':'play',16)+(playing?'暂停':'演示')
+  replay.disabled=track.length<2||!!playing
+  replay.title=replay.disabled?'操作滑块或演示后可回放':'回放最近一次操作'
+ }
+ function startRecord(){
+  recording=[[0,state.v,state.a,motion]];recordAt=performance.now()
+ }
+ function finishRecord(){
+  if(recording?.length>1)track=recording
+  recording=null;playLabel()
+ }
+ function set(value,angle=state.a,effect=null){
+  const v=+Math.max(min,Math.min(max,min+Math.round((value-min)/step)*step)).toFixed(3)
+  if(!Number.isFinite(v)||!Number.isFinite(angle)||(v===state.v&&angle===state.a&&effect===motion))return
+  state.v=v;state.a=angle;motion=effect
+  if(recording){
+   const t=performance.now()-recordAt
+   if(!discrete&&recording.length>1&&t-recording.at(-1)[0]<18)recording.pop()
+   recording.push([t,v,angle,motion])
+   if(recording.length>1000)recording.splice(0,200)
+  }
+  draw()
+ }
+ function halt(){
+  cancelAnimationFrame(frame);frame=0
+  if(playing||recording){playing='';finishRecord();if(typeof queueSave==='function')queueSave()}
+  if(foldFrame){cancelAnimationFrame(foldFrame);foldFrame=0;fold=1;draw()}
+ }
+ function tick(duration,update,mode){
+  const start=performance.now()
+  playing=mode;playLabel();lastDraw=0
+  function loop(now){
+   if(dead||!playing)return
+   const dt=Math.min(duration,Math.max(0,now-start))
+   if(now-lastDraw>=30||dt===duration){lastDraw=now;update(dt)}
+   if(dt<duration)frame=requestAnimationFrame(loop)
+   else halt()
+  }
+  frame=requestAnimationFrame(loop)
+ }
+ function demonstrate(){
+  if(playing){halt();return}
+  halt();chooseMark('move');lensPos=null
+  lessonMode.demo({i,min,max,step,discrete,state,set,tick,startRecord})
+ }
+ function trace(){
+  if(track.length<2)return
+  halt();chooseMark('move');lensPos=null
+  const total=track.at(-1)[0]||1,ms=Math.max(1600,Math.min(12500,total))
+  let j=1;set(...track[0].slice(1))
+  tick(ms,t=>{
+   const at=t/ms*total
+   while(j<track.length-1&&track[j][0]<at)j++
+   const [t0,a,alpha,fa]=track[j-1],[t1,b,beta,fb]=track[j]
+   if(t===ms||at>=t1)set(b,beta,fb)
+   else if(discrete||fa!=null||fb!=null||lessonMode.nudge?.(i))set(a,alpha,fa)
+   else{
+    const p=(at-t0)/(t1-t0||1),delta=((beta-alpha)%360+540)%360-180
+    set(a+(b-a)*p,alpha+delta*p)
+   }
+  },'replay')
+ }
+
+ play.onclick=demonstrate;replay.onclick=trace
+ get('reset').onclick=()=>{halt();lensMode(false);set(secondary?alternative[i]:init,50)}
+ lensBtn.onclick=()=>{halt();lensMode(lens.hidden)}
+ if(lessonMode.fold?.(i))get('foldBox').onclick=()=>{
+  halt();chooseMark('move');const start=performance.now()
+  function animate(now){
+   const f=Math.min(1,(now-start)/(reduceMotion()?350:2350))
+   fold=(1+Math.cos(f*2*Math.PI))/2;draw()
+   if(f<1)foldFrame=requestAnimationFrame(animate)
+   else foldFrame=0
+  }
+  foldFrame=requestAnimationFrame(animate)
+ }
+ range.onpointerdown=()=>{halt();startRecord()}
+ range.oninput=()=>{if(!recording){halt();startRecord()}set(+range.value)}
+ range.onchange=range.onpointercancel=range.onlostpointercapture=()=>{if(recording&&!playing)finishRecord()}
+ for(const b of root.querySelectorAll('[data-nudge]'))b.onclick=()=>{halt();startRecord();set(state.v+step*Number(b.dataset.nudge));finishRecord()}
+ for(const b of root.querySelectorAll('button[data-index]'))b.onclick=()=>{halt();startRecord();set(+b.dataset.index);finishRecord()}
+ function drag(e){
+  if(active!==e.pointerId)return
+  const box=main.getBoundingClientRect(),x=e.clientX-box.x,y=e.clientY-box.y
+  if(!lens.hidden){
+   lensPos={touch:e.pointerType==='touch',x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))}
+   glass(false);return
+  }
+  if(typeof map==='function'){
+   const update=map(x,y,state)
+   if(update!=null)set(...(Array.isArray(update)?update:[update]))
+  }else if(map)set((x-map.x0)/map.sx)
+  else set(min+(max-min)*((x-20)/(W-40)))
+ }
+ main.onpointerdown=e=>{
+  if(e.button!==0||active!=null)return
+  e.preventDefault();halt()
+  active=e.pointerId;main.setPointerCapture(active)
+  if(lens.hidden)startRecord()
+  drag(e)
+ }
+ main.onpointermove=drag
+ main.onlostpointercapture=main.onpointercancel=e=>{
+  if(active===e.pointerId){active=null;if(recording)finishRecord()}
+ }
+ main.oncontextmenu=e=>e.preventDefault()
+ playLabel();resize()
+ return {halt,highlight,resize,draw,set,closeLens(){lensMode(false)},destroy(){
+  dead=true;halt();observer.disconnect();cancelAnimationFrame(foldFrame);lens.replaceChildren()
+ }}
+}
+</script>
+<script>let examOnly=false,k=0,quiz=false,scope=-1,level=-1,current=-1,history=[],answers={},active=0
 const states=labs.map(x=>({v:x[3][3],a:50,open:[]}))
 const num=i=>String(i+1).padStart(2,'0')
 const html=(s,t)=>$(s).innerHTML=t
+const displays=[],sessionViews=new Map()
 function jump(i){k=i;quiz=false;render()}
-function stop(){clearInterval(timer);timer=0;if(el('play'))el('play').textContent='▶ 演示'}
+function stop(){for(const stage of displays)stage.halt()}
 function render(){
- stop();$('dialog').close()
- el('learn').classList.toggle('on',!quiz);el('practice').classList.toggle('on',quiz)
- el('crumb').textContent='高二数学　/　等比数列'
- html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')">'+l[1]+'</button>':'').join('')).join(''))
- detachMarks();if(quiz)showQuiz();else{lesson();attachMarks(k)}
- pageKey(quiz?'q'+current:'l'+k);scrollTo(0,0);if(typeof trackLesson==="function")trackLesson()
+ stop()
+ displays.splice(0).forEach(d=>d.destroy())
+ el('catalog').close()
+ document.body.classList.toggle('quizMode',quiz)
+ document.body.classList.remove('comparing','veiled')
+ for(const id of ['learn','practice']){
+  const on=(id==='learn')!==quiz
+  el(id).classList.toggle('on',on);el(id).setAttribute('aria-current',on?'page':'false')
+ }
+ html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')"><span>'+num(j)+'</span>'+l[1]+icon('right',17)+'</button>':'').join('')).join(''))
+ detachMarks()
+ if(quiz){el('titleBlock').replaceChildren();showQuiz()}
+ else{lesson();attachMarks(k)}
+ pageKey(quiz?'q'+current:'l'+k)
+ scrollTo(0,0);dockTools()
+ if(typeof trackLesson==='function')trackLesson()
 }
 function lesson(){
- const [ch,title,question,[label,min,max,init,step=1],fact,explain,problem,hint,solution,trap]=labs[k],s=states[k]
- const detail=(t,d,i)=>'<details '+(s.open[i]?'open':'')+'><summary>'+t+'</summary>'+d+'</details>'
- html('article',`<div class="tag">第 ${num(ch)} 单元　/　${chapters[ch]}　 ·　探索 ${num(k)} / ${labs.length}</div>
- <h1>${title}</h1><div class="split"><div class="panel">
- <div class="grid"><svg viewBox="-216 -190 432 380" aria-label="${title}"></svg></div>
- <output></output><div class="row"><label for="slider">${label}</label><input id="slider" type="range" min="${min}" max="${max}" step="${step}" value="${s.v}"><b id="val"></b></div>
- <div class="row"><button id="play" class="primary">▶ 演示</button><button id="reset" class="soft">重置</button><small>左右拖动或调节滑块</small></div></div>
- <div class="panel"><div class="tag">先猜一猜</div><h2>${question}</h2>
- ${detail('揭晓规律','<div class="fact">'+fact+'</div>'+explain,0)}
- ${detail('紧跟例题','<h2>'+problem+'</h2>'+detail('第一步 · 从哪里入手？',hint,2)+detail('第二步 · 看完整推理',solution,3)+detail('辨析与拓展',trap,4),1)}
- </div></div>`)
- document.querySelectorAll('details').forEach((d,j)=>d.ontoggle=()=>s.open[j]=d.open)
- html('footer',`<button id="prev" class="soft" ${k===0?'disabled':''}>‹ 上一页</button><button id="local">练习本单元 ↗</button><button class="primary" id="next">${k===labs.length-1?'整章练习':'下一页　›'}</button>`)
- bind('prev',()=>jump(k-1));bind('next',()=>k<labs.length-1?jump(k+1):start(-1));bind('local',()=>start(ch))
- const svg=$('.grid svg'),r=el('slider')
- function set(x){
- s.v=+Math.max(min,Math.min(max,Math.round(x/step)*step)).toFixed(2);r.value=s.v
- const [g,m]=figure(k,s.v,s.a);svg.innerHTML=g;$('output').textContent=m;el('val').textContent=s.v
+ const [ch,title,question,range,fact,explain,problem,hint,solution,trap]=labs[k].map(x=>typeof x==="string"?mathText(x):x),s=states[k]
+ const page=k,bindSteps=!!lessonMode.bindSteps?.(k),lastStep=derivation(k,s.v).length-1
+ if(!sessionViews.has(k))sessionViews.set(k,{b:{v:alternative[k]===s.v?range[3]:alternative[k]},step:-1})
+ const view=sessionViews.get(k)
+ const details=(t,body,j,glyph)=>'<details '+(s.open[j]?'open':'')+'><summary>'+(glyph?'<span class="subjectIcon">'+icon(glyph,20)+'</span>':'')+t+icon('down',17)+'</summary>'+body+'</details>'
+ const prose=t=>'<p class="explanation">'+t+'</p>'
+ const example='<h2>'+problem+'</h2>'+details('第一步 · 从哪里入手？',prose(hint),2)+details('第二步 · 完整推理',prose(solution),3)+details('辨析与拓展',prose(trap),4)
+ html('#titleBlock','<div class="chapterKicker"><span>第 '+num(ch)+' 单元</span><i></i>'+chapters[ch]+'</div><h1>'+title+'</h1>')
+ html('article','<div class="split">'+
+  '<div class="panel experiment" id="stageA">'+stageHTML(k,'a',s.v)+'</div>'+
+  '<div class="panel study" id="study">'+
+   '<div class="think"><div class="thinkHead"><b>'+icon('bulb',21)+'先猜一猜</b><button id="curtain" class="compact"></button></div><h2>'+question+'</h2></div>'+
+   '<div class="revealArea"><div class="reveals">'+
+    '<div class="formulaCard"><div class="formulaHead"><b>实时算式<span class="linkTip">'+icon('tap',15)+'点按联动</span></b><button id="derive">'+icon('steps',17)+'分步推导'+icon('right',15)+'</button></div>'+
+     '<div id="liveMath"></div><div id="steps" hidden><div id="stepContent"></div><div class="stepControls"><button id="prevStep" aria-label="上一步推导">'+icon('left',17)+'</button><div class="stepDots"></div><button id="nextStep">下一步</button></div></div></div>'+
+     details('揭晓规律','<div class="fact">'+factDisplay(k,fact)+'</div>'+prose(explain),0,'book')+
+     details('配套例题',example,1,'example')+
+    '</div>'+veilHTML()+'</div></div>'+
+  '<div class="panel experiment" id="stageB" hidden>'+stageHTML(k,'b',view.b.v)+'</div></div>')
+ Array.from(document.querySelectorAll('article details')).forEach((d,j)=>d.ontoggle=()=>{if(d.isConnected)s.open[j]=d.open})
+ const last=k===labs.length-1
+ html('footer','<button id="prev" '+(k===0?'disabled':'')+'>'+icon('left')+'上一节</button>'+
+ '<div class="progress" aria-label="课程进度"><span><b>'+num(k)+'</b> / '+num(labs.length-1)+'</span><div>'+labs.map((lab,j)=>'<button aria-label="第 '+(j+1)+' 节 '+lab[1]+'" title="'+lab[1]+'" onclick="jump('+j+')" class="'+(j===k?'here':j<k?'before':'')+'"></button>').join('')+'</div></div>'+
+ '<button id="local">'+icon('edit',18)+'单元练习</button><button class="primary" id="next">'+(last?'整章练习':'下一节')+icon('right')+'</button>')
+ bind('prev',()=>jump(k-1));bind('next',()=>last?start(-1):jump(k+1));bind('local',()=>start(ch))
+ let chosen='',lastV=null,applyLight=null
+ const live=el('liveMath')
+ function light(part){
+  chosen=part
+  applyLight?.(part)
+  for(const b of live.querySelectorAll('[data-link]')){
+   const pressed=b.dataset.link===part
+   b.classList.toggle('selected',pressed);b.setAttribute('aria-pressed',pressed)
+  }
  }
- r.oninput=()=>{stop();set(+r.value)}
- bind('reset',()=>{stop();s.a=50;set(init)})
- bind('play',()=>{
- if(timer){stop();return}
- let t=Date.now(),from=s.v>=max?min:s.v
- el('play').textContent='Ⅱ 暂停'
- timer=setInterval(()=>{set(from+(max-min)*(Date.now()-t)/5400);if(s.v>=max)stop()},33)
- })
- function drag(e){
- let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
- set(min+(max-min)*(p.x+180)/360)
+ function update(v,glow){
+  applyLight=glow
+  if(v!==lastV){
+   lastV=v;live.innerHTML=liveFormula(page,v)
+   if(bindSteps&&view.step>=0&&view.step!==v)phase(v,false)
+   if(view.step>=0)el('stepContent').innerHTML=stepContent(page,v,view.step)
+   if(view.step>=0)chosen=derivation(page,v)[view.step][3]
+   else if(!linkedItems(page,v).some(x=>x[0]===chosen))chosen=''
+  }
+  light(chosen)
  }
- svg.onpointerdown=e=>{stop();svg.setPointerCapture(e.pointerId);drag(e)}
- svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))drag(e)}
- if(k===6||k===8){
- const action=el('reset').parentElement
- for(const [caption,direction] of [['上一步',-1],['下一步',1]]){
- const b=document.createElement('button');b.className='soft';b.textContent=caption
- b.onclick=()=>{stop();set(s.v+direction)}
- action.insertBefore(b,action.querySelector('small'))
+ live.onclick=e=>{
+  const b=e.target.closest('[data-link]')
+  if(!b)return
+  stop()
+  light(chosen===b.dataset.link?'':b.dataset.link)
+  if(chosen&&!reduceMotion())for(const item of document.querySelectorAll('#stageA .scene .lit'))item.animate([{opacity:.25},{opacity:1}],{duration:360,easing:'ease-out'})
  }
+ function phase(index,seek=true){
+  if(seek&&index>=0)stop()
+  view.step=index
+  const active=index>=0
+  if(bindSteps&&active&&seek&&s.v!==index)displays[0].set(index)
+  el('steps').hidden=!active
+  el('derive').innerHTML=icon('steps',17)+(active?'收起推导':'分步推导')+icon(active?'down':'right',15)
+  el('derive').setAttribute('aria-expanded',active)
+  if(active){
+   el('stepContent').innerHTML=stepContent(k,s.v,index)
+   el('stepContent').firstElementChild.classList.add('enterStep')
+   el('prevStep').disabled=!index
+   el('nextStep').innerHTML=index===lastStep?'完成'+icon('check',16):'下一步'+icon('right',16)
+   html('.stepDots',Array.from({length:lastStep+1},(_,j)=>'<button aria-label="推导第 '+(j+1)+' 步" data-go="'+j+'" class="'+(j===index?'current':'')+'"></button>').join(''))
+   for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>phase(+b.dataset.go)
+  }
+  light(active?derivation(k,s.v)[index][3]:'')
  }
- set(s.v)
+ bind('derive',()=>phase(view.step<0?(bindSteps?s.v:0):-1))
+ bind('prevStep',()=>phase(view.step-1))
+ bind('nextStep',()=>phase(view.step===lastStep?-1:view.step+1))
+ displays.push(makeStage(el('stageA'),k,s,'a',update))
+ phase(view.step)
+ const curtain=useCurtain(el('study'),el('curtain'))
+ function compare(on){
+  stop()
+  if(on&&!$('aside').hidden)el('board').click()
+  if(on&&curtain.isCovered())curtain.show(1)
+  el('study').hidden=on;el('stageB').hidden=!on
+  document.body.classList.toggle('comparing',on)
+  $('.split').classList.toggle('compareOn',on)
+  const b=el('compare')
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+  b.innerHTML=icon('compare',17)+'<span>'+(on?'返回讲解':'对照')+'</span>'
+  if(on){
+   light('')
+   if(view.b.v===s.v&&!displays[1])view.b.v=s.v===alternative[k]?range[3]:alternative[k]
+   if(!displays[1])displays.push(makeStage(el('stageB'),k,view.b,'b'))
+   displays[1].resize()
+  }else if(displays[1]){displays[1].closeLens();if(view.step!==-1)light(derivation(k,s.v)[view.step][3])}
+  displays[0].resize()
+ }
+ bind('compare',()=>compare(el('stageB').hidden));bind('endCompareB',()=>compare(false))
 }
-function start(ch){
+
+function veilHTML(){
+ return '<div class="veil" hidden><button class="veilGrip" aria-label="拖动幕布，使用上下方向键也可调节"><i></i></button><div class="veilTools"><button class="revealMore">'+icon('down',17)+'揭开一段</button><button class="revealAll">全部揭开</button></div></div>'
+}
+function useCurtain(root,button){
+ const shade=root.querySelector('.veil'),content=root.querySelector('.reveals'),region=shade.parentNode
+ const handle=shade.querySelector('.veilGrip')
+ let at=1,drag=null
+ function show(fraction){
+  const v=Math.min(1,Math.max(0,fraction))
+  at=1-v<57/Math.max(1,region.clientHeight)?1:v
+  const hidden=at===1
+  shade.hidden=hidden;shade.style.top=at*100+'%'
+  shade.querySelector('.veilTools').hidden=(1-at)*region.clientHeight<103
+  button.innerHTML=hidden?icon('hide',17)+'幕布':icon('eye',17)+'全部揭开'
+  button.classList.toggle('on',!hidden);button.setAttribute('aria-pressed',!hidden)
+  root.classList.toggle('closed',!hidden)
+  document.body.classList.toggle('veiled',at===0)
+  content.inert=!hidden
+  content.style.clipPath=hidden?'':'inset(0 0 '+((1-at)*100)+'% 0)'
+ }
+ const by=e=>{
+  if(e.pointerId!==drag)return
+  const r=region.getBoundingClientRect()
+  show(Math.min((e.clientY-r.y)/r.height,1-60/r.height))
+ }
+ handle.onpointerdown=e=>{e.preventDefault();drag=e.pointerId;handle.setPointerCapture(drag)}
+ handle.onpointermove=by
+ handle.onlostpointercapture=()=>{drag=null}
+ handle.onpointerup=e=>{
+  if(drag===e.pointerId&&e.clientY>=region.getBoundingClientRect().bottom-48)show(1)
+ }
+ handle.onkeydown=e=>{
+  if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){
+   e.preventDefault();show(at+(e.key==='ArrowUp'?-.2:.2))
+  }
+ }
+ button.onclick=()=>{stop();show(at===1?0:1)}
+ shade.querySelector('.revealAll').onclick=()=>show(1)
+ shade.querySelector('.revealMore').onclick=()=>{
+  const box=region.getBoundingClientRect()
+  const candidates=[...content.querySelectorAll(':scope > *, .stepText, .fact, p, summary, h2')]
+  const heights=candidates.map(e=>e.getBoundingClientRect().bottom-box.y).filter(y=>y>at*box.height+18).sort((a,b)=>a-b)
+  show(heights.length?(heights[0]+3)/box.height:1)
+ }
+ show(1)
+ return {show,isCovered:()=>at<1}
+}
+// Preserve the classroom answer and recommendation logic. Add presentation controls to its DOM.
+function stylePractice(){
+ const panel=$('article .quiz')
+ if(!panel)return
+ document.body.classList.remove('veiled')
+ const head=panel.querySelector('h2'),tag=panel.querySelector('p.tag')
+ if(!tag||!head)return
+ const hide=document.createElement('button')
+ hide.className='compact'
+ const group=document.createElement('div')
+ group.className='quizTitle'
+ tag.before(group);group.append(tag,hide)
+ const area=document.createElement('div'),content=document.createElement('div')
+ area.className='revealArea';content.className='reveals'
+ while(head.nextSibling)content.appendChild(head.nextSibling)
+ area.appendChild(content);area.insertAdjacentHTML('beforeend',veilHTML())
+ panel.append(area)
+ for(const b of panel.querySelectorAll('.option')){
+  const first=document.createElement('span'),answer=document.createElement('div')
+  first.textContent=b.textContent.charAt(0);answer.className='choiceText'
+  b.firstChild.textContent=b.firstChild.textContent.slice(1).trimStart()
+  while(b.firstChild)answer.appendChild(b.firstChild)
+  b.append(first,answer)
+ }
+ useCurtain(panel,hide)
+}
+</script>
+<script>function start(ch){
  scope=ch;level=-1;quiz=true;pick()
 }
 function pick(){
@@ -568,7 +2167,7 @@ function pick(){
 }
 const opts=(arr,v,all)=>[all,...arr].map((x,i)=>'<option value="'+(i-1)+'" '+(i-1===v?'selected':'')+'>'+x+'</option>').join('')
 function showQuiz(){
- let q=bank[current],a=answers[current]
+ let q=displayBank[current],a=answers[current]
  html('article',`<div class="panel quiz"><div class="row"><select aria-label="选择单元" id="scope">${opts(chapters,scope,'整章')}</select><select aria-label="难度" id="level">${opts(levels,level,'智能推荐')}</select><button id="examOnly" class="${examOnly?'on':'soft'}" aria-pressed="${examOnly}">只练高考改编${examOnly?' ✓':''}</button><small>已完成 ${history.length}　独立首答正确 ${history.filter(i=>answers[i].good).length}</small></div>
  ${q?`<p class="tag">${chapters[labs[q[0]][0]]}　·　${levels[q[1]]}　/　${q[7]==null?'原创':'改编自 '+sources[q[7]][0]}</p><h2>${q[2]}</h2>${student?.target===q[0]?'<small>本题匹配教师指定重点</small>':''}
  ${q[3].map((o,i)=>'<button class="option '+(a&&q[4]===i?'on':a?.choice===i?'bad':'')+'" '+(a?'disabled':'')+' onclick="answer('+i+')">'+'ABC'[i]+'　'+o+(a&&q[4]===i?'　✓':a?.choice===i?'　×':'')+'</button>').join('')}
@@ -576,11 +2175,11 @@ function showQuiz(){
  ${diagnostics(current,a)}${a&&q[7]!=null?'<a target="_blank" rel="noopener" href="'+sources[q[7]][1]+'">查看题源</a>':''}`:'<h2>当前范围没有新题了</h2><p>可换个单元、切换难度或关闭“只练高考改编”。已完成的题目不会自动重复。</p>'}
  </div>`)
  html('footer','<button id="back">‹ 回到讲解</button>'+(q?'<button id="review">回看相关知识</button><button id="more" class="primary">'+(a?'下一题':'跳过此题')+'</button>':'')+'<button id="end" class="soft">结束练习</button>')
- bind('examOnly',()=>{examOnly=!examOnly;pick()})
+ stylePractice();bind('examOnly',()=>{examOnly=!examOnly;pick()})
  for(let id of ['scope','level'])el(id).onchange=e=>{if(id==='scope')scope=+e.target.value;else level=+e.target.value;pick()}
  bind('back',()=>jump(k));bind('end',()=>{
  html('article','<div class="panel quiz"><div class="tag">本次课堂 · 等比数列</div><h1>练习小结</h1><h2>独立首答正确 '+history.filter(i=>answers[i].good).length+' / '+history.length+'</h2><p>跳过 '+Object.values(answers).filter(a=>a.skip).length+' 题，未计入正确率。以下为答错或使用提示后的回顾入口。</p>'+[...new Set(history.filter(i=>!answers[i].good).map(i=>bank[i][0]))].map(i=>'<button class="option" onclick="jump('+i+')">'+labs[i][1]+'　↗</button>').join('')+'<button class="primary" onclick="jump(k)">返回课堂</button></div>')
- html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
+ document.body.classList.remove('veiled');html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
 })
  if(el('hint'))bind('hint',()=>{active=1;showQuiz()})
  if(q){bind('review',()=>{if(!a)active=1;jump(q[0])});bind('more',()=>{if(!a)answers[current]={skip:true};pick()})}
@@ -592,16 +2191,8 @@ function answer(i){
 bind('learn',()=>jump(k))
 bind('practice',()=>{if(current<0)start(-1);else{quiz=true;render()}})
 render()
-
-
-
-
-
-
-
-
-
-</script><script>
+</script>
+<script>
 function homeStats(people){
  return '<div class="hero"><div class="tag">高二数学　/　等比数列</div><h1>教师首页</h1><div class="row">'+
  [['学生',people.length],['已归档课堂',people.reduce((a,p)=>a+p.count,0)],['建议回顾',people.filter(p=>p.need!=null).length]].map(([n,v])=>'<div class="datum"><b>'+v+'</b>'+n+'</div>').join('')+'</div></div>'
@@ -627,7 +2218,7 @@ function knowledgeCard(i){
  return `<div class="entry"><div class="row bar"><b>${labs[i][1]}</b><span class="tag">${e.status}</span></div>
  <p>课堂浏览 ${e.attended} 次　·　独立首答 ${e.total?e.good+' / '+e.total:'待评估'}　·　使用辅助 ${e.help} 次　·　答错 ${e.wrong} 次</p>
  <p>进阶与挑战独立正确　${e.higher.length?e.higher.filter(r=>r.good).length+' / '+e.higher.length:'待评估'}<br>跨课表现　${e.independent>1?e.independent+' 节课有独立答对记录':'证据不足'}</p>
- ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+bank[r.id][2]+'</details>').join('')}
+ ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+displayBank[r.id][2]+'</details>').join('')}
  <div class="row"><button class="primary" onclick="desk.close();jump(${i})">打开实验</button>
  ${prev<0?'':'<button class="soft" onclick="courseView(2,'+prev+')">回看前置知识</button>'}
  <button class="soft" onclick="openDesk('plan');planView(${i})">用此主题备课</button></div></div>`
@@ -668,9 +2259,10 @@ function planView(selected,draft=student.planNote){
  el('planTopic').onchange=ev=>{planView(+ev.target.value,el('planNote').value)}
  bind('adopt',()=>{student.target=i;student.planNote=el('planNote').value;if(saveStudent())el('saved').textContent='已保存，智能推荐将优先匹配该知识点。'})
 }
+</script>
 
 
-</script><script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
+<script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
 function decodeArchive(raw){
  const data=JSON.parse(raw)
  const check=ok=>{if(!ok)throw Error('不支持的备份格式或档案损坏。原档案未修改。')}
@@ -760,7 +2352,8 @@ function restoreView(){
  }
 }
 
-</script><script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
+</script>
+<script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
 const desk=el('desk'),prefix='shujing.sequence.v1.'
 let student=null,opened=Date.now(),visited=new Set(),observation='',saveTimer
 const safe=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
@@ -798,7 +2391,7 @@ function queueSave(){
  clearTimeout(saveTimer);saveTimer=setTimeout(saveStudent,180)
 }
 function switchTo(person,s=person?.session||{}){
- clearTimeout(saveTimer);stop();detachMarks();line=null;student=person
+ clearTimeout(saveTimer);stop();detachMarks();scratch.clear();sessionViews.clear();student=person
  examOnly=!!s.examOnly;k=s.k??0;quiz=!!s.quiz;scope=s.scope??-1;level=s.level??-1;current=s.current??-1
  history=s.history||[];answers=s.answers||{};active=s.active||0
  opened=s.opened||Date.now();visited=new Set(s.visited||[]);observation=s.observation||''
@@ -896,7 +2489,7 @@ function stats(t){
  <h2>下次备课建议</h2>
  ${weak(t).length?'<p>先用下列实验回顾，再换一道未做过的题独立检测。点击可回到讲解。</p><div class="targets">'+weak(t).map(i=>'<button class="soft" onclick="desk.close();jump('+i+')">'+labs[i][1]+' ↗</button>').join('')+'</div>':rows.length?'本节已答题目均独立答对，下次可安排新情境检测。':'尚无答题记录，暂不判断掌握程度。'}
  ${causeSummary(t)}<h2>答题依据</h2>${t.history.map(i=>{
- const a=t.answers[i],q=bank[i]
+ const a=t.answers[i],q=displayBank[i]
  return '<details><summary>'+levels[q[1]]+' · '+(a.good?'独立正确':a.choice===q[4]?'辅助后正确':'答错')+'　'+q[2]+'</summary><p>学生选择　'+q[3][a.choice]+'<br>正确答案　'+q[3][q[4]]+'</p>'+(a.cause==null?'':'<b>'+causes[a.cause]+' · '+advice[a.cause]+'</b><br>')+q[6]+'</details>'
  }).join('')||'暂无记录'}`
 }
@@ -938,16 +2531,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent
 
 
 desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
-
-
-
-
-</script></html>
-
-
-
-
-
-
-
-
+</script>
+</body></html>
