@@ -617,7 +617,81 @@ body:has(.heading.docked) summary{scroll-margin-top:76px}
 }
 
 </style>
-<style>/* The original derivative math layout is part of the shared classroom stylesheet. */
+<style>#tangentLink{color:var(--green);background:var(--pale);padding:3px 10px;border-radius:9px;min-height:29px;font-weight:650;font-size:14px;line-height:1.25}
+#tgLab{--tgViolet:#7351bd;--tgHeight:clamp(345px,calc(100svh - 440px),610px);container-type:inline-size}
+.dark #tgLab{--tgViolet:#c2afff}
+.tgLayout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr);gap:var(--gap)}
+#tgLab .panel{min-width:0;overflow:hidden;margin:0}
+#tgLab #stageA{display:flex;flex-direction:column;padding:0}
+#tgLab #stageA .grid{height:var(--tgHeight);min-height:255px;flex:1 1 auto}
+#tgLab .scene{display:block;touch-action:none;cursor:ew-resize;width:100%;height:100%}
+#tgLab .tgBar{display:flex;align-items:center;gap:18px;min-height:52px;padding:11px 17px;flex-wrap:wrap;font:650 clamp(15px,1.44vw,21px)/1.3 "Cambria Math",var(--font)}
+#tgLab .tgBar span{display:inline-flex;align-items:center;gap:7px}
+#tgLab .tgBar span::before{content:"";width:19px;height:3px;border-radius:4px;background:currentColor}
+#tgCurve{color:var(--green)}
+#tgLine,#tgK2{color:var(--blue)}
+#tgTang,#tgK1{color:var(--orange)}
+.tgDrive{padding:10px 17px 14px}
+.tgTransport,.tgSteps,.tgTools,.tgSwitch,.tgSlopes{display:flex;align-items:center;gap:7px}
+.tgSwitch,.tgSteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.tgSteps{margin:0 -5px 8px}
+.tgSteps button,.tgSwitch button{min-width:0;line-height:1.3;padding:7px 2px;min-height:36px;font-size:clamp(13px,1.08vw,16px);font-weight:600;gap:4px;justify-content:center;color:var(--mut);border-radius:9px}
+.tgSteps button span{display:grid;place-items:center;width:20px;min-width:20px;height:20px;border-radius:50%;background:var(--subtle);font:650 13px/1 var(--font)}
+.tgSteps button.past span,.tgSteps button:hover,.tgSteps button[aria-pressed=true]{background:var(--pale);color:var(--green)}
+.tgSteps button[aria-pressed=true] span{background:var(--green);color:var(--card)}
+.tgTransport{gap:15px}
+.tgTransport button{white-space:nowrap;min-height:41px;font-size:15px}
+.tgTransport .primary{min-width:115px}
+#tgLab input[type=range]{accent-color:var(--green);width:100%;margin:0;touch-action:pan-y;cursor:pointer;min-width:0;flex:1;height:36px}
+#tgLab #tgSeek{-webkit-appearance:none;background:transparent}
+#tgSeek::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--green) var(--pct),var(--border) var(--pct))}
+#tgSeek::-webkit-slider-thumb{-webkit-appearance:none;background:var(--card);border:4px solid var(--green);border-radius:50%;width:17px;height:17px;margin-top:-5.5px}
+#tgMetrics{display:flex;flex-direction:column;gap:10px;justify-content:space-between;padding:16px}
+.tgSwitch{background:var(--subtle);padding:4px;border-radius:12px;grid-template-columns:1fr 1fr 1.2fr 1.4fr}
+.tgSwitch button{font-size:15px}
+.tgSwitch button[aria-pressed=true]{background:var(--card);color:var(--green);box-shadow:var(--shadow)}
+#tgLab .tgValues{display:block;background:var(--light);border-color:var(--border);margin:0;padding:12px 14px;flex:none}
+.tgValues>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#tgDLabel{font-size:15px;font-weight:650}
+#tgD{color:var(--tgViolet);font:700 clamp(26px,2.4vw,35px)/1.2 var(--font);font-variant-numeric:tabular-nums}
+#tgD.reached,#tgRel.eq{color:var(--green)}
+.tgSlopes{justify-content:space-between;font:650 clamp(16px,1.44vw,21px)/1.55 "Cambria Math",var(--font);border-top:1px solid var(--border);margin-top:10px;padding-top:8px}
+.tgSlopes b{color:var(--mut)}
+#tgLab #stageB .grid{height:clamp(110px,16vh,184px);border-radius:12px;border:1px solid var(--border)}
+.tgFormula{text-align:center;display:flex;align-items:center;justify-content:center;min-height:55px;gap:6px;font:600 clamp(17px,1.52vw,23px)/1.3 "Cambria Math",var(--font)}
+.tgFormula.hit{color:var(--green)}
+.tgAdjust label{display:flex;gap:12px;align-items:center;min-width:0;font-size:15px;color:var(--mut)}
+.tgAdjust label span{min-width:3.6em}
+.tgAdjust label b{font-weight:650;text-align:center;width:3.6em;background:var(--pale);color:var(--green);border-radius:6px}
+.tgTools button{font-size:15px;flex:1;min-height:39px;white-space:normal;padding:5px}
+main:has(#tgLab) + footer{gap:8px}
+body:has(#tgLab) footer{justify-content:space-between}
+body:has(#tgLab) footer #local{margin-left:auto}
+@container (max-width:970px){
+ .tgLayout{grid-template-columns:minmax(0,1.6fr) minmax(282px,1fr)}
+ #tgLab .tgBar{gap:7px 12px;font-size:15px;padding:8px 12px}
+ .tgSteps button span{display:none}
+ #tgMetrics{padding:12px;gap:6px}
+ .tgSwitch button,.tgTools button{font-size:14px}
+ .tgTransport{gap:8px}
+ .tgDrive{padding-inline:13px}
+}
+@container (max-width:700px){
+ .tgLayout{grid-template-columns:minmax(0,1fr)}
+ #tgLab #stageA .grid{height:clamp(255px,69cqw,425px)}
+ #tgLab .tgBar{gap:5px 9px;font-size:14px}
+ #tgLab .tgBar span::before{width:12px}
+ #tgLab #stageB .grid{height:122px}
+ #tgLab .tgSteps button{font-size:12px;padding-inline:1px;min-height:34px}
+ #tgLab .tgSteps{gap:0}
+ .tgTransport button{padding:5px 9px;font-size:14px}
+ .tgTransport .primary{min-width:94px}
+}
+@media(max-width:760px){#titleBlock .chapterKicker{flex-wrap:wrap;gap:6px}body:has(#tgLab) footer{flex-wrap:wrap}body:has(#tgLab) footer button{font-size:14px;padding:6px 7px}}
+@media(max-width:380px){.tgSlopes{font-size:15px}#tgLab .tgBar{font-size:13px}#tgLab .tgBar span::before{display:none}.tgDrive{padding:7px 9px}.tgTransport{gap:6px}}
+
+
+footer #local.primary{color:#fff;background:#057866}
 </style>
 <style>#catalog .shelf{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--border)}
 #catalog .shelf>*{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;padding:6px 10px;min-height:36px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--light)}
@@ -1008,6 +1082,47 @@ paper(4,'2019 清华附中高三三模文科 · 第14题',1,2,'消去切点参�
 paper(4,'2019 清华附中高三三模文科 · 第20题第2问',8,1,'整数参数筛选','对所有 x≥1，x²+(2−a)x−a ln x>0 恒成立。整数 a 最大是多少？','2|3|1','用左端点排除一部分整数，再验证最大候选值。','令 x=1 得 3−a>0，故 a≤2。取 a=2 时导数 2x−2/x≥0，左端值为 1，故可取。',true)
 paper(1,'云南师大附中 2019—2020 高三适应性考试 · 第1问',9,2,'曲线间最短距离','在 y=eˣ 与 y=ln x 上各选一点，两点间距离的最小值是多少？','√2|1|2','利用两条斜率为 1 的平行切线夹出距离。','由导数可得 eˣ≥x+1、ln x≤x−1。平行线 y=x±1 相距 √2，两切点 (0,1)、(1,0) 的距离恰为 √2。',true)
 
+// Append only: the first ten lesson indices and first 47 answer IDs belong to existing backups.
+const distanceIndex=labs.length
+chapters.push('切线专题')
+labs.push([chapters.length-1,'曲线上哪一点离直线最近？','P(x,f(x))　·　PH ⊥ ℓ',['横坐标 x',-2.5,2.5,-1,0.01],
+ 'd = ｜f(x)−mx−b｜ / √(1+m²)','ℓ : y=mx+b　　T : y=f′(t)(x−t)+f(t)',
+ 'y=(x²+1)/2，ℓ : y=x−2，dₘᵢₙ = ?','f′(t)=1，t=1','P(1,1)，H(2,0)，PH=√2','d(x)=[(x−1)²+4]/(2√2) ≥ √2'])
+parentLab.push(1)
+const tangentSources=[
+ ['2017 全国Ⅰ卷文科 · 第14题','https://gaokaohub.com/q/item/241319777063564.html'],
+ ['2010 新课标全国卷理科 · 第3题','https://gaokaohub.com/q/item/24826011147680.html'],
+ ['2020 北京卷 · 第19题（1）','https://gaokaohub.com/q/item/34969497695528.html'],
+ ['2008 全国Ⅱ卷理科 · 第14题','https://gaokaohub.com/q/item/41679730686615.html'],
+ ['2011 大纲全国卷理科 · 第8题','https://gaokaohub.com/q/item/152762027808874.html'],
+ ['2012 浙江卷 · 第16题','https://gaokaowiki.com/math/%E7%9C%9F%E9%A2%98/%E6%B5%99%E6%B1%9F/2012/q16/']
+]
+const tangentTasks=[
+ ['切点斜率与截距','曲线 y=x²+4/x 在点 (2,6) 处的切线是哪一条？','y=3x|y=3x+6|y=4x−2','k=f′(2)','f′(x)=2x−4/x²，f′(2)=3。y−6=3(x−2)，即 y=3x。',0],
+ ['商的切线','函数 f(x)=x/(x+3) 的图象在横坐标为 −2 的点处，切线与 y 轴交于哪一点？','(0,4)|(0,−2)|(0,3)','f(−2)=−2','f′(x)=3/(x+3)²，k=3。y+2=3(x+2)，故截距为 4。',1],
+ ['给定斜率找切点','抛物线 y=9−x² 上的切线斜率为 4，切点坐标是多少？','(−2,5)|(2,5)|(−2,13)','−2x=4','x=−2，y=9−(−2)²=5。',2],
+ ['垂直关系与参数','曲线 y=e^(ax) 在 (0,1) 处的切线与直线 2x+y+3=0 垂直，a 等于多少？','1/2|−2|2','k₁k₂=−1','y′(0)=a，直线斜率为 −2。−2a=−1，故 a=1/2。',3],
+ ['垂直距离','点 P(2,5) 到直线 ℓ：2x−y−4=0 的距离是多少？','√5|5|1/√5','d=｜Ax₀+By₀+C｜/√(A²+B²)','d=｜4−5−4｜/√5=√5。'],
+ ['与负斜率直线最近','抛物线 y=x²+3 上的点到直线 y=−2x+1 的距离最小时，点的横坐标是多少？','−1|1|−2','2x=−2','d=[(x+1)²+1]/√5，x=−1 时最小。'],
+ ['切线围成面积','曲线 y=e^(−x)+2 在 (0,3) 处的切线，与 y=x 及 x 轴围成的三角形面积是多少？','9/4|9/2|3/2','T：y=−x+3','T 与 x 轴交于 (3,0)，与 y=x 交于 (3/2,3/2)。S=3×(3/2)÷2=9/4。',4],
+ ['外点反求切线','从 (0,1) 向曲线 y=1/x（x>0）作切线，求切线斜率。','−1/4|−1|−4','T：y=−x/t²+2/t','2/t=1，得 t=2。k=−1/t²=−1/4。'],
+ ['二次曲线最短距离','曲线 y=2x²+3 到直线 4x−y−1=0 的最短距离为多少？','2/√17|2|1/√17','2x²+3−(4x−1)=2(x−1)²+2','d=[2(x−1)²+2]/√17≥2/√17，等号在 x=1 时成立。'],
+ ['先查交点','曲线 y=x² 与直线 y=4x−3 之间的最短距离为多少？','0|1/√17|1','x²=4x−3','(x−1)(x−3)=0，两图象在 x=1、3 处相交，dₘᵢₙ=0。'],
+ ['有限区间的端点','仅取 y=x²+1 上满足 −2≤x≤0 的部分。它到直线 y=2x−1 的最短距离为多少？','2/√5|1/√5|0','d=[(x−1)²+1]/√5','1∉[−2,0]。区间上 d 递减，故 dₘᵢₙ=d(0)=2/√5。'],
+ ['最近点与垂足','P 在曲线 y=x² 上，H 是 P 在直线 y=2x−6 上的垂足。PH 最短时，H 在哪里？','(3,0)|(1,1)|(1,−4)','x²−2x+6=(x−1)²+5','最近点 P=(1,1)。由 y−1=−(x−1)/2 与 y=2x−6 联立，得 H=(3,0)。'],
+ ['两条曲线等距','抛物线 y=x²+a 与圆 x²+(y+6)²=2 到直线 y=x 的最短距离相等，求 a。','17/4|−15/4|9/4','圆到直线的距离为 6/√2−√2。','圆到直线的距离为 2√2>0，抛物线与直线无交点。由 (x−1/2)²+a−1/4>0 得 (a−1/4)/√2=2√2，故 a=17/4。',5],
+ ['指数曲线最短距离','曲线 y=eˣ 到直线 y=2x 的最短距离是多少？','(2−2ln 2)/√5|(2−ln 2)/√5|0','g(x)=eˣ−2x','g′(x)=eˣ−2 在 ln 2 处由负变正，gₘᵢₙ=2−2ln 2>0，故 dₘᵢₙ=gₘᵢₙ/√5。'],
+ ['对数曲线在直线下方','设 P 在 y=ln x 上，Q 在 y=x+1 上。线段 PQ 长度的最小值为多少？','√2|2|1/√2','g(x)=x+1−ln x，x>0','g′(x)=1−1/x，g 在 x=1 处取最小值 2。dₘᵢₙ=2/√2=√2。'],
+ ['多个平行切点筛选','在 y=(x²−4)²+2 上，切线平行于 y=−1 的点有几个？其中到这条直线最近的点有几个？','3 个，2 个|3 个，3 个|2 个，2 个','4x(x²−4)=0','切点横坐标为 −2、0、2。对应距离为 3、19、3，故仅两处最近。'],
+ ['公切线的斜率','曲线 y=x² 与 y=1−(x−2)² 有两条公切线。两条公切线斜率的乘积是多少？','2|4|−2','分别写出斜率为 m 时的截距。','两截距分别为 −m²/4、1−2m+m²/4。令其相等，得 m²−4m+2=0，两根之积为 2。'],
+ ['反求直线斜率','直线 y=mx（m>0）与曲线 y=x²+4 的最短距离为 3/√5。求 m。','2|4|3','x²−mx+4=(x−m/2)²+4−m²/4','距离为正，故 0<m<4。此时 dₘᵢₙ=(4−m²/4)/√(1+m²) 随 m 递减。代入 m=2 得 3/√5，解唯一。']
+]
+tangentTasks.forEach(([method,question,opts,hint,solution,ref],i)=>{
+ const q=[distanceIndex,Math.floor(i/6),question,opts.split('|'),0,hint,solution]
+ if(ref!=null)q.push(sources.push(tangentSources[ref])-1)
+ bank.push(q);families.push(method)
+})
+
 const isExam=q=>q[7]!=null
 const paperType=q=>!isExam(q)?1:sources[q[7]][2]?2:0
 // Rotate answer positions deterministically so each question is stable across sessions.
@@ -1227,6 +1342,7 @@ const ruleAtlas=[
  ['u / v','(2 × 2 − 1 × 1) / 2²',x=>x*x/(x+1),.75,'除法','(u′v − uv′) / v²']]
 const polynomial=x=>x*x*x-3*x
 function figure(k,v,W=560,H=320,id='preview',fold=1){
+ if(k===distanceIndex)return TangentLab.preview(v,W,H)
  const ink='var(--ink)',mute='var(--mut)',aqua='var(--green)',blue='var(--blue)',gold='var(--orange)',paper='var(--card)',grid='var(--chartGrid)',axis='var(--axis)'
  const narrow=W<410,small=H<282,n=(x,p=3)=>valueText(x,p),r=x=>+x.toFixed(2)
  let g='',msg='',focus={x:W*.56,y:H*.5},drag=null
@@ -1702,6 +1818,391 @@ function factDisplay(i,original){
  if(i===2)return '(xᵅ)′ = αxᵅ⁻¹　(eˣ)′ = eˣ<br>(ln x)′ = '+fraction('1','x')
  return original
 }
+
+// All geometry uses orthonormal math coordinates. Projection and display use the same model.
+const TangentLab=(()=>{
+ const C='var(--green)',L='var(--blue)',T='var(--orange)',M='var(--mut)',F='var(--ink)',P='var(--graph)',K='var(--card)',G='var(--chartGrid)',V='var(--tgViolet,#7351bd)'
+ const timeMarks=[0,2.6,9,14,17,23],duration=timeMarks.at(-1)
+ const round=(n,p=2)=>Number(n.toFixed(p)),fmt=(n,p=2)=>String(round(n,p)).replace('-','−')
+ const lerp=(x,y,t)=>x+(y-x)*Math.min(1,Math.max(0,t))
+ const ease=t=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2
+ const move=(a,b,t,lo,hi)=>lerp(a,b,ease((t-lo)/(hi-lo)))
+ const eq=(m,b)=>(m===0?'':m===1?'x':m===-1?'−x':fmt(m)+'x')+(b===0?(m?'':'0'):(b>0?(m?' + ':''):(m?' − ':'−'))+fmt(Math.abs(b)))
+ function model(which=0,slope=1){
+  const cross=which===1,edge=which===2,many=which===3
+  const m=many?0:which?1:Math.max(-1,Math.min(1,slope)),b=many?-.5:cross?.5:-2
+  const f=many?x=>(x*x-1)**2+1:x=>(x*x+1)/2
+  const fp=many?x=>4*x*(x*x-1):x=>x
+  const norm=Math.hypot(m,1)
+  const gap=x=>f(x)-m*x-b,dist=x=>Math.abs(gap(x))/norm
+  const projection=x=>[x+m*gap(x)/(1+m*m),f(x)-gap(x)/(1+m*m)]
+  const lo=many?-1.6:edge?-2.4:cross?-1:-2.5,hi=many?1.6:edge?0:2.5
+  const near=cross?[0,2]:edge?[0]:many?[-1,1]:[m]
+  const best=near[0],minimum=dist(best),start=many?-1.45:edge?-1.45:cross?-.75:m>=0?-1:1
+  const curve=many?'y = (x²−1)²+1':'y = (x²+1)/2'+(edge?'，−2.4 ≤ x ≤ 0':'')
+  const line='ℓ : y = '+eq(m,b)
+  const solution=cross?'dₘᵢₙ = 0':edge?'dₘᵢₙ = 5√2/4':many?'dₘᵢₙ = 3/2':Math.abs(m)===1?'dₘᵢₙ = √2':m===0?'dₘᵢₙ = 5/2':'dₘᵢₙ ≈ '+fmt(minimum,3)
+  const steps=['作垂线','比较距离',cross?'两处相交':'平移直线',cross?'距离为零':edge?'到达端点':many?'两处相切':'刚好相切','验证']
+  return {which,cross,edge,many,m,b,f,fp,norm,gap,dist,projection,lo,hi,near,best,minimum,start,curve,line,solution,steps}
+ }
+ function frame(o,t,x){
+  const {best,start,m,cross,edge,many}=o
+  const free=t==null
+  const stage=free?-1:timeMarks.slice(1,-1).filter(mark=>t>=mark).length
+  const other=many?1.48:edge?-.08:cross?2.48:m>=0?2.15:-2.15
+  const final=cross?2:many?1:best
+  const sweep=stage===2&&!cross,proof=stage>=3
+  if(!free){
+   if(stage===0)x=start
+   if(stage===1)x=t<7?move(start,other,t,2.6,7):move(other,best,t,7,9)
+   if(stage===2)x=cross?move(best,1,t,9,10.8):best
+   if(stage===3)x=cross?move(1,0,t,14,15.5):best
+   if(stage===4){
+    const low=cross||many?0:edge?-1.5:best-1.05,high=cross||many?final:edge?-.3:best+1.05
+    x=t<18.8?move(best,low,t,17,18.8):t<21.35?move(low,high,t,18.8,21.35):move(high,final,t,21.35,22.8)
+    if(cross)x=t<19?move(0,1,t,17,19):move(1,2,t,19.8,22.6)
+   }
+  }
+  x=Math.max(o.lo,Math.min(o.hi,x))
+  const slide=sweep?ease((t-9)/4.55):proof||free?1:0
+  const foot=o.projection(x),p=[x,o.f(x)],height=o.dist(x),k=o.fp(x),hit=o.near.some(u=>Math.abs(u-x)<.0005)
+  const drawn=stage===0?ease((t-.35)/1.45):1
+  const tangent=free||stage===1||proof||cross&&stage===2
+  return {o,t,x,stage,foot,p,k,height,hit,sweep,proof,slide,drawn,free,tangent}
+ }
+ function pen(W,H){
+  const q=z=>round(z,2),base=Math.max(11,Math.min(17,W/38,H/20))
+  let svg=''
+  const path=(points,color,w=2,dash='',fill='none',opacity=1)=>{
+   svg+='<path d="M'+points.map(([x,y])=>q(x)+' '+q(y)).join('L')+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" fill="'+fill+'" opacity="'+opacity+'"/>'
+  }
+  const segment=(p,r,...args)=>path([p,r],...args)
+  const curve=(fn,lo,hi,n,...args)=>path(Array.from({length:n+1},(_,j)=>fn(lo+j*(hi-lo)/n)),...args)
+  const label=([x,y],word,color=F,sz=base,anchor='middle',weight=640)=>{
+   svg+='<text x="'+q(x)+'" y="'+q(y)+'" font-size="'+sz+'" font-weight="'+weight+'" fill="'+color+'" dominant-baseline="central" text-anchor="'+anchor+'" stroke="'+P+'" stroke-width="3.8" stroke-linejoin="round" paint-order="stroke">'+word+'</text>'
+  }
+  const circle=([x,y],r,fill,stroke='none',w=0,opacity=1)=>{
+   svg+='<circle cx="'+q(x)+'" cy="'+q(y)+'" r="'+q(r)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+  }
+  const point=(p,col,r=5)=>circle(p,r,col,K,1.8)
+  const arrow=(p,q,color,w=1.7,sz=6)=>{
+   const theta=Math.atan2(q[1]-p[1],q[0]-p[0])
+   const wing=u=>[q[0]-sz*Math.cos(theta+u),q[1]-sz*Math.sin(theta+u)]
+   segment(p,q,color,w);path([wing(-.52),q,wing(.52)],color,w)
+  }
+  const group=(id,paint)=>{svg+='<g data-part="'+id+'">';paint();svg+='</g>'}
+  return {path,segment,curve,label,circle,point,arrow,group,get:()=>svg,size:base}
+ }
+ function plane(o,W,H){
+  const {edge,many,cross}=o
+  const box=many?[-2.4,2.4,-1.2,4.1]:edge?[-3.18,2.25,-2.92,4.06]:cross?[-2.8,3.35,-1.45,4.3]:[-4.5,4.5,-2.88,4.25]
+  const [xL,xR,yB,yT]=box
+  const scale=Math.min((W-26)/(xR-xL),(H-22)/(yT-yB)),ox=(W-scale*(xR+xL))/2,oy=(H+scale*(yB+yT))/2
+  return {scale,ox,oy,pt:(x,y)=>[ox+x*scale,oy-y*scale],from:x=>(x-ox)/scale}
+ }
+ function draw(st,W,H){
+  const {o,x,t,p,k,foot,stage,height,slide,drawn,tangent,sweep,proof,hit,free}=st
+  const {m,b,f,near,best,cross,edge,many,norm}=o
+  const {scale,ox,oy,pt,from}=plane(o,W,H)
+  const {path,segment,curve,label,circle,point,arrow,group,get,size}=pen(W,H)
+  const left=from(-4),right=from(W+4),top=oy/scale,bottom=(oy-H)/scale
+  const line=(slope,int,...args)=>segment(pt(left,slope*left+int),pt(right,slope*right+int),...args)
+  const on=(u,v)=>pt(u,m*u+v)
+  const P0=pt(...p),H0=pt(...foot),N=pt(best,f(best)),Hn=pt(...o.projection(best))
+  const radius=Math.min(3.45,many?Math.sqrt(1+Math.sqrt(Math.max(0,top))):Math.sqrt(2*Math.max(0,top)))
+  const step=scale<34?2:1
+  for(let u=Math.ceil(left/step)*step;u<right;u+=step)segment(pt(u,bottom),pt(u,top),G,.95)
+  for(let u=Math.ceil(bottom/step)*step;u<top;u+=step)segment(pt(left,u),pt(right,u),G,.95)
+  const shift=slide*o.gap(best),limit=b+shift
+  if(!cross&&(sweep||proof||free&&hit)){
+   group('strip',()=>{
+    path([on(left,b),on(right,b),on(right,limit),on(left,limit),on(left,b)],'none',0,'',L,.092)
+    if(shift>0){
+     for(const x of [best-1.6/norm,best+1.6/norm]){
+      const h=pt(x+m*shift/(1+m*m),m*x+limit-shift/(1+m*m))
+      const target=on(x,limit)
+      if(sweep&&Math.hypot(h[0]-target[0],h[1]-target[1])>11)arrow(h,target,L,1.6,6)
+     }
+     line(m,limit,T,sweep?3:2,sweep?'9 4':'6 5')
+    }
+   })
+  }
+  if(edge){
+   segment(pt(o.lo,bottom),pt(o.lo,top),G,1.6,'4 5')
+   path([pt(o.lo,bottom),pt(o.lo,top),pt(0,top),pt(0,bottom)],'none',0,'',C,.05)
+  }
+  arrow([3,oy],[W-9,oy],'var(--axis)',1.35)
+  arrow([ox,H-4],[ox,8],'var(--axis)',1.35)
+  const small=size*.82
+  label([W-17,oy+16],'x',M,size)
+  label([ox-14,13],'y',M,size)
+  for(let u=Math.ceil(left/step)*step;u<right;u+=step)if(u&&pt(u,0)[0]>14&&pt(u,0)[0]<W-38)label([pt(u,0)[0],oy+15],fmt(u),M,small)
+  for(let u=Math.ceil(bottom/step)*step;u<top;u+=step)if(u&&pt(0,u)[1]>31&&pt(0,u)[1]<H-12)label([ox-10,pt(0,u)[1]],fmt(u),M,small,'end')
+  label([ox-12,oy+14],'O',M,small)
+  group('line',()=>{
+   line(m,b,L,3.1)
+   const tx=Math.min(right-.43,Math.max(left+.43,(m<0?-1:1)*Math.min((top-b-.5)/(Math.abs(m)||1),4.55)))
+   label([pt(tx,0)[0],pt(tx,m*tx+b)[1]+(many?14:-16)],'ℓ',L,size*1.25)
+  })
+  group('curve',()=>{
+   curve(u=>pt(u,f(u)),edge?o.lo:-radius,edge?o.hi:radius,165,C,3.3)
+   if(edge){point(pt(o.lo,f(o.lo)),C);point(pt(o.hi,f(o.hi)),C)}
+  })
+  const middle=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)]
+  const tangentAt=(x,col,w,dash='')=>line(o.fp(x),f(x)-x*o.fp(x),col,w,dash)
+  const rightAngle=(where,h,s=1)=>{
+   const side=Math.min(11,h/3,scale*.25)
+   if(side<3)return
+   const dx=side/norm,dy=side*m/norm
+   path([[where[0]+dx,where[1]-dy],[where[0]+dx-s*dy,where[1]-dy-s*dx],[where[0]-s*dy,where[1]-s*dx]],V,1.7)
+  }
+  if(stage===4||proof&&many||stage===2&&cross||free&&(many||cross)&&hit){
+   for(const a of near){
+    const np=pt(a,f(a)),nh=pt(...o.projection(a))
+    if(!cross)segment(nh,np,L,2,'4 5')
+    circle(np,9,'none',C,2,.75);point(np,C,4)
+   }
+  }
+  if(stage===4&&!many&&!cross){
+   for(const v of (edge?[-1.5,-.75]:[best-1.05,best+1.05])){
+    const np=pt(v,f(v)),nh=pt(...o.projection(v))
+    segment(np,nh,M,1.6,'4 5');point(np,M,3.7);point(nh,M,3.7)
+   }
+  }
+  if(tangent)group('slope',()=>tangentAt(x,T,hit||Math.abs(m-k)<.001?3:2.4,hit?'':'8 5'))
+  let dot=P0
+  group('distance',()=>{
+   if(sweep){
+    dot=middle(Hn,N,slide)
+    segment(Hn,dot,V,3.7);point(Hn,L);rightAngle(Hn,slide*o.minimum*scale)
+    if(slide>.03)point(dot,T,5)
+   }else if(height>.0005){
+    segment(P0,middle(P0,H0,drawn),V,3.7)
+    if(drawn>.97){rightAngle(H0,height*scale,Math.sign(o.gap(x)));point(H0,L)
+     if(height*scale>27){
+      const atRight=H0[0]>W-27
+      label([H0[0]+(atRight?-13:13),H0[1]+(H0[1]<H-24?15:-15)],'H',L,size)
+     }}
+   }
+   if(!sweep||slide>.96){
+    const center=dot,halo=hit&&(proof||free)
+    circle(center,halo?15:12,halo?C:T,'none',0,.15)
+    if(halo)circle(center,10,'none',C,1.45,.72)
+    point(center,halo?C:T,6.6)
+    const title=height<.001?'P = H':halo?'P₀':'P',dx=height<.001?30:18
+    label([Math.max(dx,Math.min(W-dx,center[0]+(x<0?-dx:dx))),center[1]<32?center[1]+21:center[1]-18],title,halo?C:T,size*1.08)
+   }
+  })
+  return [get(),dot,from]
+ }
+ function chart(st,W,H){
+  const {o,x,sweep,proof,stage,hit}=st
+  const {lo,hi,dist,minimum,near}=o
+  const {path,segment,label,circle,point,get}=pen(W,H)
+  const pad=23,r=W-17,y0=H-22
+  const max=1.08*Math.max(dist(lo),dist(hi),dist(0),minimum+.4)
+  const X=u=>pad+(r-pad)*(u-lo)/(hi-lo),Y=y=>y0-(y0-14)*y/max
+  const pos=u=>[X(u),Y(dist(u))]
+  for(let j=0;j<=4;j++){const y=Y(max*j/4);segment([pad,y],[r,y],G,1.2)}
+  segment([pad,y0],[r,y0],'var(--axis)',1.3)
+  segment([X(0),10],[X(0),y0],'var(--axis)',1.2)
+  label([pad-7,10],'d',M,13)
+  for(let n=Math.ceil(lo);n<=hi;n++)if(W>215||n%2===0)label([X(n),H-10],fmt(n),M,11)
+  label([W-8,y0-8],'x',M,13)
+  const points=Array.from({length:121},(_,n)=>lo+(hi-lo)*n/120).concat(near).sort((a,b)=>a-b).map(pos)
+  path([[pad,y0],...points,[r,y0]],'none',0,'',V,.065)
+  path(points,V,2.4)
+  if(proof||sweep||hit||stage===2&&o.cross){
+   const y=Y(sweep?minimum*st.slide:minimum)
+   segment([pad,y],[r,y],C,1.7,'4 4')
+   if(!sweep||st.slide>.995)near.forEach(n=>{circle(pos(n),8,'none',C,1.5);point(pos(n),C,3.8)})
+  }
+  if(!sweep){
+   segment([X(x),y0],pos(x),T,1.7,'3 3')
+   point(pos(x),hit?C:T,5.4)
+  }
+  return [get(),p=>lo+(p-pad)/(r-pad)*(hi-lo)]
+ }
+ function preview(v,W,H){
+  const st=frame(model(),null,v),[svg,pt,from]=draw(st,W,H)
+  return [svg,'x = '+fmt(v)+' · PH = '+fmt(st.height,3),pt,from]
+ }
+ function mount(){
+  const s=states[distanceIndex]
+  let mode=[101,102,103].includes(s.a)?s.a-100:0
+  let slope=mode?1:Math.max(-1,Math.min(1,s.a/50)),o=model(mode,slope)
+  let t=null,x=Math.min(o.hi,Math.max(o.lo,s.v)),running=false,raf=0,lastFrame=0,previous=0,dead=false
+  const buttons=['相离','相交','限区间','多处平行']
+  const entry=()=>'<div class="tgSwitch" role="group" aria-label="切换情形">'+buttons.map((v,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===mode)+'">'+v+'</button>').join('')+'</div>'
+  html('#titleBlock','<div class="chapterKicker"><span>切线专题</span><i></i>导数的几何意义</div><h1>'+labs[distanceIndex][1]+'</h1>')
+  html('article',`<div id="tgLab">
+   <div class="tgLayout">
+    <div class="panel" id="stageA">
+     <div class="tgBar"><span id="tgCurve"></span><span id="tgLine"></span><span id="tgTang">切线 T</span></div>
+     <div class="grid"><svg id="tgScene" class="scene" role="img" aria-label="拖动曲线上的点 P"></svg></div>
+     <div class="tgDrive">
+      <div class="tgSteps" id="tgSteps"></div>
+      <div class="tgTransport"><button id="play" class="primary"></button><input type="range" id="tgSeek" min="0" max="23" step=".01" value="0" aria-label="动画进度"><button id="reset" class="soft" aria-label="重置本次实验">${icon('reset',17)}重置</button></div>
+     </div>
+    </div>
+    <div class="panel" id="tgMetrics">
+     ${entry()}
+     <div class="tgValues formulaCard">
+      <div><small id="tgDLabel">垂直距离 PH</small><strong id="tgD"></strong></div>
+      <div class="tgSlopes">
+       <span id="tgK1"></span><b id="tgRel"></b><span id="tgK2"></span>
+      </div>
+     </div>
+     <div id="stageB"><div class="grid"><svg id="tgPlot" class="scene" role="img" aria-label="距离随横坐标变化的曲线"></svg></div></div>
+     <div class="tgFormula" id="tgFormula"></div>
+     <div class="tgAdjust">
+      <label for="slider"><span>动点 x</span><input type="range" id="slider" step=".01"><b id="val"></b></label>
+      <label for="tgSlope" id="tgSlopeRow"><span>斜率 m</span><input type="range" min="-1" max="1" value="1" step=".1" id="tgSlope"><b id="tgM"></b></label>
+     </div>
+     <div class="tgTools"><button id="tgParallel" class="soft">找平行切线</button><button id="tgNear" class="soft">定位最近点</button></div>
+    </div>
+   </div>
+  </div>`)
+  html('footer','<button id="prev">'+icon('left',17)+'上一节</button><button id="tgBack">割线与切线</button><button id="local" class="primary">'+icon('edit',17)+'切线专项练习</button><button id="next">整章练习'+icon('right',16)+'</button>')
+  const scene=el('tgScene'),plot=el('tgPlot'),play=el('play'),seek=el('tgSeek'),slider=el('slider'),slopeInput=el('tgSlope')
+  let pointMap,chartMap,phaseKey=''
+  const show=(id,v)=>{const node=el(id);if(node.textContent!==String(v))node.textContent=v}
+  function controlLabel(){
+   play.innerHTML=icon(running?'pause':'play',17)+(running?'暂停':t==null||t===0?'完整演示':t>=duration?'重新演示':'继续')
+  }
+  function sync(){
+   o=model(mode,slope)
+   s.a=mode?100+mode:Math.round(slope*50)
+   slider.min=o.lo;slider.max=o.hi;slopeInput.value=slope
+   el('tgSlopeRow').hidden=mode!==0
+   show('tgM',fmt(slope))
+   show('tgLine',o.line);show('tgCurve',o.curve)
+   for(const btn of document.querySelectorAll('#tgLab [data-case]'))btn.setAttribute('aria-pressed',String(mode===+btn.dataset.case))
+   show('tgNear',o.near.length===2?'切换最近点':'定位最近点')
+   show('tgParallel',o.many?'切换平行切点':o.edge?'平行点在区间外':'找平行切线')
+   el('tgParallel').disabled=o.edge
+   el('tgSteps').innerHTML=o.steps.map((txt,j)=>'<button data-moment="'+j+'"><span>'+(j+1)+'</span>'+txt+'</button>').join('')
+   phaseKey=''
+  }
+  function print(node,fn){
+   const w=node.parentNode.clientWidth,h=node.parentNode.clientHeight
+   if(!w||!h)return
+   const [graph,map]=fn(w,h)
+   node.setAttribute('viewBox','0 0 '+w+' '+h)
+   node.innerHTML=graph
+   return map
+  }
+  function redraw(){
+   if(dead)return
+   const fr=frame(o,t,x)
+   x=fr.x;s.v=round(x,4)
+   pointMap=print(scene,(W,H)=>{const [g,,from]=draw(fr,W,H);return [g,from]})
+   chartMap=print(plot,(W,H)=>chart(fr,W,H))
+   const {m,minimum}=o,{stage,height,hit,sweep,tangent}=fr
+   seek.value=t??0
+   slider.value=x
+   const reached=hit&&(!sweep||fr.slide===1)
+   const match=Math.abs(fr.k-m)<.00005
+   const d=sweep?minimum*fr.slide:height
+   const progress=100*(t??0)/duration
+   seek.style.setProperty('--pct',progress+'%')
+   if(phaseKey!==String(stage)){
+    phaseKey=String(stage)
+    for(const btn of el('tgSteps').children){
+     btn.setAttribute('aria-pressed',String(stage===+btn.dataset.moment))
+     btn.classList.toggle('past',stage>+btn.dataset.moment)
+    }
+   }
+   show('tgDLabel',sweep?'平移距离':reached?'最短距离 PH':'垂直距离 PH')
+   show('tgD',fmt(d,3));el('tgD').classList.toggle('reached',reached)
+   show('val',sweep?'—':fmt(x))
+   show('tgK1',tangent?'k切 = '+fmt(fr.k,3):sweep?'k移 = '+fmt(m):'P ('+fmt(x)+', '+fmt(fr.p[1])+')')
+   show('tgK2','kℓ = '+fmt(m))
+   show('tgRel',sweep?'∥':tangent?(match?'=':fr.k<m?'＜':'＞'):'')
+   el('tgRel').classList.toggle('eq',sweep||match)
+   el('tgTang').style.visibility=tangent||sweep?'visible':'hidden'
+   show('tgTang',sweep?'ℓ′ ∥ ℓ':match&&tangent?'T ∥ ℓ':'切线 T')
+   const message=fr.proof||reached?o.solution+(reached?'　✓':''):sweep?'ℓ′ ∥ ℓ':'d(x) = '+fraction('｜f(x) − ('+eq(m,o.b)+')｜','√(1 + m²)')
+   const formula=el('tgFormula')
+   if(formula.dataset.math!==message){formula.dataset.math=message;formula.innerHTML=message}
+   formula.classList.toggle('hit',reached)
+   scene.setAttribute('aria-label',o.curve+'，'+o.line+'，'+(sweep?'平移距离 '+fmt(d,3):'x = '+fmt(x)+'，PH = '+fmt(d,3)))
+   slider.disabled=sweep
+  }
+  const watcher=new ResizeObserver(()=>redraw())
+  watcher.observe(scene.parentNode);watcher.observe(plot.parentNode)
+  function halt(){
+   if(dead)return
+   if(running){running=false;cancelAnimationFrame(raf);controlLabel();queueSave()}
+  }
+  function update(time){
+   if(!running||dead)return
+   if(!previous)previous=time
+   t=Math.min(duration,t+Math.max(0,Math.min(100,time-previous))/1000)
+   previous=time
+   if(t>=duration||time-lastFrame>=30){redraw();lastFrame=time}
+   if(t>=duration)halt();else raf=requestAnimationFrame(update)
+  }
+  function begin(){
+   if(running){halt();return}
+   chooseMark('move')
+   if(t==null||t>=duration)t=0
+   running=true;previous=lastFrame=0;redraw();controlLabel();raf=requestAnimationFrame(update)
+  }
+  function goTo(at){
+   halt();t=Math.max(0,Math.min(duration,at));redraw();controlLabel();queueSave()
+  }
+  function movePoint(v,snap=false){
+   halt();t=null
+   x=Math.min(o.hi,Math.max(o.lo,round(v)))
+   if(snap){const targets=o.near.concat(o.many?[0]:o.edge?[]:[o.m])
+    x=targets.find(u=>Math.abs(x-u)<.055)??x}
+   redraw();controlLabel();queueSave()
+  }
+  function reset(which=mode){
+   halt();mode=which;t=null
+   if(!mode)slope=1
+   sync();x=o.start;redraw();controlLabel();queueSave()
+  }
+  function linkDrag(node,map){
+   let id=-1
+   const track=e=>{
+    if(id!==e.pointerId)return
+    const px=e.clientX-node.getBoundingClientRect().left
+    const fn=map();if(!fn)return
+    e.preventDefault();movePoint(fn(px),true)
+   }
+   node.onpointerdown=e=>{if(e.button||id!==-1)return;node.setPointerCapture(e.pointerId);id=e.pointerId;track(e)}
+   node.onpointermove=track;node.onpointerup=track;node.onlostpointercapture=()=>{id=-1}
+  }
+  linkDrag(scene,()=>pointMap);linkDrag(plot,()=>chartMap)
+  slider.oninput=()=>movePoint(+slider.value)
+  slopeInput.oninput=()=>{
+   halt();t=null;slope=+slopeInput.value;sync();redraw();controlLabel();queueSave()
+  }
+  seek.oninput=()=>goTo(+seek.value)
+  play.onclick=begin;el('reset').onclick=()=>reset()
+  el('tgSteps').onclick=e=>{
+   const step=e.target.closest('[data-moment]');if(!step)return
+   goTo([2.28,5.2,12.1,16,23][+step.dataset.moment])
+  }
+  for(const btn of document.querySelectorAll('#tgLab [data-case]'))btn.onclick=()=>reset(+btn.dataset.case)
+  const cycle=arr=>arr[(arr.findIndex(u=>Math.abs(u-x)<.001)+1)%arr.length]
+  el('tgNear').onclick=()=>movePoint(cycle(o.near))
+  el('tgParallel').onclick=()=>movePoint(cycle(o.many?[-1,0,1]:[o.m]))
+  bind('local',()=>{examOnly=false;start(labs[k][0])})
+  bind('next',()=>{examOnly=false;start(-1)})
+  bind('prev',()=>jump(k-1))
+  bind('tgBack',()=>jump(1))
+  const visibility=()=>{if(document.hidden)halt()}
+  document.addEventListener('visibilitychange',visibility)
+  displays.push({halt,resize:redraw,closeLens(){},destroy(){
+   halt();dead=true;watcher.disconnect();document.removeEventListener('visibilitychange',visibility);cancelAnimationFrame(raf)
+  }})
+  sync();redraw();controlLabel()
+ }
+ return {model,frame,draw,preview,mount}
+})()
 </script>
 <script>document.body.dataset.course=lessonMode.id
 function stageHTML(i,side,init){
@@ -1946,7 +2447,7 @@ function render(){
  scrollTo(0,0);dockTools()
  if(typeof trackLesson==='function')trackLesson()
 }
-function lesson(){
+function lesson(){if(k===distanceIndex)return TangentLab.mount()
  const [ch,title,question,range,fact,explain,problem,hint,solution,trap]=labs[k].map(x=>typeof x==="string"?mathText(x):x),s=states[k]
  const page=k,bindSteps=!!lessonMode.bindSteps?.(k),lastStep=derivation(k,s.v).length-1
  if(!sessionViews.has(k))sessionViews.set(k,{b:{v:alternative[k]===s.v?range[3]:alternative[k]},step:-1})
@@ -1954,7 +2455,7 @@ function lesson(){
  const details=(t,body,j,glyph)=>'<details '+(s.open[j]?'open':'')+'><summary>'+(glyph?'<span class="subjectIcon">'+icon(glyph,20)+'</span>':'')+t+icon('down',17)+'</summary>'+body+'</details>'
  const prose=t=>'<p class="explanation">'+t+'</p>'
  const example='<h2>'+problem+'</h2>'+details('第一步 · 从哪里入手？',prose(hint),2)+details('第二步 · 完整推理',prose(solution),3)+details('辨析与拓展',prose(trap),4)
- html('#titleBlock','<div class="chapterKicker"><span>第 '+num(ch)+' 单元</span><i></i>'+chapters[ch]+'</div><h1>'+title+'</h1>')
+ html('#titleBlock','<div class="chapterKicker"><span>第 '+num(ch)+' 单元</span><i></i>'+chapters[ch]+'<button type="button" id="tangentLink" onclick="jump(distanceIndex)">切线专题 ↗</button></div><h1>'+title+'</h1>')
  html('article','<div class="split">'+
   '<div class="panel experiment" id="stageA">'+stageHTML(k,'a',s.v)+'</div>'+
   '<div class="panel study" id="study">'+
@@ -2160,7 +2661,7 @@ function answer(i){
  answers[current]={choice:i,help:!!active,good:!active&&i===bank[current][4]};history.push(current);render()
 }
 bind('learn',()=>jump(k))
-bind('practice',()=>{if(current<0)start(-1);else{quiz=true;render()}})
+bind('practice',()=>{if(k===distanceIndex&&!quiz&&(current<0||scope!==labs[k][0])){examOnly=false;start(labs[k][0])}else if(current<0)start(-1);else{quiz=true;render()}})
 render()
 </script>
 <script>
@@ -2249,7 +2750,7 @@ function decodeArchive(raw){
    return {zone:l.zone,mode:l.mode,points:pts}
   })
  }
- function session(t){
+ function session(t){if(Array.isArray(t.states)&&t.states.length===distanceIndex)t.states.push({v:labs[distanceIndex][3][3],a:50,open:[]})
   check(idx(t.k,labs)&&t.answers&&Array.isArray(t.states)&&t.states.length===labs.length)
   check(t.current===-1||idx(t.current,bank))
   check(t.scope===-1||idx(t.scope,chapters))
@@ -2502,6 +3003,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent
 
 
 desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
+
+function openTangentRoute(){if(location.hash==='#tangent-practice'){k=distanceIndex;start(labs[k][0])}else if(location.hash==='#tangent'||location.hash==='#tangent-play'){jump(distanceIndex);if(location.hash==='#tangent-play'&&!reduceMotion())el('play').click()}}
+window.addEventListener('hashchange',openTangentRoute);openTangentRoute()
 </script>
 <!--publicStudio--><style>
 #od{position:fixed;inset:0;margin:auto;width:min(1440px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:20px;background:#f3f7f6;color:#183936;font:15px/1.5 "Microsoft YaHei",sans-serif;box-shadow:0 22px 80px #09292545;color-scheme:light;overflow:hidden}
