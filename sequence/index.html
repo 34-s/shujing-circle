@@ -639,7 +639,23 @@ body[data-course=sequence] .doubled{transform-box:fill-box;transform-origin:cent
 }
 
 </style>
-</head><body>
+<style>#catalog .shelf{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--border)}
+#catalog .shelf>*{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;padding:6px 10px;min-height:36px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--light)}
+#catalog .shelf a:hover,#catalog .shelf a:focus-visible,#catalog .shelf [aria-current]{color:var(--green);background:var(--pale);border-color:var(--green)}
+
+#catalog .shelf{display:grid;grid-template-columns:repeat(5,1fr)}
+#catalog .shelf>*{display:flex;flex-direction:column;gap:2px;font-size:14px;text-align:center;line-height:1.3;min-height:54px;padding:5px 2px}
+#catalog .shelf small{color:inherit;font-size:12px;opacity:.8}
+@media(max-width:490px){#catalog .shelf{grid-template-columns:repeat(3,1fr)}#catalog .shelf>*{min-height:46px;font-size:13px}}
+@media(max-width:465px){
+ body header{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:2px}
+ body header .identity,body header .utilities{justify-content:space-between;width:100%;gap:4px}
+ body header nav{grid-column:1;grid-row:2}
+ body header .utilities{grid-row:3}
+ body header .utilities button{min-height:34px}
+ body header #teacher{max-width:9em}
+}
+</style></head><body>
 <header>
  <div class="identity">
   <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
@@ -649,7 +665,7 @@ body[data-course=sequence] .doubled{transform-box:fill-box;transform-origin:cent
    <circle cx="22" cy="22" r="4.2" stroke="#05786b" stroke-width="1.4" fill="#ffbd53"/>
   </svg>数境</strong>
   <span id="crumb">高二数学 <b>/</b> 等比数列</span>
-  <button id="menu" data-symbol="menu">目录</button>
+  <button id="menu" data-symbol="menu" title="切换课程与知识点" aria-label="课程目录与切换课程">课程</button>
  </div>
  <nav aria-label="课堂"><button id="learn" data-symbol="book">知识学习</button><button id="practice" data-symbol="edit">课堂练习</button></nav>
  <div class="utilities">
@@ -691,7 +707,7 @@ body[data-course=sequence] .doubled{transform-box:fill-box;transform-origin:cent
  </aside>
 </main>
 <footer></footer>
-<dialog id="catalog" aria-label="等比数列目录"><div class="row"><b>等比数列 · 课程目录</b><button class="iconBtn" aria-label="关闭目录" data-symbol="x" onclick="this.closest('dialog').close()"></button></div><section></section></dialog>
+<dialog id="catalog" aria-label="等比数列目录"><div class="row"><b>等比数列 · 课程目录</b><button class="iconBtn" aria-label="关闭目录" data-symbol="x" onclick="this.closest('dialog').close()"></button></div><div class="shelf" role="navigation" aria-label="切换课程"><a href="../"><small>初三</small>圆</a><a href="../final9/"><small>初三</small>九上期末</a><a href="../trig/"><small>高一</small>三角函数</a><span aria-current="page"><small>高二</small>等比数列</span><a href="../derivative/"><small>高二</small>导数</a></div><section></section></dialog>
 <dialog id="desk" aria-label="教师工作台"></dialog>
 <script>const $=selector=>document.querySelector(selector),el=id=>document.getElementById(id)
 const bind=(id,fn)=>el(id).onclick=fn
@@ -1743,6 +1759,7 @@ function stageHTML(i,side,init){
  const [name,min,max,val,step=1]=labs[i][3]
  const key=id=>secondary?id+'B':id
  const stepper=lessonMode.nudge?.(i)
+ const presets=lessonMode.presets?.(i)
  const nudge=(d,txt)=>stepper?'<button class="nudge" data-nudge="'+d+'" title="'+txt+'" aria-label="'+txt+'">'+icon(d<0?'left':'right',17)+'</button>':''
  const tool=(id,glyph,title,cls='')=>'<button class="compact '+cls+'" id="'+key(id)+'" title="'+title+'" aria-label="'+title+'">'+icon(glyph,17)+'<span>'+title+'</span></button>'
  return '<div class="figureHead"><div class="figTitle">'+icon(lessonMode.icon||'graph',21)+'<b>'+demoNames[i]+'</b><span class="sideLetter">'+side.toUpperCase()+'</span></div><div class="figTools">'+
@@ -1752,6 +1769,7 @@ function stageHTML(i,side,init){
  '<div class="param'+(choices?' gallery':'')+'"><label for="'+key('slider')+'">'+controlNames[i]+'</label>'+nudge(-1,'上一步')+'<input type="range" id="'+key('slider')+'" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+init+'">'+
  (choices?'<div class="choices">'+choices.map((a,j)=>'<button data-index="'+(j+1)+'">'+a[4]+'</button>').join('')+'</div>':'')+
  nudge(1,'下一步')+'<b id="'+key('val')+'"></b></div>'+
+ (presets?'<div class="snapValues" role="group" aria-label="关键位置">'+presets.map(v=>'<button type="button" data-snap="'+v+'">'+lessonMode.param(i,v)+'</button>').join('')+'</div>':'')+
  '<div class="transport"><button id="'+key('play')+'" class="primary"></button>'+tool('reset','reset','重置')+tool('replay','replay','回放')+'<output></output></div></div>'
 }
 function makeStage(root,i,state,side,onUpdate){
@@ -1759,6 +1777,7 @@ function makeStage(root,i,state,side,onUpdate){
  const secondary=side==='b',choices=choiceSet(i),discrete=!!choices
  const find=s=>root.querySelector(s),get=id=>el(secondary?id+'B':id)
  const main=find('.scene'),grid=find('.grid'),range=get('slider'),lens=find('.magnifier'),play=get('play'),replay=get('replay')
+ const presets=root.querySelectorAll('[data-snap]')
  let W=0,H=0,active=null,frame=0,foldFrame=0,fold=1,playing='',lastDraw=0,dead=false
  let focus,map,lensPos=null,track=[],recording=null,recordAt=0
  const lensBtn=get('lens')
@@ -1821,6 +1840,7 @@ function makeStage(root,i,state,side,onUpdate){
   if(!lens.hidden)glass(true)
   range.value=v;range.style.setProperty('--fill',((v-min)/(max-min)*100)+'%')
   get('val').textContent=discrete?choices[v-1][4]:lessonMode.param(i,v)
+  for(const b of presets)b.setAttribute('aria-pressed',String(+b.dataset.snap===v))
   for(const b of root.querySelectorAll('[data-nudge]'))b.disabled=+b.dataset.nudge<0?v===min:v===max
   if(choices)for(const c of root.querySelectorAll('[data-index]')){
    const sel=+c.dataset.index===v;c.classList.toggle('on',sel);c.setAttribute('aria-pressed',sel)
@@ -1916,6 +1936,7 @@ function makeStage(root,i,state,side,onUpdate){
  }
  range.onpointerdown=()=>{halt();startRecord()}
  range.oninput=()=>{if(!recording){halt();startRecord()}set(+range.value)}
+ for(const b of presets)b.onclick=()=>{halt();startRecord();set(+b.dataset.snap);finishRecord()}
  range.onchange=range.onpointercancel=range.onlostpointercapture=()=>{if(recording&&!playing)finishRecord()}
  for(const b of root.querySelectorAll('[data-nudge]'))b.onclick=()=>{halt();startRecord();set(state.v+step*Number(b.dataset.nudge));finishRecord()}
  for(const b of root.querySelectorAll('button[data-index]'))b.onclick=()=>{halt();startRecord();set(+b.dataset.index);finishRecord()}
@@ -2600,7 +2621,7 @@ desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
 <button id="odGo">生成预览</button>
 <progress id="odProgress" hidden style="width:100%;accent-color:#007968"></progress><button hidden id="odCancel">取消生成</button><small id="odMsg" role="status"></small>
 <small id="odPrivacy">课题、需求和勾选的旧稿会发送给 OpenDesign，可能消耗额度。请勿填写学生身份信息。</small>
-<div class="rowOD"><b>切换课程</b><a href="../">圆</a><a href="../sequence/">等比数列</a><a href="../derivative/">导数</a></div>
+<div class="rowOD"><b>切换课程</b><a href="../">圆</a><a href="../trig/">三角函数</a><a href="../sequence/">等比数列</a><a href="../derivative/">导数</a></div>
 </div>
 <div class="panelOD viewOD">
 <div class="rowOD"><b>课件预览</b><button id="odSave">保存新版本</button><button id="odShow">课堂展示</button></div>
@@ -2699,7 +2720,7 @@ function template(data){
  const fold=(name,text)=>'<details><summary>'+name+'</summary>'+escapeOD(text)+'</details>'
  const items=[fold('揭晓规律',fact+' · '+explain),fold('例题',problem)+fold('提示',hint)+fold('解答',solution),fold('易错点',trap)]
  if(kind===3)items.unshift(items.pop())
- return '<!doctype html><style>body{--ink:#143c38;--mut:#476960;--card:white;--green:#007768;--blue:#2161bd;--orange:#c45508;--pale:#def6ee;--ice:#e6f2ff;--peach:#fff1e2;--axis:#91aaa5;--border:#d7e6e3;--solidText:white;color:var(--ink);font:18px/1.6 sans-serif;margin:16px auto;width:94%;max-width:900px}svg{display:block;width:100%;max-height:49vh}button,details{background:#edf7f4;color:#075b50;padding:10px;border:none;border-radius:10px;margin:6px 0;font:inherit}summary,button{cursor:pointer}input{width:55%;accent-color:#007768}center{font-size:16px}</style><b>'+escapeOD(labs[i][1])+'</b><div>'+escapeOD(question)+'</div><div id="frames">'+frames+'</div><button id="play">播放</button> <input aria-label="实验参数" type="range" min="0" max="'+(vs.length-1)+'" value="'+vs.indexOf(val)+'"> <button id="reset">重置</button>'+items.join('')+'<script>const r=document.querySelector("input"),b=document.querySelector("#play");let timer;function draw(){Array.from(document.querySelector("#frames").children).forEach((x,j)=>x.hidden=j!=r.value)}function stopPlay(){clearInterval(timer);timer=null;b.textContent="播放"}r.oninput=()=>{stopPlay();draw()};b.onclick=()=>{if(timer)return stopPlay();r.value=0;draw();b.textContent="暂停";timer=setInterval(()=>{r.stepUp();draw();if(r.value===r.max)stopPlay()},500)};document.querySelector("#reset").onclick=()=>{stopPlay();r.value=r.defaultValue;draw()}<\/script>'
+ return '<!doctype html><style>body{--ink:#143c38;--mut:#476960;--card:white;--green:#007768;--blue:#2161bd;--orange:#c45508;--pale:#def6ee;--ice:#e6f2ff;--peach:#fff1e2;--axis:#91aaa5;--chartGrid:#dce8ec;--graph:#f9fcfc;--border:#d7e6e3;--solidText:white;color:var(--ink);font:18px/1.6 sans-serif;margin:16px auto;width:94%;max-width:900px}svg{display:block;width:100%;max-height:49vh}button,details{background:#edf7f4;color:#075b50;padding:10px;border:none;border-radius:10px;margin:6px 0;font:inherit}summary,button{cursor:pointer}input{width:55%;accent-color:#007768}center{font-size:16px}</style><b>'+escapeOD(labs[i][1])+'</b><div>'+escapeOD(question)+'</div><div id="frames">'+frames+'</div><button id="play">播放</button> <input aria-label="实验参数" type="range" min="0" max="'+(vs.length-1)+'" value="'+vs.indexOf(val)+'"> <button id="reset">重置</button>'+items.join('')+'<script>const r=document.querySelector("input"),b=document.querySelector("#play");let timer;function draw(){Array.from(document.querySelector("#frames").children).forEach((x,j)=>x.hidden=j!=r.value)}function stopPlay(){clearInterval(timer);timer=null;b.textContent="播放"}r.oninput=()=>{stopPlay();draw()};b.onclick=()=>{if(timer)return stopPlay();r.value=0;draw();b.textContent="暂停";timer=setInterval(()=>{r.stepUp();draw();if(r.value===r.max)stopPlay()},500)};document.querySelector("#reset").onclick=()=>{stopPlay();r.value=r.defaultValue;draw()}<\/script>'
 }
 let controller
 get('Cancel').onclick=()=>controller?.abort()
@@ -2774,4 +2795,5 @@ get('Go').onclick=async()=>{
  }
 }
 })()
-</script></body></html>
+</script>
+</body></html>
