@@ -692,6 +692,57 @@ body:has(#tgLab) footer #local{margin-left:auto}
 
 
 footer #local.primary{color:#fff;background:#057866}
+/* Answered tangent questions */
+.quiz .fact.hasReplay{display:flex;align-items:center;justify-content:center;gap:10px 20px;flex-wrap:wrap}
+#watchTangent,#tqPlayer .primary{background:#057866;color:white;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 17px;border-radius:12px;font-size:16px}
+#watchTangent:hover,#tqPlayer .primary:hover{background:#095f56}
+body:has(#tqPlayer[open]){overflow:hidden}
+#tqPlayer{width:min(1040px,96vw);max-width:96vw;max-height:95vh;max-height:95dvh;padding:clamp(12px,2vw,24px);margin:auto;overscroll-behavior:contain}
+#tqPlayer::backdrop{background:#0d253aab;backdrop-filter:blur(3px)}
+#tqPlayer .tqHeader,#tqPlayer .tqControls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tqPlayer .tqHeader>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#tqPlayer .tqHeader small{font-size:14px;font-weight:700;color:var(--green)}
+#tqPlayer h2{margin:0;font-size:22px;line-height:1.4;color:var(--ink)}
+#tqPlayer button{margin:0;cursor:pointer;touch-action:manipulation}
+#tqPlayer .tqStem{margin:12px 0 16px;font-size:clamp(16px,1.9vw,20px);line-height:1.56;color:var(--ink);font-weight:580;overflow-wrap:anywhere}
+#tqPlayer .tqLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,33%);gap:17px}
+#tqPlayer .tqLeft{min-width:0;display:flex;flex-direction:column;gap:11px}
+#tqPlayer .tqPlot{background:var(--graph);border-radius:15px;overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column;flex:auto}
+#tqPlayer .tqPlot svg{display:block;width:100%;height:clamp(252px,48vh,465px);flex:auto;overflow:hidden;font-family:var(--font)}
+#tqPlayer .tqRead{padding:9px 7px;text-align:center;background:var(--ice);color:var(--blue);font-size:clamp(15px,1.8vw,19px);line-height:1.5;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tqPlayer .tqSteps{display:flex;flex-direction:column;gap:10px;min-width:0}
+#tqPlayer .tqStep{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:5px 8px;text-align:left;white-space:normal;width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);color:var(--ink);border-radius:14px;line-height:1.5;flex:auto;font-size:17px}
+#tqPlayer .tqStep span{display:grid;place-items:center;background:var(--card);border-radius:50%;width:26px;height:26px;color:var(--mut);font-size:15px}
+#tqPlayer .tqStep small{grid-column:2;color:var(--mut);font-size:16px;font-weight:520;line-height:1.6;overflow-wrap:anywhere}
+#tqPlayer .tqStep[aria-current=step]{border-color:var(--green);background:var(--pale);color:var(--green)}
+#tqPlayer .tqStep[aria-current=step] span{color:white;background:#057866}
+#tqPlayer .tqStep[aria-current=step] small{color:var(--ink)}
+#tqPlayer #tqTime{width:0;min-width:44px;flex:1;height:38px;accent-color:var(--green);cursor:pointer;padding:0;touch-action:pan-y}
+#tqPlayer #tqPlay{min-width:114px}
+#tqPlayer #tqClose,#tqPlayer #tqReset{white-space:nowrap;font-size:15px;min-height:42px;padding:8px 12px}
+@media(max-width:760px){
+ #tqPlayer .tqLayout{grid-template-columns:minmax(0,1fr);gap:10px}
+ #tqPlayer .tqPlot svg{height:clamp(225px,36vh,360px)}
+ #tqPlayer .tqHeader>div{gap:2px 10px}
+ #tqPlayer .tqHeader small{display:none}
+ #tqPlayer h2{font-size:18px}
+ #tqPlayer .tqStem{font-size:15px;margin:9px 0}
+ #tqPlayer .tqSteps{gap:6px}
+ #tqPlayer .tqStep{font-size:15px;grid-template-columns:21px minmax(0,1fr);gap:1px 7px;padding:6px 9px;border-radius:11px}
+ #tqPlayer .tqStep small{font-size:14px;line-height:1.4}
+ #tqPlayer .tqStep span{width:21px;height:21px;font-size:13px}
+ #tqPlayer #tqPlay{min-width:86px;padding:8px 11px;font-size:14px}
+ #tqPlayer .tqControls{gap:7px}
+ #tqPlayer .tqRead{font-size:14px;min-height:38px;padding:7px 3px}
+}
+@media(min-width:761px) and (max-height:680px){
+ #tqPlayer .tqPlot svg{height:clamp(205px,41vh,300px)}
+ #tqPlayer .tqStep{padding:6px 10px;gap:2px 6px}
+ #tqPlayer .tqSteps{gap:5px}
+}
+
+
+#tqPlayer .tqStep strong{font-size:inherit;font-weight:700;line-height:1.5}
 </style>
 <style>#catalog .shelf{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--border)}
 #catalog .shelf>*{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;padding:6px 10px;min-height:36px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--light)}
@@ -2203,6 +2254,351 @@ const TangentLab=(()=>{
  }
  return {model,frame,draw,preview,mount}
 })()
+
+// 仅在切线题提交后启用。按题型匹配，题号和选项顺序不参与绘图。
+const TangentReplay=(()=>{
+ const C='var(--green)',L='var(--blue)',T='var(--orange)',D='var(--tgViolet,#7856bc)',M='var(--mut)'
+ const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*clamp(t)
+ const fmt=n=>String(+n.toFixed(3)).replace('-','−')
+ const soft=t=>.5-.5*Math.cos(Math.PI*clamp(t))
+ const foot=([x,y],m,b)=>{const h=(y-m*x-b)/(1+m*m);return [x+m*h,y-h]}
+ const between=(p,q,u)=>p.map((x,i)=>mix(x,q[i],u))
+ function artwork(box,time,W,H){
+  // Equal scale keeps the perpendicular and the circle true to size.
+  const [xmin,xmax,ymin,ymax]=box,scale=Math.min((W-36)/(xmax-xmin),(H-40)/(ymax-ymin))
+  const X=x=>W/2+(x-(xmax+xmin)/2)*scale,Y=y=>H/2-(y-(ymax+ymin)/2)*scale
+  const l=-X(0)/scale,r=(W-X(0))/scale,bot=(Y(0)-H)/scale,top=Y(0)/scale
+  const round=n=>Math.round(n*10)/10,xy=([x,y])=>round(X(x))+','+round(Y(y))
+  let paths='',points='',labels='',reading=''
+  const path=(d,c,w=2.7,dash='',op=1,fill='none')=>{
+   paths+='<path d="'+d+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'
+  }
+  const seg=(a,b,c=D,w=3,dash='',op=1)=>path('M'+xy(a)+'L'+xy(b),c,w,dash,op)
+  const line=(m,b,c=L,dash='',op=1)=>seg([l,m*l+b],[r,m*r+b],c,2.6,dash,op)
+  function curve(f,a=l,b=r,c=C,dash='',op=1){
+   a=Math.max(l,a);b=Math.min(r,b)
+   if(b<=a)return
+   const n=Math.ceil((b-a)*scale/2)+8
+   let d='',pen=false,prev=0
+   for(let j=0;j<=n;j++){
+    const x=mix(a,b,j/n),y=f(x)
+    if(!Number.isFinite(y)){pen=false;continue}
+    if(pen&&((prev>top+1&&y>top+1)||(prev<bot-1&&y<bot-1)))pen=false
+    d+=(pen?'L':'M')+xy([x,Math.max(bot-10,Math.min(top+10,y))])
+    pen=true;prev=y
+   }
+   path(d,c,3,dash,op)
+  }
+  const ring=([x,y],radius,c=C)=>{paths+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+scale*radius+'" fill="none" stroke="'+c+'" stroke-width="2.8"/>'}
+  const fill=(poly,c)=>path('M'+poly.map(xy).join('L')+'Z',c,1,'',.18,c)
+  function note(p,name,c,dx=13,dy=-16,sz=15){
+   let x=X(p[0])+dx,y=Y(p[1])+dy
+   const half=String(name).length*sz*.32
+   x=Math.max(half+4,Math.min(W-half-4,x));y=Math.max(12,Math.min(H-12,y))
+   labels+='<text x="'+round(x)+'" y="'+round(y)+'" text-anchor="middle" dominant-baseline="central" fill="'+c+'" font-size="'+sz+'" font-weight="650" stroke="var(--graph)" stroke-linejoin="round" stroke-width="4" paint-order="stroke">'+name+'</text>'
+  }
+  function mark(p,name,c=C,dx,dy){
+   const [x,y]=p
+   if(x<l||x>r||y<bot||y>top)return
+   const at=' cx="'+round(X(x))+'" cy="'+round(Y(y))+'"'
+   points+='<circle'+at+' r="10" fill="'+c+'" fill-opacity=".13"/><circle'+at+' r="5.5" stroke="var(--card)" stroke-width="2" fill="'+c+'"/>'
+   if(name)note(p,name,c,dx,dy)
+  }
+  function right(P,m,k=1,h=1,color=D){
+   const d=Math.min(11/scale,Math.abs(h)*.48)/Math.hypot(1,m)
+   const point=(a,b)=>[P[0]+d*(a-b*m),P[1]+d*(a*m+b)]
+   const A=point(k,0),B=point(k,Math.sign(h)),E=point(0,Math.sign(h))
+   seg(A,B,color,1.6);seg(B,E,color,1.6)
+  }
+  function drop(P,m,b,u=1,name='H'){
+   const H=foot(P,m,b),gap=P[1]-m*P[0]-b
+   const len=Math.hypot(P[0]-H[0],P[1]-H[1])
+   seg(P,between(P,H,u),D,3.6)
+   if(u>=1&&len*scale>8){
+    if(len*scale>24)right(H,m,1,Math.sign(gap)*len)
+    mark(H,name,L,m*gap>=0?16:-16,gap>0?16:-16)
+   }
+   return len
+  }
+  const tick=scale>=90?.5:scale>=34?1:scale>=18?2:5
+  for(let x=Math.ceil(l/tick)*tick;x<r;x+=tick){
+   seg([x,bot],[x,top],x?'var(--chartGrid)':'var(--axis)',x?1:1.6)
+   if(x&&X(x)>16&&X(x)<W-30&&Y(0)>0&&Y(0)<H-10)note([x,0],fmt(x),M,0,15,11)
+  }
+  for(let y=Math.ceil(bot/tick)*tick;y<top;y+=tick){
+   seg([l,y],[r,y],y?'var(--chartGrid)':'var(--axis)',y?1:1.6)
+   if(y&&Y(y)>26&&Y(y)<H-12&&X(0)>5&&X(0)<W)note([0,y],fmt(y),M,-16,0,11)
+  }
+  if(Y(0)>0&&Y(0)<H)note([r,0],'x',M,-12,-13,13)
+  if(X(0)>0&&X(0)<W)note([0,top],'y',M,15,10,13)
+  function tangent(f,m,x,c=T,dash='',op=1){line(m,f(x)-m*x,c,dash,op)}
+  const at=(step,start=0,end=.88)=>soft((time-step-start)/(end-start))
+  return {curve,line,seg,fill,mark,right,drop,tangent,ring,at,t:time,
+   read:s=>reading=s,finish:()=>[paths+points+labels,reading]}
+ }
+ const scenes=new Map()
+ function add(key,box,steps,draw){
+  scenes.set(key,{box,steps:steps.split('|').map(step=>step.split('~')),draw})
+ }
+ // Secants shrink to the specified tangent, then the intercept is located.
+ function secant(key,box,steps,f,x,h,m,lo,hi){
+  add(key,box,steps,({curve,tangent,seg,mark,at,t,read})=>{
+   const y=f(x),p=[x,y],z=x+h*(.55+.45*at(0))*(1-at(1)),q=[z,f(z)],s=Math.abs(z-x)<1e-7?m:(q[1]-y)/(z-x)
+   curve(f,lo,hi)
+   tangent(f,s,x,z===x?T:L)
+   mark(p,'P',C,-14,-16)
+   if(z!==x)mark(q,Math.abs(z-x)>.18?'Q':'',L,16,-16)
+   if(t>=2){
+    const d=[0,y-m*x]
+    seg(p,between(p,d,at(2)),T,4)
+    if(x&&at(2)===1)mark(d,'B',T,16,-16)
+   }
+   read(z===x?'切线斜率 k = '+fmt(m)+'　截距 b = '+fmt(y-m*x):'Q 的横坐标 '+fmt(z)+'　割线斜率 '+fmt(s))
+  })
+ }
+ secant('切点斜率与截距',[-1,4,-1,11],'取两点~P(2,6)，Q 在曲线上|让 Q 靠近 P~k → f′(2) = 3|求截距~b = 6−3×2 = 0，y = 3x',x=>x*x+4/x,2,1,3,.18)
+ secant('商的切线',[-3.3,1,-4,5],'代入切点~P(−2,−2)|割线逼近切线~k → 3/(−2+3)² = 3|延伸到 y 轴~y = 3x+4，B(0,4)',x=>x/(x+3),-2,2.4,3,-2.98)
+ secant('对数与积的和',[-1.1,2,-2,2.8],'定位切点~P(0,0)|观察斜率~k → 1+1 = 2|写出方程~切线过原点，y = 2x',x=>Math.log1p(x)+x*Math.exp(-x),0,1.7,2,-.999)
+ add('给定斜率找切点',[-4,3,-1,10],'沿抛物线移动~f′(x) = −2x|匹配斜率~−2x = 4，x = −2|投影读坐标~P(−2,5)',({curve,line,seg,mark,tangent,read,at})=>{
+  const f=x=>9-x*x,x=1.7-1.7*at(0)-2*at(1),p=[x,f(x)]
+  curve(f);line(4,0,L,'7 6',.6);tangent(f,-2*x,x)
+  if(at(2)){seg(p,between(p,[x,0],at(2)),D,2,'5 4');seg(p,between(p,[0,5],at(2)),D,2,'5 4')}
+  mark(p,'P',C,-16,-14);read('x = '+fmt(x)+'　k = '+fmt(-2*x)+'　目标 k = 4')
+ })
+ add('垂直关系与参数',[-4.5,3,-3,3.5],'给定直线~y = −2x−3|转动切线~P(0,1)，k = a|两线垂直~−2a = −1，a = 1/2',({curve,line,mark,right,read,at})=>{
+  const a=-.4+.35*at(0)+.55*at(1),x=-4/(2+a)
+  curve(x=>Math.exp(a*x));line(-2,-3);line(a,1,T);mark([0,1],'P')
+  if(at(2))right([x,a*x+1],a,-1,-1)
+  read('a = '+fmt(a)+'　斜率之积 = '+fmt(-2*a))
+ })
+ add('垂直距离',[0,6,-1,6],'从 P 连到直线~Q(u,2u−4)|滑到垂足~H(4,4)，PH ⊥ ℓ|计算长度~PH = √(2²+1²) = √5',({line,mark,seg,drop,read,at})=>{
+  const p=[2,5],x=2+2*at(1),q=[x,2*x-4]
+  line(2,-4)
+  if(x===4)drop(p,2,-4);else{seg(p,between(p,q,at(0)));mark(q,'Q',L)}
+  if(at(2)){seg(p,between(p,[4,5],at(2)),M,2,'4 4');seg(between(q,[4,5],at(2)),q,M,2,'4 4')}
+  mark(p,'P',C,-15,-14);read('连线长度 '+fmt(Math.hypot(x-2,q[1]-5)))
+ })
+
+ // The perpendicular foot is calculated from the moving point, never interpolated independently.
+ function distance(key,box,steps,f,df,m,b,start,via,end,lo,hi){
+  add(key,box,steps,({curve,line,seg,mark,tangent,drop,at,t,read})=>{
+   const x=mix(start,via,at(0))+(end-via)*at(1),p=[x,f(x)],slope=df(x)
+   curve(f,lo,hi)
+   if(hi===0){curve(f,0,1.9,M,'4 6',.45);mark([-2,f(-2)],'',C);mark([0,f(0)],'',C)}
+   line(m,b)
+   if(t<2||hi===0)tangent(f,slope,x,T,'6 5')
+   else line(m,mix(b,f(end)-m*end,at(2)),T,'',.94)
+   const d=drop(p,m,b)
+   mark(p,'P',C,p[1]>m*x+b?-15:15,p[1]>m*x+b?-15:16)
+   read('x = '+fmt(x)+'　k切 = '+fmt(slope)+'　PH ≈ '+fmt(d))
+  })
+ }
+ distance('与负斜率直线最近',[-3.1,1.5,-.4,7.5],'比较垂线段~d = [(x+1)²+1]/√5|寻找最低值~2x = −2，x = −1|平移至相切~P(−1,4)，最小距离 1/√5',x=>x*x+3,x=>2*x,-2,1,-2,.75,-1)
+ distance('二次曲线最短距离',[-1,3.2,-.6,10],'过动点作垂线~d = [2(x−1)²+2]/√17|比较距离~4x = 4，x = 1|平移直线验证~P(1,5)，最小距离 2/√17',x=>2*x*x+3,x=>4*x,4,-1,-.55,1.8,1)
+ distance('最近点与垂足',[-1.1,4.5,-2.7,6],'观察 P 与 H~P(x,x²)，PH ⊥ ℓ|锁定最近点~2x = 2，P(1,1)|读出垂足~y−1 = −(x−1)/2，H(3,0)',x=>x*x,x=>2*x,2,-6,-.9,2.3,1)
+ distance('指数曲线最短距离',[-1.4,2.5,-.6,4.5],'比较垂距~g(x) = eˣ−2x|确定最小值~eˣ = 2，x = ln 2|平行切线~最短距离 (2−2ln 2)/√5',Math.exp,Math.exp,2,0,-1,1.42,Math.LN2)
+ distance('对数曲线在直线下方',[-1.7,4,-2.4,4],'曲线在直线下方~g(x) = x+1−ln x|定位最近点~1/x = 1，P(1,0)|平行切线~H(0,1)，最短距离 √2',Math.log,x=>1/x,1,1,.16,3.25,1,.001)
+ distance('有限区间的端点',[-2.5,2,-2,5.5],'只取实线段~−2 ≤ x ≤ 0|向右移动~2x = 2 的解在区间外|比较端点~P(0,1)，最短距离 2/√5',x=>x*x+1,x=>2*x,2,-1,-2,-1,0,-2,0)
+ add('先查交点',[-1,4,-1,10],'寻找第一处相交~x² = 4x−3，x = 1|经过平行切点~x = 2，d = 1/√17 ≠ 0|第二处相交~x = 3，两交点距离均为 0',({curve,line,drop,mark,tangent,at,read})=>{
+  const f=x=>x*x,x=at(0)+at(1)+at(2),p=[x,f(x)]
+  curve(f);line(4,-3)
+  if(x>=1)mark([1,1],'A',L,-16,15)
+  if(x>=2)tangent(f,4,2,T,'6 4')
+  const d=drop(p,4,-3,1,'')
+  mark(p,x===1?'':x===3?'B':'P',C,-16,-15)
+  read('x = '+fmt(x)+'　距离 '+fmt(d))
+ })
+ add('切线围成面积',[-1.4,4,-.5,5],'作切线~P(0,3)，T 为 y = −x+3|确定交点~A(3,0)，B(3/2,3/2)|作高求面积~S = 3 × (3/2) ÷ 2 = 9/4',({curve,line,mark,seg,fill,right,read,at,t})=>{
+  const O=[0,0],A=[3,0],B=[1.5,1.5],H=[1.5,0]
+  curve(x=>Math.exp(-x)+2);line(1,0)
+  line(-1,3,T,'',at(0));mark([0,3],'P',C,-17,-12)
+  if(t>=1){mark(O,'O',M,-15,16);mark(A,'A',T,15,16);mark(B,'B',L,16,-14)}
+  if(t>=2){
+   fill([O,A,between(A,B,at(2))],D);seg(B,between(B,H,at(2)))
+   if(at(2)===1)right(H,0)
+  }
+  read(t<1?'k = −1':t<2?'OA = 3　B 的纵坐标为 1.5':'底 × 高 ÷ 2 = 2.25')
+ })
+ add('外点反求切线',[-.4,4,-.6,3.4],'设切点~P(t,1/t)，k = −1/t²|移动切线~截距 2/t 逐渐接近 1|经过外点~t = 2，k = −1/4',({curve,tangent,mark,read,at})=>{
+  const f=x=>1/x,x=.75+.45*at(0)+.8*at(1),k=-1/(x*x)
+  curve(f,.04);tangent(f,k,x);mark([x,f(x)],'P')
+  if(x<1.9)mark([0,2/x],'B',T,-15,-14)
+  mark([0,1],'A',L,-15,16)
+  read('t = '+fmt(x)+'　截距 '+fmt(2/x)+'　k = '+fmt(k))
+ })
+ add('两条曲线等距',[-5,5,-8,7],'圆心到直线~C(0,−6)，CH = 3√2|减去半径~R = √2，圆到直线为 2√2|移动抛物线~(a−1/4)/√2 = 2√2|两侧等距~a = 17/4，P(1/2,9/2)',({curve,ring,line,mark,drop,seg,at,t,read})=>{
+  const c=[0,-6],h=[-3,-3],a=1+3.25*at(2),p=[.5,.25+a]
+  ring(c,Math.SQRT2);line(1,0)
+  mark(c,'C',C,15,15)
+  if(t<1){drop(c,1,0,at(0));read('CH = 3√2')}
+  else{
+   const s=between(c,[-1,-5],at(1));seg(c,s,M,2,'4 3');drop(s,1,0);mark(s,'A',C,15,-14)
+   read('AH ≈ '+fmt(Math.hypot(h[0]-s[0],h[1]-s[1])))
+  }
+  if(t>=2){curve(x=>x*x+a);line(1,a-.25,T,'5 4');drop(p,1,0,1,'B');mark(p,'P',C,-16,-16)
+   read('a = '+fmt(a)+'　PB ≈ '+fmt((a-.25)/Math.SQRT2)+'　AH ≈ 2.828')}
+ })
+ add('多个平行切点筛选',[-4,4,-2,20],'找水平切线~4x(x²−4) = 0|比较三个候选点~x = −2，0，2|保留最小值~3 个平行切点，2 个最近点',({curve,line,seg,mark,read,at,t})=>{
+  const f=x=>(x*x-4)**2+2,x=-2+2*at(0)+2*at(1)
+  curve(f);line(0,-1)
+  line(0,2,T,'5 4');line(0,18,T,'5 4',t>=2?.35:1)
+  for(const a of [-2,0,2]){
+   if(x<a)continue
+   const c=t>=2&&a===0?M:D
+   seg([a,f(a)],[a,-1],c,a===0?2:4)
+   mark([a,f(a)],a===0?'19':'3',c,a<=0?-18:18,a===0?-14:12)
+  }
+  if(t<2)mark([x,f(x)],'',C)
+  read(t<2?'x = '+fmt(x)+'　距离 '+fmt(f(x)+1):'左 3　中 19　右 3')
+ })
+ add('公切线的斜率',[-1,3.6,-2.6,4],'同斜率的两条切线~b₁ = −m²/4，b₂ = 1−2m+m²/4|第一次重合~m₁ = 2−√2|第二次重合~m₂ = 2+√2|比较两条公切线~m²−4m+2 = 0，m₁m₂ = 2',({curve,line,mark,read,at,t})=>{
+  const a=2-Math.SQRT2,m=-.8+.45*at(0)+(a+.35)*at(1)+2*Math.SQRT2*at(2),b=-m*m/4,z=1-2*m-b
+  curve(x=>x*x);curve(x=>1-(x-2)**2,undefined,undefined,L)
+  if(t>=2)line(a,-a*a/4,M,'5 4')
+  line(m,b,T);if(Math.abs(b-z)>1e-5)line(m,z,D,'7 4')
+  mark([m/2,-b],'P',C,-17,14);mark([2-m/2,1+b],'Q',L,17,-14)
+  read('m ≈ '+fmt(m)+'　截距差 '+fmt(Math.abs(b-z)))
+ })
+ add('反求直线斜率',[-1,4,-1,7],'增大斜率~0 < m < 4，切点横坐标 m/2|比较最短距离~d = (4−m²/4)/√(1+m²)|匹配目标~m = 2 时 d = 3/√5',({curve,line,mark,drop,read,at})=>{
+  const m=.4+1.1*at(0)+1.8*at(1)-1.3*at(2),x=m/2,p=[x,x*x+4]
+  curve(x=>x*x+4);line(m,0);line(m,4-x*x,T,'6 4')
+  const d=drop(p,m,0);mark(p,'P',C,-14,-15)
+  read('m = '+fmt(m)+'　d ≈ '+fmt(d)+'　目标 1.342')
+ })
+
+ // Earlier exercises in the derivative bank that explicitly use tangents.
+ add('平行切线',[-3,3,-12,12],'匹配目标斜率~3x² = 12|寻找两个切点~x = −2 或 x = 2|比较截距~y = 12x ± 16，共两条',({curve,line,mark,tangent,read,at,t})=>{
+  const f=x=>x**3,x=-2*at(0)+4*at(1)
+  curve(f);line(12,0,L,'6 4')
+  if(t>=1){line(12,16,T);mark([-2,-8],'A',T,-18,14)}
+  tangent(f,3*x*x,x)
+  mark([x,f(x)],x===2?'B':'',C,18,-14)
+  read('x = '+fmt(x)+'　k = '+fmt(3*x*x)+'　目标 k = 12')
+ })
+ add('过点切线',[-3,3,-5,6],'沿曲线作切线~T 为 y = 2tx−t²|切线过外点~−t² = −4，t = ±2|计算斜率积~(−4) × 4 = −16',({curve,tangent,mark,read,at,t})=>{
+  const f=x=>x*x,x=-.4-1.6*at(0)+4*at(1)
+  curve(f);mark([0,-4],'A',L,-16,15)
+  if(t>=1){tangent(f,-4,-2);mark([-2,4],'P',T,-15,-16)}
+  tangent(f,2*x,x)
+  mark([x,f(x)],x===2?'Q':'',C,16,-16)
+  read('t = '+fmt(x)+'　k = '+fmt(2*x)+'　截距 '+fmt(-x*x))
+ })
+ add('对称对数曲线',[-4,4,-1.8,2.4],'设切点~P(t,ln∣t∣)，k = 1/t|切线通过原点~ln∣t∣−1 = 0，t = e|利用对称性~t = −e 也成立，y = ±x/e',({curve,line,mark,read,at})=>{
+  const f=x=>Math.log(Math.abs(x)),x=.45+.55*at(0)+(Math.E-1)*at(1)
+  curve(f,undefined,-.008);curve(f,.008);line(1/x,f(x)-1,T)
+  mark([0,0],'O',L,-15,15);mark([x,f(x)],'P')
+  if(at(2)){line(-1/Math.E,0,T,'',at(2));mark([-Math.E,1],'Q',C,-14,-16)}
+  read('t = '+fmt(x)+'　截距 '+fmt(f(x)-1))
+ })
+ add('含参三角切线',[-2.4,1.8,-1,4],'切点固定~P(0,1)|改变参数 a~k = e⁰−a cos 0 = 1−a|合并点斜式~y = (1−a)x+1',({curve,line,mark,read,at})=>{
+  const a=-.5+.5*at(0)+2*at(1)-1.5*at(2)
+  curve(x=>Math.exp(x)-a*Math.sin(x));line(1-a,1,T);mark([0,1],'P')
+  read('a = '+fmt(a)+'　k = '+fmt(1-a)+'　截距 1')
+ })
+ add('切线双条件',[0,3.5,-1.6,3],'切点固定~a+b+c = 0|调整斜率~a−b = 1，b = a−1|改变 a 验证~c = 1−2a',({curve,line,mark,read,at})=>{
+  const a=2-1.55*at(2),b=a-1-(1.4-.45*at(0))*(1-at(1)),c=-a-b
+  curve(x=>a*x+b/x+c,.025);line(1,-1,L);line(a-b,b-a,T,'6 4');mark([1,0],'P')
+  read('a = '+fmt(a)+'　b = '+fmt(b)+'　c = '+fmt(c)+'　k = '+fmt(a-b))
+ })
+ add('消去切点参数',[0,3,0,4.6],'先让斜率相同~a = −1/t|再使切点重合~1+ln t = t|确定唯一解~ln t ≤ t−1，等号仅在 t = 1，a = −1',({curve,line,tangent,mark,read,at})=>{
+  const x=3-.6*at(0)-1.4*at(1),a=-1/x,f=u=>u+1/u-a*Math.log(u)
+  curve(f,.09);line(1,1,L);tangent(f,1,x,T,'6 4');mark([x,f(x)],'P')
+  read('t = '+fmt(x)+'　a = '+fmt(a)+'　纵向差 '+fmt(x+1-f(x)))
+ })
+ add('曲线间最短距离',[-1.4,3.2,-1.6,3.1],'作两条平行切线~y = x+1 和 y = x−1|比较垂直距离~两切线间距为 2/√2|找到公垂线段~P(0,1)，Q(1,0)，PQ = √2',({curve,line,mark,seg,right,read,at})=>{
+  const x=1.3*(1-at(2)),p=[x,x+1],q=[x+1,x]
+  curve(Math.exp);curve(Math.log,.01,undefined,L)
+  line(1,1,T,'',at(0));line(1,-1,T,'',at(0))
+  if(at(1)){seg(p,between(p,q,at(1)));if(at(1)===1)right(q,1)}
+  mark([0,1],'P',C,-14,-15);mark([1,0],'Q',L,15,16)
+  read(at(2)===1?'PQ = √2 ≈ 1.414':'两条切线的斜率均为 1')
+ })
+
+ let dismiss=null
+ function close(){if(dismiss)dismiss()}
+ function available(id){
+  const a=answers[id]
+  return quiz&&current===id&&a&&!a.skip&&[0,1,2].includes(a.choice)&&scenes.has(families[id])
+ }
+ function attach(id){
+  const fact=document.querySelector('article .quiz .fact')
+  if(!fact||!available(id))return
+  const open=document.createElement('button')
+  open.id='watchTangent';open.className='primary';open.type='button'
+  open.setAttribute('aria-haspopup','dialog')
+  open.innerHTML=icon('play',17)+'看本题动画'
+  fact.classList.add('hasReplay');fact.append(open)
+  open.onclick=()=>{if(available(id))play(id)}
+ }
+ function play(id){
+  close()
+  const spec=scenes.get(families[id]),steps=spec.steps,end=steps.length,duration=3900
+  const dialog=document.createElement('dialog')
+  dialog.id='tqPlayer';dialog.setAttribute('aria-labelledby','tqTitle')
+  const stepButtons=steps.map(([name,formula],i)=>'<button type="button" class="tqStep"><span>'+(i+1)+'</span><strong>'+name+'</strong><small>'+formula+'</small></button>').join('')
+  dialog.innerHTML='<div class="tqHeader"><div><small>切线 · 答后演示</small><h2 id="tqTitle">'+families[id]+'</h2></div><button type="button" id="tqClose" class="soft" autofocus>返回题目 ×</button></div>'+
+   '<p class="tqStem">'+displayBank[id][2]+'</p>'+
+   '<div class="tqLayout"><div class="tqLeft"><div class="tqPlot"><svg role="img" aria-label="'+families[id]+'动态几何图"></svg><div class="tqRead"></div></div>'+
+   '<div class="tqControls"><button type="button" class="primary" id="tqPlay"></button><input type="range" id="tqTime" aria-label="演示进度" min="0" max="'+end+'" step="0.001" value="0"><button type="button" class="soft" id="tqReset">重播</button></div></div>'+
+   '<div class="tqSteps" aria-label="选择演示步骤">'+stepButtons+'</div></div>'
+  document.body.append(dialog)
+  const svg=dialog.querySelector('svg'),readout=dialog.querySelector('.tqRead'),player=dialog.querySelector('#tqPlay'),seek=dialog.querySelector('#tqTime')
+  const buttons=Array.from(dialog.querySelectorAll('.tqStep'))
+  let W,H,t=0,running=false,prev=0,stamp=0,raf=0,disposed=false
+  function refresh(){
+   if(disposed)return
+   const art=artwork(spec.box,t,W,H)
+   spec.draw(art)
+   const [shape,label]=art.finish()
+   svg.innerHTML=shape;readout.textContent=label;seek.value=t
+   const i=Math.min(end-1,Math.floor(t))
+   buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j?'step':'false'))
+   seek.setAttribute('aria-valuetext','第 '+(i+1)+' 步，'+steps[i][0])
+  }
+  function resize(){
+   W=Math.max(200,svg.clientWidth);H=Math.max(150,svg.clientHeight)
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);refresh()
+  }
+  function frame(now){
+   if(!running||disposed)return
+   if(!available(id)||!dialog.open){close();return}
+   if(prev)t=Math.min(end,t+Math.min(120,now-prev)/duration)
+   prev=now
+   if(now-stamp>=32||t>=end){stamp=now;refresh()}
+   if(t>=end)pause();else raf=requestAnimationFrame(frame)
+  }
+  function pause(){
+   running=false;cancelAnimationFrame(raf)
+   player.innerHTML=icon('play',16)+(t>=end?'再看一次':t?'继续':'播放')
+  }
+  function start(){
+   if(running||disposed)return
+   if(t>=end)t=0
+   prev=0;stamp=0;running=true;player.innerHTML=icon('pause',16)+'暂停'
+   raf=requestAnimationFrame(frame)
+  }
+  function hide(){if(document.hidden)pause()}
+  const observer=new ResizeObserver(resize)
+  dismiss=()=>{
+   if(disposed)return
+   disposed=true;dismiss=null;pause();observer.disconnect()
+   document.removeEventListener('visibilitychange',hide)
+   if(dialog.open)dialog.close()
+   dialog.remove()
+  }
+  dialog.onclose=dismiss
+  dialog.querySelector('#tqClose').onclick=close
+  dialog.oncancel=e=>{e.preventDefault();close()}
+  player.onclick=()=>running?pause():start()
+  seek.oninput=()=>{t=+seek.value;pause();refresh()}
+  dialog.querySelector('#tqReset').onclick=()=>{pause();t=0;refresh();start()}
+  buttons.forEach((button,i)=>button.onclick=()=>{t=i;pause();refresh();start()})
+  document.addEventListener('visibilitychange',hide)
+  dialog.showModal();resize();observer.observe(svg);start()
+ }
+ return {attach,close}
+})()
+
 </script>
 <script>document.body.dataset.course=lessonMode.id
 function stageHTML(i,side,init){
@@ -2429,7 +2825,7 @@ const html=(s,t)=>$(s).innerHTML=t
 const displays=[],sessionViews=new Map()
 function jump(i){k=i;quiz=false;render()}
 function stop(){for(const stage of displays)stage.halt()}
-function render(){
+function render(){TangentReplay.close()
  stop()
  displays.splice(0).forEach(d=>d.destroy())
  el('catalog').close()
@@ -2647,7 +3043,7 @@ function showQuiz(){
  ${diagnostics(current,a)}${a&&q[7]!=null?'<a target="_blank" rel="noopener" href="'+sources[q[7]][1]+'">查看题源</a>':''}`:'<h2>当前范围没有新题了</h2><p>可换个单元、切换难度或关闭“只练考题改编”。已完成的题目不会自动重复。</p>'}
  </div>`)
  html('footer','<button id="back">‹ 回到讲解</button>'+(q?'<button id="review">回看相关知识</button><button id="more" class="primary">'+(a?'下一题':'跳过此题')+'</button>':'')+'<button id="end" class="soft">结束练习</button>')
- stylePractice();bind('examOnly',()=>{examOnly=!examOnly;pick()})
+ TangentReplay.attach(current);stylePractice();bind('examOnly',()=>{examOnly=!examOnly;pick()})
  for(let id of ['scope','level'])el(id).onchange=e=>{if(id==='scope')scope=+e.target.value;else level=+e.target.value;pick()}
  bind('back',()=>jump(k));bind('end',()=>{
  html('article','<div class="panel quiz"><div class="tag">本次课堂 · 导数</div><h1>练习小结</h1><h2>独立首答正确 '+history.filter(i=>answers[i].good).length+' / '+history.length+'</h2><p>跳过 '+Object.values(answers).filter(a=>a.skip).length+' 题，未计入正确率。以下为答错或使用提示后的回顾入口。</p>'+[...new Set(history.filter(i=>!answers[i].good).map(i=>bank[i][0]))].map(i=>'<button class="option" onclick="jump('+i+')">'+labs[i][1]+'　↗</button>').join('')+'<button class="primary" onclick="jump(k)">返回课堂</button></div>')
