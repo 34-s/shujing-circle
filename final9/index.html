@@ -1,0 +1,2749 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数境 · 初三数学 · 九上期末复习</title>
+<style>*{box-sizing:border-box}
+body{--bg:#f2f5f4;--card:white;--ink:#173243;--mut:#57707c;--green:#057669;--pale:#ddf4ec;--border:#dbe5e4;--orange:#c45523;--grid:#e0ebe8;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Microsoft YaHei",sans-serif}
+.dark{--bg:#10212c;--card:#192f3b;--ink:#e5f4f6;--mut:#b0cad2;--green:#63dbbc;--pale:#164943;--border:#385060;--orange:#ffac71;--grid:#25424c;color-scheme:dark}
+header,footer,.row,nav,strong{display:flex;align-items:center;gap:9px}
+header{padding:12px 3vw;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+strong{font-size:23px;margin-right:1vw}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid transparent;border-radius:12px;background:transparent;padding:6px 14px;min-height:45px;touch-action:manipulation}
+button:hover,select,.soft{border-color:var(--border);background:var(--bg)}
+button:disabled{opacity:.38;cursor:default}
+nav{margin:auto;background:var(--bg);padding:4px;border-radius:15px}
+.on,button.on:hover{background:var(--pale);color:var(--green);font-weight:bold}
+.primary,button.primary:hover{background:#09786a;color:white}
+main,footer{width:min(94%,1420px);margin:20px auto;display:flex;gap:16px}
+article,aside{min-width:0;flex:1}
+aside,.panel,dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:22px;padding:clamp(16px,2vw,32px)}
+aside{position:sticky;top:12px;height:80vh;overflow:hidden;padding:12px}
+canvas,.grid{background:radial-gradient(var(--grid) 1.2px,transparent 1.3px) 0 0/18px 18px}
+canvas{touch-action:none;width:100%;height:calc(100% - 100px)}
+.row{flex-wrap:wrap}
+footer{align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(26px,2.6vw,42px);line-height:1.35;margin:6px 0 16px}
+h2{font-size:25px;line-height:1.55;margin:12px 0}
+small,#crumb{color:var(--mut);font-size:15px}
+.tag{color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.grid{border-radius:16px;position:relative;overflow:hidden}
+.grid > svg{display:block;width:100%;height:clamp(256px,42vh,510px);touch-action:none}
+output{color:var(--green);font-size:20px;font-weight:600}
+input{accent-color:var(--green);height:42px;flex:1;min-width:65px}
+summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:bold}
+details{border-top:1px solid var(--border);margin-top:12px}
+p{margin:8px 0 14px}
+.fact{font-size:clamp(21px,1.8vw,30px);font-weight:bold;background:var(--pale);padding:16px;border-radius:14px;margin:14px 0}
+dialog{max-height:88vh;width:min(540px,96vw)}
+dialog::backdrop{background:#12273985}
+section button,.option{text-align:left;display:block;width:100%;margin:7px 0;border-color:var(--border)}
+.option{padding:14px;font-size:20px}
+.quiz{max-width:900px;margin:auto}
+.bad{color:var(--orange)}
+.focus #crumb,.focus strong{display:none}
+main:has(aside:not([hidden])) .split{grid-template-columns:1fr}
+@media(max-width:1000px){#crumb{display:none}button,select{padding:5px 9px}main,footer{width:96%;margin:12px auto}.split{gap:10px}header{padding:8px;gap:4px}}
+@media(max-width:760px){.split{grid-template-columns:1fr}main{flex-direction:column}nav{order:5;width:100%;justify-content:center}aside{position:relative;flex:auto;height:60vh}strong{font-size:18px}body{font-size:16px}#full{margin-left:auto}}
+
+#markBar:not([hidden]){display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 3vw;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:5}
+#markBar button{font-size:16px;padding:5px 12px}
+#markBar i{display:inline-block;background:#347af0;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#markBar [data-tool=high] i{background:#fff526;box-shadow:0 0 5px #ff9800;border:1px solid #ffa000;width:17px;height:4px;border-radius:3px;transform:skew(-15deg)}
+#backMark{border-left:1px solid var(--border)}
+.markZone{position:relative}
+canvas.markLayer{position:absolute;inset:0;width:100%;height:100%;background:none;pointer-events:none;z-index:1;touch-action:none}
+.marking canvas.markLayer{pointer-events:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.marking .markZone{user-select:none}
+@media(max-width:630px){#markBar button{font-size:14px;padding:3px 6px}#markBar{padding:3px;gap:1px}}
+
+
+#teacher{max-width:9em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#warning{background:#fff2cf;padding:10px;color:#913d0c;text-align:center}
+#desk{width:min(840px,96vw);height:min(780px,94vh);max-height:94vh;overflow:auto}
+#desk .bar{justify-content:space-between}
+#desk .tabs{border-bottom:1px solid var(--border);padding:10px 0;margin-bottom:15px}
+#desk h2{margin-top:16px}
+#desk label{display:block;color:var(--mut);font-size:15px}
+#desk input,#desk textarea,#desk select{display:block;width:100%;padding:8px 12px;font:inherit;font-size:17px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);margin:5px 0 14px}
+#desk textarea{min-height:82px;resize:vertical}
+#desk .pair{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#desk .entry{border:1px solid var(--border);padding:14px;border-radius:14px;margin:12px 0}
+#desk .entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+#desk .entry b{overflow-wrap:anywhere}
+#desk .datum{background:var(--pale);color:var(--green);padding:14px;border-radius:14px;flex:1;min-width:115px}
+#desk .datum b{display:block;font-size:26px}
+#desk .targets button{font-size:16px;margin:4px}
+@media(max-width:1120px){#crumb{display:none}}
+@media(max-width:560px){#desk .pair{display:block}#desk .tabs{gap:0}#desk .tabs button{font-size:15px;padding:4px 7px}}
+#desk.wide{width:min(1140px,97vw);height:94vh}
+#desk .hero{background:linear-gradient(125deg,var(--pale),var(--card));padding:20px;border-radius:20px;margin-top:10px}
+#desk .hero .datum{background:var(--card)}
+#desk .month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;background:var(--bg);padding:10px;border-radius:14px}
+#desk .month button{padding:2px;min-width:0}
+#desk .courseCols{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:20px}
+#desk .courseCols button[data-lab]{display:block;width:100%;text-align:left;margin:5px 0}
+#courseBody{margin-top:14px}
+#desk li{padding:6px 0}
+@media(max-width:750px){#desk .courseCols{display:block}#desk .month{padding:2px;gap:0}}
+.coach{margin:16px 0;padding:14px;border-radius:16px;background:var(--bg)}
+.coach .row{margin:12px 0}
+#desk .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#poolList a,.quiz a{color:var(--green)}
+@media(max-width:680px){#desk .filters{grid-template-columns:1fr 1fr}}
+.diagram{display:block;width:min(100%,340px);height:196px;margin:8px auto}
+#hnOnly.on{outline:1px solid var(--green)}
+#desk .check{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink);min-height:45px}
+#desk .check input{flex:none;margin:0;width:23px;height:23px}
+</style>
+<style>/* Shared presentation layer for offline classrooms. */
+[hidden]{display:none!important}
+body{
+ --bg:#f3f6f8;--card:#fff;--ink:#142e42;--mut:#526879;--green:#047a68;--pale:#def5ec;
+ --border:#dce5e9;--orange:#cc530e;--peach:#ffebd8;--blue:#3667c4;--ice:#e5efff;
+ --light:#f6f9fb;--subtle:#eef4f5;--graph:#f9fcfc;--axis:#91aab5;--chartGrid:#dce8ec;
+ --solidText:#fff;--grid:#d6e2e5;--accent:#087969;--accentHover:#066557;--paper:#f0faf6;
+ --shadow:0 5px 17px rgba(26,55,78,.035),0 1px 3px rgba(26,55,78,.025);
+ --gap:clamp(12px,1.45vw,25px);--pad:clamp(16px,1.75vw,28px);--max:1480px;
+ --page:min(calc(100% - 7vw),var(--max));--chartH:clamp(283px,calc(100svh - 478px),510px);
+ --font:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+ font:16px/1.62 var(--font);letter-spacing:.005em;
+ background:radial-gradient(ellipse at 10% 5%,#e5f2ef88,transparent 53%),var(--bg);
+ min-height:100vh;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+ padding-bottom:env(safe-area-inset-bottom)
+}
+body.dark{
+ --bg:#101d29;--card:#192d3b;--ink:#eef7ff;--mut:#b1c7d6;--green:#60e1be;--pale:#154e48;
+ --border:#304858;--orange:#ffac68;--peach:#583a29;--blue:#97bdff;--ice:#223e5e;
+ --light:#1c3444;--subtle:#243c4a;--graph:#152835;--axis:#678799;--chartGrid:#2a4250;
+ --solidText:#103445;--grid:#385466;--accent:#086f61;--accentHover:#075f54;--paper:#17393a;
+ --shadow:0 6px 17px #06111a33;background:var(--bg)
+}
+button,select{font-size:15px;font-weight:550;min-height:42px;padding:7px 13px;border-radius:11px;line-height:1.4;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{background:var(--light);border-color:transparent}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45}
+button.primary{background:var(--accent);color:white;box-shadow:0 2px 4px #07584919}
+button.primary:hover{background:var(--accentHover)}
+button.on,button.on:hover{background:var(--pale);color:var(--green);border-color:transparent}
+.symbol{flex:none;vertical-align:middle}
+.separator{width:1px;height:20px;background:var(--border);margin:0 5px;flex:none}
+body .iconBtn{width:40px;min-height:40px;padding:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:72px;padding:0 max(3.5vw,calc((100% - var(--max))/2));box-shadow:0 1px 3px #1d393e03}
+.identity,.utilities,.heading,.plate,.figTitle,.figTools,.transport,.thinkHead,.formulaHead,.progress,.progress>div,.boardHead,.boardFoot,.quizTitle{display:flex;align-items:center}
+.identity,.utilities{gap:5px;white-space:nowrap}
+.identity strong{font-weight:800;font-size:23px;gap:9px;line-height:1;margin-right:10px;letter-spacing:.045em}
+#crumb{display:inline-flex;align-items:center;border-left:1px solid var(--border);padding-left:16px;gap:8px;color:var(--mut);font-weight:550;font-size:15px}
+#crumb b{opacity:.44;font-weight:400}
+#menu{margin-left:8px;background:var(--light);border-color:var(--border);min-height:37px;padding:6px 11px}
+header nav{order:0;background:var(--subtle);padding:4px;gap:2px;border-radius:13px;margin:0 auto}
+nav button{min-height:37px;padding:6px 17px;color:var(--mut);font-size:16px;border-radius:10px}
+nav button.on,nav button.on:hover{color:var(--green);background:var(--card);box-shadow:0 2px 5px #142e4214,0 0 0 1px #19364208}
+.utilities{justify-content:flex-end;min-width:0}
+.utilities button{padding:6px 10px;color:var(--mut)}
+#teacher{display:block}
+#full{color:var(--ink);margin:0}
+header #board{font-size:15px}
+.heading,main,footer{width:var(--page);margin:0 auto;gap:var(--gap)}
+.heading{justify-content:space-between;min-height:115px;padding:16px 0}
+.chapterKicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.chapterKicker span{color:var(--green)}
+.chapterKicker i{height:4px;width:4px;border-radius:50%;background:var(--axis)}
+h1{margin:4px 0 0;line-height:1.35;font-size:clamp(26px,2.55vw,40px);font-weight:750;letter-spacing:.014em}
+.heading #markBar:not([hidden]){position:static;gap:3px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:5px;border-radius:15px;flex-wrap:nowrap;white-space:nowrap}
+.heading #markBar button{font-size:15px;min-height:39px;padding:5px 11px;border-radius:10px;border:0}
+.heading #markBar .iconBtn{padding:0;width:38px}
+[data-tool=pen] .symbol{color:var(--blue)}
+[data-tool=high] .symbol{color:#cc820a;fill:#ffed6e77}
+.dark [data-tool=high] .symbol{color:#ffe752}
+#exitStage{display:none}
+#warning{padding:10px 16px}
+#notice{position:fixed;z-index:30;bottom:26px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:10px 19px;color:var(--card);background:var(--ink);border-radius:12px;box-shadow:var(--shadow);font-size:15px;pointer-events:none}
+.split{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.split>*,.experiment,.study,.controls,.param,.figureHead,.quiz{min-width:0}
+.panel,aside,dialog{box-shadow:var(--shadow);border:1px solid var(--border);border-radius:21px}
+.panel{padding:var(--pad)}
+.experiment{padding:0;position:sticky;top:14px;overflow:hidden}
+.figureHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px var(--pad);min-height:61px}
+.figTitle{font-size:18px;gap:9px;line-height:1.2}
+.figTitle .symbol{color:var(--green)}
+.sideLetter{display:none}
+.figTools{gap:6px}
+.compact{min-height:35px;font-size:14px;padding:4px 9px;gap:5px;color:var(--mut);border:1px solid var(--border);border-radius:9px;white-space:nowrap}
+.compact:hover:not(.on){border-color:var(--axis)}
+.grid{border-radius:0;background:linear-gradient(135deg,var(--graph),var(--light));border-block:1px solid var(--border);height:var(--chartH);margin:0;isolation:isolate;user-select:none}
+.grid>.scene{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:ew-resize}
+.grid svg{font:550 15px var(--font);font-variant-numeric:tabular-nums}
+.grid text{font-family:inherit}
+[data-part]{transition:opacity .18s ease,filter .18s ease}
+.spotlight [data-part]:not(.lit){opacity:.22}
+.spotlight [data-part].lit{filter:drop-shadow(0 0 3px #208c8e44)}
+.spotlight [data-part].lit path[stroke-width="3.15"]{stroke-width:4.8}
+.magnifier{pointer-events:none;position:absolute;background:var(--graph);border:3px solid var(--green);border-radius:50%;overflow:hidden;box-shadow:0 7px 23px #18344c30,0 0 0 4px var(--card);z-index:2}
+.magnifier svg{width:100%;height:100%}
+.zoomOn .scene{cursor:crosshair}
+
+.controls{padding:10px var(--pad) 18px}
+.param{display:flex;align-items:center;gap:15px;min-height:50px;white-space:nowrap}
+.param label{font-size:16px;font-weight:620;color:var(--mut)}
+.param b{background:var(--pale);color:var(--green);border-radius:8px;font-size:17px;line-height:1.8;min-width:69px;text-align:center;padding:0 8px}
+.param input[type=range]{cursor:pointer;appearance:none;-webkit-appearance:none;margin:0;min-width:55px;flex:1;height:42px;border:none;background:transparent;touch-action:pan-y}
+.param input::-webkit-slider-runnable-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:20px;width:20px;background:var(--card);border:5px solid var(--green);border-radius:50%;margin-top:-7px;box-shadow:0 1px 5px #18344c30}
+.param input::-moz-range-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--green) var(--fill),var(--border) var(--fill))}
+.param input::-moz-range-thumb{width:12px;height:12px;background:var(--card);border:4px solid var(--green);border-radius:50%}
+.gallery b,.gallery input,.gallery label{display:none}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;margin:4px 0 6px}
+.choices:has(button:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}
+.choices button{font-size:14px;border:1px solid var(--border);padding:4px;min-height:36px;white-space:nowrap}
+.choices button.on{border-color:var(--green)}
+.transport{gap:7px;margin-top:7px;min-height:43px}
+.transport .primary{padding:7px 15px}
+.transport .compact{border:0;font-size:15px;min-height:41px}
+output{margin-left:auto;color:var(--green);font-size:18px;font-weight:650;display:flex;align-items:baseline;gap:8px;line-height:1.25;text-align:right}
+output span{font-size:14px;font-weight:500;color:var(--mut)}
+output b{font-size:clamp(19px,1.85vw,27px);font-weight:700;white-space:nowrap}
+.veiled .transport output{visibility:hidden}
+.study{min-height:calc(var(--chartH) + 189px);display:flex;flex-direction:column}
+.thinkHead,.formulaHead,.stepControls,.quizTitle{justify-content:space-between;gap:8px}
+.thinkHead b,.formulaHead b{display:flex;align-items:center;gap:8px}
+.thinkHead b{font-weight:670;font-size:17px;color:var(--ink)}
+.thinkHead b svg{color:#c07604;fill:#ffd36270}
+.thinkHead .compact,.quizTitle .compact{border-color:transparent;padding:4px 7px}
+.thinkHead .compact:hover,.quizTitle .compact:hover{border-color:var(--border)}
+.study h2{font-size:clamp(20px,1.75vw,28px);margin:9px 0 19px;line-height:1.64;font-weight:630;overflow-wrap:anywhere}
+.revealArea{position:relative;min-height:145px;flex:1;display:flex;flex-direction:column}
+.reveals{flex:1;display:flex;flex-direction:column;min-width:0}
+.formulaCard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;background:var(--paper);border:1px solid color-mix(in srgb,var(--green) 16%,var(--card));padding:12px 17px 13px;border-radius:16px;color:var(--ink);margin-bottom:16px;container-type:inline-size}
+.formulaHead{display:flex;align-items:center}
+.formulaHead b{color:var(--green);font-size:15px;letter-spacing:.03em}
+.formulaHead button{min-height:34px;font-size:14px;gap:5px;color:var(--green);padding:3px 4px;font-weight:620}
+.formulaHead button:hover{background:var(--pale)}
+#liveMath{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1}
+.mathLine,.symbolic,.deduce,.fact{font-family:"Cambria Math","Cambria",var(--font);overflow-wrap:anywhere}
+.mathLine{display:flex;gap:.32em;justify-content:center;align-items:center;font-size:clamp(21px,7.25cqw,34px);line-height:1.4;min-height:76px;white-space:nowrap}
+.math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.6cqw,28px)}
+.math5{font-size:clamp(16px,5.3cqw,26px)}
+.overline{text-decoration:overline}
+.frac,.limit{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;vertical-align:middle}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;width:100%;text-align:center;padding:0 .22em .1em}
+.frac>span:last-child{padding:.1em .2em 0}
+.mathSlash{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.limit small{font-size:.57em;line-height:1.2}
+.teal{--tone:var(--green);--tint:var(--pale)}
+.orange{--tone:var(--orange);--tint:var(--peach)}
+.blue{--tone:var(--blue);--tint:var(--ice)}
+.term{min-height:1.25em;padding:0 .1em;font:inherit;color:var(--tone);font-weight:600;border-radius:6px;line-height:1.25}
+.term.selected,.term:hover,.legend:hover,.legend.selected{background:var(--tint);color:var(--tone)}
+.term.selected{box-shadow:0 0 0 1px var(--tone)}
+.deriveArrow{font-family:"Cambria Math",serif;color:var(--mut);margin:0 .25em}
+.formulaSep{height:1em;width:1px;background:var(--axis);margin:0 .1em}
+.legendRow{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2cqw,14px);flex-wrap:wrap;margin-top:3px}
+.legend{font-size:14px;color:var(--mut);gap:6px;min-height:33px;padding:4px 7px;font-weight:500;border-radius:7px;white-space:nowrap}
+.legend i{height:3px;width:15px;background:var(--tone);border-radius:4px}
+.legend[data-link=run] i,.legend[data-link=rise] i{height:0;background:none;border-top:3px dashed var(--tone)}
+#steps{margin-top:6px;padding:12px 0 0;border-top:1px solid var(--border)}
+.stepControls{display:flex;align-items:center}
+.stepControls button{padding:5px 8px;min-height:36px;font-size:14px}
+#nextStep{font-weight:600;color:var(--green);background:var(--card)}
+.stepDots button{width:25px;padding:0;background:transparent}
+.stepDots button:after{content:"";height:7px;width:7px;border-radius:12px;background:var(--axis)}
+.stepDots .current:after{background:var(--green);width:18px}
+.stepText p{font-size:16px;color:var(--mut);margin:6px 0;line-height:1.65}
+.stepText b{font-size:16px;color:var(--green)}
+.deduce{font-size:clamp(19px,5.9cqw,26px);text-align:center;margin:10px 0}
+.study details{margin:0}
+.study .reveals>details:nth-of-type(1){border-top:0}
+.study summary{list-style:none;display:flex;align-items:center;color:var(--ink);gap:11px;font-size:17px;font-weight:650;padding:10px 0;min-height:57px}
+.study summary::-webkit-details-marker{display:none}
+.study summary>.symbol{margin-left:auto;color:var(--mut);transition:transform .2s}
+.study details[open]>summary>.symbol{transform:rotate(180deg)}
+.study summary:hover{color:var(--green)}
+.subjectIcon{display:grid;place-items:center;color:var(--green);background:var(--pale);width:33px;height:33px;border-radius:10px}
+.study .reveals>details:nth-of-type(2) .subjectIcon{background:var(--ice);color:var(--blue)}
+.study details details summary{font-size:16px;color:var(--green);min-height:49px}
+.study details h2{font-size:clamp(19px,1.7vw,25px)}
+.fact{line-height:1.65;font-size:clamp(21px,1.95vw,31px);font-weight:600;text-align:center;padding:16px}
+.explanation{font-size:clamp(17px,1.43vw,22px);line-height:1.78;overflow-wrap:anywhere}
+
+footer{display:flex;align-items:center;gap:12px;padding:17px 0 20px}
+footer button{min-height:45px}
+footer .primary{padding-inline:22px}
+#prev,#back{background:var(--card);border:1px solid var(--border)}
+#local{color:var(--green);font-weight:600;margin-left:auto}
+.progress{gap:15px;position:absolute;left:50%;transform:translateX(-50%);color:var(--mut);font-size:15px}
+.progress b{font-size:18px;color:var(--green)}
+.progress button{border:0;background:none;width:clamp(21px,2.35vw,34px);padding:0 2px}
+.progress button:after{content:"";width:100%;height:6px;background:var(--border);border-radius:9px}
+.progress button.here:after,.progress button:hover:after{background:var(--green)}
+.progress button.before:after{background:color-mix(in srgb,var(--green) 42%,var(--card))}
+.veil{position:absolute;z-index:4;inset:0;background:repeating-linear-gradient(125deg,transparent 0 9px,#ffffff05 9px 12px),linear-gradient(155deg,#143f4b,#0a625b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.veilGrip{cursor:ns-resize;touch-action:none;width:100%;min-height:44px;background:#ffffff0b;border-radius:0}
+.veilGrip:hover,.veilTools button:hover{background:#ffffff20}
+.veilGrip i{width:45px;height:4px;background:#d8eeed;border-radius:5px}
+.veilTools{display:flex;gap:10px;margin-top:min(3vh,18px);padding-bottom:8px}
+.veilTools button{color:#fff;border:1px solid #ffffff50;font-weight:600}
+.veilTools .revealMore,.veilTools .revealMore:hover{background:#fff;color:#075f53}
+.compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compareOn .experiment{position:relative;top:0}
+.compareOn .sideLetter{display:grid;place-items:center;background:var(--pale);color:var(--green);font-weight:700;width:23px;height:23px;font-size:15px;border-radius:6px}
+.compareOn #stageB .sideLetter{background:var(--ice);color:var(--blue)}
+#catalog{padding:20px 23px}
+#catalog .row{justify-content:space-between;position:sticky;top:-20px;background:var(--card);z-index:1;padding-block:8px;font-size:20px;border-bottom:1px solid var(--border)}
+#catalog section h2{font-size:15px;color:var(--mut);margin-top:18px}
+#catalog section button{display:flex;justify-content:flex-start;font-size:17px;gap:13px;border-color:transparent;padding:10px}
+#catalog section button span{font-size:14px;font-weight:700;color:var(--green)}
+#catalog section button svg{margin-left:auto;color:var(--mut)}
+#catalog section button:hover{background:var(--light)}
+#catalog section button.on{background:var(--pale)}
+.quizMode .heading{min-height:0;padding:0}
+.quizMode main{margin-top:clamp(16px,4vh,48px)}
+.quizMode:not(:has(aside:not([hidden]))) footer{max-width:940px}
+.quizMode .quiz{max-width:940px;padding:clamp(17px,2.4vw,38px)}
+.quiz .row:first-child{padding-bottom:13px;border-bottom:1px solid var(--border);gap:10px}
+.quiz .row:first-child small{margin-left:auto}
+.quiz .quizTitle{margin-top:19px}
+.quizTitle .tag{font-size:15px;margin:0}
+.quiz h2{font-size:clamp(22px,2vw,31px);font-weight:650;margin:14px 0 20px;overflow-wrap:anywhere}
+.quiz .option{display:flex;justify-content:flex-start;align-items:center;gap:14px;font-size:clamp(18px,1.6vw,23px);margin:0 0 12px;padding:14px 16px;overflow-wrap:anywhere}
+.quiz .option>span{display:grid;place-items:center;background:var(--light);border:1px solid var(--border);border-radius:10px;width:35px;height:35px;font-size:16px;font-weight:700;flex:none}
+.quiz .option:disabled{opacity:.72}
+.quiz .option.on,.quiz .option.bad{opacity:1}
+.quiz .option.on,.quiz .option:hover:not(:disabled){background:var(--paper);border-color:var(--green)}
+.quiz .option.bad{background:var(--peach);border-color:var(--orange)}
+.quiz .fact{padding:12px;font:650 19px/1.55 var(--font)}
+.quiz p:not(.tag){font-size:19px;overflow-wrap:anywhere}
+#hint{align-self:flex-start}
+#examOnly.on{border-color:var(--green)}
+#desk button{max-width:100%;overflow-wrap:anywhere}
+#desk .on{font-weight:650}
+aside{position:sticky;top:14px;padding:0;flex:.74;height:clamp(395px,calc(100svh - 216px),850px);max-height:96svh}
+aside:not([hidden]){display:flex;flex-direction:column}
+aside canvas{min-height:0;flex:1;touch-action:none;width:100%;height:auto;background-color:var(--graph)}
+.boardHead,.boardFoot{gap:3px;padding:7px 10px;border-bottom:1px solid var(--border)}
+.boardHead b,.boardFoot small{margin-right:auto}
+.boardHead button,.boardFoot button{min-height:40px;min-width:39px;padding:6px}
+.boardFoot{border-bottom:0;border-top:1px solid var(--border)}
+.boardFoot small{font-size:14px}
+#exitBoard{color:var(--mut)}
+main:has(aside:not([hidden])) .experiment{position:relative;top:0}
+main:has(aside:not([hidden])) .study{min-height:unset}
+body.immersive{--page:min(96%,1800px);--chartH:clamp(314px,calc(100svh - 370px),800px)}
+.immersive header{display:none}
+.immersive .chapterKicker{display:none}
+.immersive .heading{min-height:72px;padding:9px 0;gap:12px}
+.immersive #titleBlock{margin-right:auto}
+.immersive h1{font-size:clamp(23px,2.15vw,34px)}
+.immersive #exitStage{display:flex;white-space:nowrap;background:var(--card);border:1px solid var(--border)}
+.immersive.quizMode main{margin-top:0}
+.immersive .study h2{font-size:clamp(21px,2vw,32px)}
+.immersive aside{height:calc(100svh - 108px)}
+@keyframes showStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideTerm{from{opacity:.35;transform:translateX(-11px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .stepText.enterStep,.study details[open]>.explanation,.study details[open]>.fact,.study details[open]>h2,.think,.quiz h2{animation:showStep .27s ease-out both}
+ .enterStep .deduce{animation:slideTerm .33s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Projectors and tablets. Leave enough room for the graph and the lesson controls together. */
+@media(min-width:1420px){
+ .identity strong{font-size:25px}
+ .study{padding:26px 30px}
+ .formulaCard{padding:14px 23px 17px}
+ .figTitle{font-size:20px}
+ .heading #markBar button,.legend,.compact{font-size:16px}
+ .controls{padding-bottom:21px}
+ .study summary{font-size:19px}
+ .thinkHead b,.param label{font-size:18px}
+}
+@media(max-height:780px) and (min-width:761px){
+ body{--chartH:clamp(236px,calc(100svh - 406px),378px);--pad:16px}
+ header{min-height:62px}
+ .heading{padding-block:11px;min-height:88px}
+ .heading h1{margin-top:1px;font-size:clamp(24px,2.4vw,31px)}
+ .figureHead{min-height:50px;padding-block:7px}
+ .controls{padding-block:4px 12px}
+ .transport{margin-top:0}
+ .study{min-height:calc(var(--chartH) + 162px)}
+ .study h2{margin:4px 0 12px;font-size:clamp(18px,1.7vw,23px)}
+ .study summary{min-height:49px;padding:7px 0}
+ .formulaCard{gap:3px;padding-block:6px;margin-bottom:9px}
+ .mathLine{min-height:53px;font-size:clamp(21px,6.3cqw,28px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(16px,5.2cqw,25px)}
+ .legendRow{margin-top:0}
+ footer{padding-block:11px}
+ body.immersive{--chartH:clamp(240px,calc(100svh - 325px),500px)}
+}
+@media(max-width:1120px){
+ body{--page:95%;--pad:17px}
+ header{padding:0 2.5vw}
+ #crumb{display:none}
+ .identity strong{margin-right:0}
+ .utilities{gap:0}
+ nav button{padding-inline:13px}
+ .heading #markBar button{padding-inline:9px}
+ .study h2{font-size:20px}
+ .transport{gap:3px}
+ .transport .compact{padding-inline:7px}
+ .formulaCard{padding-inline:12px}
+ .legend{font-size:13px;padding:3px 4px}
+ .figTools{gap:4px}
+ .compareOn .transport .compact span{display:none}
+}
+@media(max-width:1000px){
+ body{--page:96%;--pad:15px}
+ .split{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+ .compareOn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study h2{font-size:19px}
+ #teacher{max-width:6.8em}
+ header{padding:0 2%;grid-template-columns:1fr auto 1fr}
+ header .identity{gap:3px}
+ .identity strong{gap:6px;font-size:21px}
+ #menu{font-size:14px;padding:5px 9px;margin-left:7px}
+ .utilities button{padding:6px 7px}
+ nav{order:0;width:auto}
+ nav button{font-size:15px;padding-inline:11px}
+ header .separator{display:none}
+ .heading #markBar button{font-size:14px;gap:5px;padding-inline:7px}
+ .heading #markBar .iconBtn{width:34px}
+ .heading #markBar .symbol{width:17px}
+ .heading #markBar .separator{margin:0 2px}
+ .figureHead{padding-inline:12px}
+ .figTitle{font-size:17px;gap:6px}
+ .compact{padding-inline:7px}
+ .transport .compact{font-size:14px;padding-inline:6px}
+ .transport .primary{padding-inline:12px;font-size:15px}
+ output span{font-size:13px}
+ output{font-size:16px;gap:5px}
+ output b{font-size:18px}
+ .progress{gap:10px;left:45%}
+ .legendRow{gap:3px}
+ .choices:has(button:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .formulaCard{padding-inline:11px}
+ .study summary{font-size:16px}
+ .boardHead,.boardFoot{padding-inline:6px;gap:0}
+ .boardHead .separator,.boardFoot small{display:none}
+ .boardFoot{justify-content:center}
+ aside{flex:.9}
+ .immersive #exitStage{font-size:0;gap:0;padding-inline:11px}
+}
+@media(max-width:920px){
+ .heading #markBar button{padding-inline:6px}
+ .utilities .iconBtn{width:34px}
+ .transport .compact span,.figTools .compact span{display:none}
+ .transport .compact{width:38px}
+ .figTools .compact{width:38px}
+ #board{font-size:0!important;gap:0;padding:8px 9px}
+ .split .grid{max-height:440px}
+ .compareOn .grid{max-height:365px}
+ .immersive .split .grid{max-height:530px}
+ .immersive .heading h1{font-size:22px}
+ .progress button{width:19px}
+ .param{gap:10px}
+ .formulaCard{padding-inline:10px}
+ .mathLine{font-size:clamp(19px,7cqw,27px)}
+ .math3,.math5,.math6,.math7,.math8,.math9{font-size:clamp(14px,5.05cqw,23px)}
+ .compareOn .figTitle>.symbol{display:none}
+}
+@media(min-width:761px) and (max-width:920px) and (orientation:portrait){
+ body{--chartH:363px;--pad:16px}
+ .heading{min-height:104px}
+ .study h2{font-size:20px}
+ .heading h1{font-size:25px}
+ .transport{flex-wrap:wrap}
+ .study{min-height:555px}
+ .immersive{--chartH:425px}
+}
+@media(max-width:760px){
+ body{--page:94%;--pad:15px;--gap:13px;--chartH:clamp(250px,73vw,358px)}
+ header{grid-template-columns:auto 1fr;gap:6px;padding:8px 3% 9px}
+ header nav{grid-column:1/-1;order:4;margin:0;width:100%}
+ header nav button{flex:1;font-size:15px}
+ .identity strong{font-size:19px;letter-spacing:0}
+ .identity strong>svg{width:31px;height:31px}
+ #menu{min-height:35px;padding:3px 7px;margin-left:6px;font-size:14px}
+ #menu svg{display:none}
+ #teacher{font-size:14px;max-width:6.3em}
+ .heading{min-height:0;padding:16px 0 0;gap:11px;flex-wrap:wrap}
+ .heading h1{font-size:clamp(22px,6vw,27px);margin:3px 0}
+ .chapterKicker{font-size:13px}
+ #titleBlock{flex:1 1 100%}
+ .heading #markBar:not([hidden]){width:100%;justify-content:space-between;border-radius:13px;padding:4px;gap:0}
+ .heading #markBar button{font-size:14px;min-height:36px;padding:5px 6px;gap:4px}
+ .heading #markBar .iconBtn{width:31px}
+ .heading #markBar .separator{display:none}
+ .heading #markBar .symbol{height:16px;width:16px}
+ main{margin-top:12px}
+ main .split{grid-template-columns:minmax(0,1fr)}
+ .split .experiment{position:relative;top:0}
+ .figureHead{min-height:51px;padding:7px 13px}
+ .figTitle{font-size:16px}
+ .figTools .compact span{display:inline}
+ .figTools .compact{min-width:35px;width:auto;font-size:13px}
+ .figTools .compact:has(~.compact ~.compact) span{display:none}
+ .controls{padding:4px 13px 12px}
+ .param label{font-size:15px}
+ .param b{font-size:16px;min-width:62px}
+ .transport{margin:0;gap:4px}
+ output{font-size:15px;gap:4px}
+ output span{font-size:13px}
+ .transport .primary{padding-inline:12px}
+ .study{min-height:0}
+ .study h2{margin:6px 0 13px;font-size:20px;line-height:1.6}
+ .formulaCard{margin-bottom:8px;min-height:178px;padding:8px 14px 11px}
+ .legendRow{gap:4px}
+ .legend{font-size:14px;padding-inline:6px}
+ .study summary{font-size:17px;min-height:52px;padding-block:8px}
+ .study details h2,.quiz .option{font-size:18px}
+ .quiz .row:first-child small{margin:0;flex-basis:100%;font-size:14px}
+ .quiz .row:first-child{gap:7px}
+ .quiz select,.quiz #examOnly{font-size:14px;padding-inline:6px}
+ .quizTitle .tag{font-size:14px;letter-spacing:0}
+ .quiz h2{font-size:20px}
+ .quiz p:not(.tag){font-size:17px}
+ aside:not([hidden]){position:fixed;inset:auto 0 0;width:100%;top:auto;height:65svh;max-height:92svh;z-index:10;border-radius:18px 18px 0 0;box-shadow:0 -15px 75px #142e4238;padding-bottom:env(safe-area-inset-bottom)}
+ .boardHead,.boardFoot{justify-content:space-between;padding-inline:9px}
+ .boardHead b{margin-right:0}
+ .boardHead .separator,.boardFoot small{display:block}
+ .immersive .heading{flex-wrap:wrap;padding-top:10px;padding-bottom:0}
+ .immersive #titleBlock{flex:1 1 calc(100% - 76px)}
+ .immersive #markBar{order:4}
+ .quizMode:not(.immersive) .heading{display:none}
+ .quizMode.immersive .heading{min-height:55px}
+ .quizMode.immersive main{margin-top:10px}
+ body.immersive{--chartH:clamp(270px,86vw,430px)}
+ footer{gap:7px;padding-block:11px 18px}
+ footer button{font-size:15px;gap:5px}
+ footer .primary{padding-inline:13px}
+ .progress{position:static;transform:none;justify-content:center;width:100%;order:-1;gap:10px}
+ .progress button{width:clamp(16px,6.3vw,32px);min-height:34px}
+ .progress b{font-size:16px}
+}
+@media(max-width:415px){
+ .heading #markBar button{font-size:13px;padding-inline:5px}
+ .heading #markBar .iconBtn{width:29px}
+ .legend{font-size:13px;gap:4px}
+ .legend i{width:12px}
+ .legendRow{gap:0}
+ .transport .compact{width:32px;padding:4px}
+ .transport .primary{font-size:14px;padding-inline:9px;gap:5px}
+ .figTitle .symbol{display:none}
+ .compareOn .figTools .compact span{display:none}
+ .boardFoot small{font-size:13px}
+ .boardHead .separator{display:none}
+}
+@media(max-width:365px){
+ #menu{margin-left:2px}
+ #teacher{max-width:5em}
+ .utilities .iconBtn{width:30px;padding-inline:5px}
+ .heading #markBar [data-tool] svg,.figTools .compact span{display:none}
+ .progress button{width:20px}
+ .identity strong{font-size:17px}
+ .boardFoot small{display:none}
+ .transport output span{font-size:12px}
+ .formulaCard{padding-inline:7px}
+ footer button{padding-inline:6px}
+}
+@media(hover:none){.compact:not(.on):hover{background-color:transparent}}
+
+/* A second line keeps the symbolic relation visible while numbers change. */
+.linkTip{color:var(--mut);display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;letter-spacing:0}
+.equation{padding:6px 0}
+.symbolic{text-align:center;font-size:clamp(20px,6.4cqw,31px);color:var(--ink);font-weight:500;line-height:1.5}
+.symbolic+.mathLine{min-height:1.7em;margin:3px auto 1px;font-size:clamp(18px,6.6cqw,30px)}
+.symbolic+.math5{font-size:clamp(14px,5.65cqw,26px)}
+.symbolic+.math7,.symbolic+.math8,.symbolic+.math9{font-size:clamp(15px,5.6cqw,28px)}
+.mathLine .term{padding-inline:.055em}
+.deriveArrow{color:var(--green)}
+.deriveArrow:before{content:'求导';display:block;font-family:var(--font);font-weight:500;font-size:.47em;line-height:.55;text-align:center;margin-top:.3em}
+.deduce s{position:relative;display:inline-block;color:var(--mut);text-decoration:none}
+.deduce s:after{content:"";position:absolute;height:2px;background:var(--orange);border-radius:3px;left:-2px;right:-2px;top:52%;transform:rotate(-23deg);transform-origin:0 50%}
+.deduce .frac s:after{transform:rotate(-40deg);top:78%}
+@keyframes eliminate{0%,28%{scale:0 1}85%,100%{scale:1 1}}
+@media(prefers-reduced-motion:no-preference){.enterStep s:after{animation:eliminate 1s ease both}}
+@container(max-width:325px){
+ .linkTip{display:none}
+ .symbolic+.math5{font-size:5.45cqw;letter-spacing:-.01em}
+ .formulaHead button{font-size:13px}
+ .mathLine{gap:.2em}
+}
+@media(max-height:780px){.equation{padding:0}.symbolic{font-size:clamp(19px,6cqw,28px)}}
+@media(max-width:370px){
+ .transport{gap:1px}
+ .transport .compact{width:29px}
+ .heading #markBar button{padding-inline:3px}
+ .boardHead b{font-size:14px}
+ .boardHead button{min-width:35px;padding:4px}
+}
+
+#stageBoard{display:none}
+.immersive #stageBoard{display:flex;background:var(--card);border:1px solid var(--border);white-space:nowrap}
+.immersive:has(aside:not([hidden])) #stageBoard{background:var(--pale);color:var(--green)}
+body .heading.docked #markBar:not([hidden]){
+ position:fixed;top:max(6px,env(safe-area-inset-top));right:max(3.5vw,calc((100% - var(--max))/2));z-index:8;
+ box-shadow:0 6px 22px #152e4422
+}
+body:has(.heading.docked) summary{scroll-margin-top:76px}
+.lensAim{position:absolute;z-index:3;pointer-events:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--card);transform:translate(-50%,-50%)}
+@media(max-width:1100px){.immersive #stageBoard,.immersive #exitStage{font-size:0;padding-inline:10px;gap:0}}
+@media(max-width:760px){
+ body .heading.docked #markBar:not([hidden]){left:3%;width:94%;right:auto}
+ .immersive #titleBlock{flex-basis:calc(100% - 112px)}
+}
+.param:has(.nudge){gap:10px}
+.param .nudge{min-width:36px;min-height:36px;border:1px solid var(--border);padding:3px}
+.param .nudge:not(:disabled){color:var(--green)}
+.sharedEquation .mathLine{white-space:normal;flex-wrap:wrap;min-height:1.4em;font-size:clamp(20px,7.3cqw,36px);line-height:1.4}
+.sharedEquation .mathLine .term{white-space:nowrap;padding-inline:.1em;line-height:1.3}
+.sharedEquation .symbolic{font-size:clamp(18px,6.1cqw,30px);line-height:1.45}
+.sharedEquation.compound .mathLine{font-size:clamp(16px,5.9cqw,28px)}
+.sharedEquation.compound .symbolic{font-size:clamp(17px,5.65cqw,28px)}
+.sharedEquation .frac{font-size:.96em}
+.sharedEquation .symbolic+.mathLine{margin-top:8px}
+.sharedEquation .symbolic .frac{font-size:.87em}
+@media(max-width:830px){
+ .param:has(.nudge){gap:6px}
+ .param .nudge{min-width:32px}
+ .param:has(.nudge) input[type=range]{min-width:42px}
+}
+@media(max-width:390px){
+ .param:has(.nudge) label{font-size:14px}
+ .param:has(.nudge) b{padding-inline:4px;min-width:49px}
+ .param:has(.nudge){gap:4px}
+}
+
+</style>
+<style>.reviewHead{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 auto 14px;max-width:1040px}
+body.quizMode main{margin-top:16px}
+body.quizMode:not(.immersive) .heading{display:flex;padding:0}
+body.quizMode #titleBlock{width:100%}
+.reviewHead h1{font-size:30px;letter-spacing:.04em;white-space:nowrap;margin:4px 0}
+.reviewHead .chapterKicker{font-size:14px;white-space:nowrap}
+.reviewTrail{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;max-width:740px}
+.reviewTrail button{font-size:15px;padding:5px 9px;gap:7px;justify-content:flex-start;min-height:36px}
+.reviewTrail button b{font-size:12px;font-weight:600;opacity:.75}
+.reviewTrail button small{margin-left:auto;font-size:13px;color:inherit}
+.reviewTrail button.now{background:var(--pale);border-color:var(--green);color:var(--green)}
+.examGraph{display:block;width:100%;max-width:395px;max-height:240px;margin:0 auto 10px;background:var(--light);border-radius:14px}
+.quizMode .quiz{max-width:1040px}
+.quizMode .quiz .quizTitle{margin-top:10px}
+.quizMode .quiz h2{margin:12px 0 16px;font-size:clamp(20px,1.73vw,27px);line-height:1.55}
+.quizMode .quiz .option{padding:9px 14px;margin:0 0 9px}
+.quizMode .quiz .reveals:after{content:'';display:table;clear:both}
+.quiz .fact,.quiz .coach{clear:both}
+.topicReport{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin:14px 0}
+@media(min-width:950px){body.quizMode:not(.notes) .quiz .examGraph{float:right;width:43%;margin:0 0 12px 20px}
+.quizMode .quiz .reveals:has(.examGraph) button.option{width:53%}}
+@media(max-width:1100px){.reviewHead{flex-direction:column;align-items:stretch;gap:7px}.reviewHead>div:first-child{display:flex;align-items:center;justify-content:space-between}.reviewHead h1{font-size:22px}.reviewTrail{max-width:none}}
+@media(max-width:760px){.reviewTrail{display:none}.reviewHead{margin-bottom:6px}.examGraph{height:162px}.quizMode main{margin-top:8px}.quizMode .quiz .row:first-child{gap:6px}.quizMode .quiz select,.quizMode .quiz #hnOnly{font-size:14px;padding:5px 7px}.quizMode .quiz .quizTitle .tag{font-size:13px}.quizMode .quiz .option{padding:7px 10px}.quizMode #titleBlock:empty{display:none}}
+@media(max-width:400px){.reviewHead .chapterKicker{font-size:12px}.quizMode .quiz select{max-width:45%}}
+
+body.quizMode .reviewHead{margin:16px auto 0}
+body.quizMode .quiz .reveals{display:flow-root}
+body.quizMode .quiz .examGraph{shape-outside:margin-box}
+body.quizMode .quiz .option{margin-bottom:10px}
+body.quizMode .quiz .fact{margin-top:10px}
+@media(min-width:761px) and (max-width:1100px){.reviewHead{display:grid;grid-template-columns:185px 1fr}.reviewHead>div:first-child{display:block}}
+@media(max-width:760px){body.quizMode .reviewHead{margin:8px auto 0}body.quizMode .quiz{padding:14px}}
+@media(min-width:950px){body.quizMode:has(aside:not([hidden])) .quiz .examGraph{float:none;width:90%;margin:0 auto 12px}body.quizMode:has(aside:not([hidden])) .quiz .option{width:100%}}
+
+@media(min-width:761px) and (max-width:920px){.reviewHead{grid-template-columns:150px 1fr}.reviewTrail button{padding-inline:6px;font-size:14px}.reviewHead .chapterKicker{font-size:13px}}
+@media(max-width:760px){body.quizMode .heading{margin-bottom:0}}
+body.quizMode.immersive .reviewTrail{display:none}
+body.quizMode.immersive .reviewHead{margin:0}
+body.quizMode.immersive .chapterKicker{display:none}
+</style>
+<style>.courseJump{font-size:15px;color:var(--green);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--pale);padding:6px 10px;border-radius:10px;font-weight:700;min-height:37px}
+.courseJump:hover,.courseJump:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+.identity button:not(#menu){font-size:14px;padding:5px 9px}
+@media(max-width:1320px){header #crumb{display:none}}
+@media(min-width:761px) and (max-width:1020px){body header{grid-template-columns:auto 1fr auto;padding:7px 10px}header nav{justify-self:center}header .identity strong>svg{display:none}header .identity strong{font-size:18px}header .identity #menu svg{display:none}header #menu,header .courseJump{font-size:14px;padding-inline:5px;margin:0}}
+@media(max-width:760px){body header{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:5px}header .identity{gap:5px}header .identity strong>svg{display:none}header #menu,header .courseJump,header .identity button:not(#menu){font-size:14px;min-height:34px;padding:4px 7px;margin:0}}
+@media(max-width:560px){body header{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}header .identity,header .utilities{justify-content:space-between;width:100%}header nav{grid-row:2}header .utilities{grid-row:3}body header .identity strong>svg{display:block}header .utilities button{min-height:33px}}
+@media(max-width:345px){body header .identity strong>svg{display:none}}
+</style></head><body>
+<header>
+ <div class="identity">
+  <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+   <rect width="40" height="40" rx="12" fill="#05786b"/>
+   <path d="M6 29Q21 29 30 7" fill="none" stroke="#eafff9" stroke-width="3.1" stroke-linecap="round"/>
+   <path d="M10 34L34 10" stroke="#9bf4d9" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="22" cy="22" r="4.2" stroke="#05786b" stroke-width="1.4" fill="#ffbd53"/>
+  </svg>数境</strong>
+  <span id="crumb">初三数学 <b>/</b> 九上期末复习</span>
+  <a class="courseJump" href="../">圆专章</a><button id="menu" data-symbol="menu">目录</button>
+ </div>
+ <nav aria-label="课堂"><button id="learn" data-symbol="book">考点回顾</button><button id="practice" data-symbol="edit">课堂练习</button></nav>
+ <div class="utilities">
+  <button id="teacher">教师首页</button><span class="separator"></span>
+  <button id="board" data-symbol="board" aria-pressed="false">板书</button>
+  <button id="theme" class="iconBtn" aria-label="切换深浅色" title="切换深浅色" data-symbol="moon"></button>
+  <button id="full" class="iconBtn" data-symbol="expand" aria-label="全屏演示" title="全屏演示"></button>
+ </div>
+</header>
+<div id="warning" role="alert" hidden></div>
+<div class="heading">
+ <div id="titleBlock"></div>
+ <div id="markBar" hidden role="toolbar" aria-label="学习页批注">
+  <button data-tool="move" data-symbol="mouse">操作</button>
+  <button data-tool="pen" data-symbol="pen">手写</button>
+  <button data-tool="high" data-symbol="marker">荧光笔</button>
+  <button data-tool="erase" data-symbol="eraser">橡皮</button>
+  <span class="separator"></span>
+  <button id="backMark" class="iconBtn" data-symbol="undo" aria-label="撤销" title="撤销"></button>
+  <button id="cleanMark" class="iconBtn" data-symbol="trash" aria-label="清空本页批注" title="清空本页批注"></button>
+ </div>
+ <button id="stageBoard" data-symbol="board" aria-label="板书" title="板书">板书</button>
+ <button id="exitStage" data-symbol="shrink" aria-label="退出全屏">退出全屏</button>
+</div>
+<main>
+ <article></article>
+ <aside hidden aria-label="演算板">
+  <div class="boardHead"><b>演算板</b>
+   <button id="ink" class="on" data-symbol="pen" aria-label="笔" title="笔"></button>
+   <button id="rub" data-symbol="eraser" aria-label="橡皮" title="橡皮"></button>
+   <button id="pan" data-symbol="hand" aria-label="移动画布" title="移动画布"></button>
+   <span class="separator"></span>
+   <button id="undo" data-symbol="undo" aria-label="撤销板书" title="撤销"></button>
+   <button id="clearBoard" data-symbol="trash" aria-label="清空板书" title="清空"></button>
+   <button id="exitBoard" data-symbol="x" aria-label="关闭演算板" title="关闭演算板"></button>
+  </div>
+  <canvas aria-label="手写区域，双指移动和缩放"></canvas>
+  <div class="boardFoot"><small>双指移动、缩放</small><button id="zoomOut" data-symbol="minus" aria-label="缩小"></button><button id="actual" title="恢复原始比例">100%</button><button id="zoomIn" data-symbol="plus" aria-label="放大"></button><button id="fitBoard">看全板</button></div>
+ </aside>
+</main>
+<footer></footer>
+<dialog id="catalog" aria-label="九上期末复习目录"><div class="row"><b>九上期末复习 · 课程目录</b><button class="iconBtn" aria-label="关闭目录" data-symbol="x" onclick="this.closest('dialog').close()"></button></div><section></section></dialog>
+<dialog id="desk" aria-label="教师工作台"></dialog>
+<script>const $=selector=>document.querySelector(selector),el=id=>document.getElementById(id)
+const bind=(id,fn)=>el(id).onclick=fn
+// Small line icons stay sharp when projected, without a network or icon font.
+const symbols={
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ edit:'M12 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-6M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3',
+ menu:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+ board:'M3 4h18v13H3zM8 21l2-4m4 0 2 4M7 13l4-5 2 4 4-4',
+ moon:'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
+ shrink:'M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5',
+ mouse:'M4 3l17 8-7 2 5 6-3 2-5-6-3 6Z',
+ pen:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Z M15 5l4 4M4 16l4 4',
+ marker:'M4 18l4-4-1-2L17 2l5 5-10 10-2-1-4 4ZM7 12l5 5M3 22h14',
+ eraser:'M9 20l-6-6L14 3l7 7-10 10H9ZM7 10l7 7M11 20h10',
+ undo:'M9 4L3 10l6 6M3 10h11q7 0 7 6v3',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6',
+ hand:'M7 12V6a1.6 1.6 0 0 1 3.2 0V4a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v6a7 7 0 0 1-12.7 4L3 12q-1-3 2-2l2 2ZM10.2 6v4m3.2-5v5m3.2-4v5',
+ x:'M6 6l12 12M18 6 6 18',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 12l6-6m-5 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+ stacks:'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4',
+ graph:'M3 3v18h18M6 16q10 0 13-12M8 19 20 7',
+ zoom:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5',
+ compare:'M3 5h7v14H3zM14 5h7v14h-7z',
+ play:'M7 4L20 12 7 20Z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',replay:'M4 10a8 8 0 1 1 1 7M4 4v6h5M11 9l4 3-4 3Z',
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6l-2-2m2 2 2-2',
+ formula:'M5 19V5h14M5 12h7M17 15v6m-3-3h6',
+ example:'M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h5',
+ steps:'M3 18h6v-5h6V8h6M17 4l4 4-4 4',
+ left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+ eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ hide:'M3 3l18 18M9 5q7-3 13 7l-3 4M5 7l-3 5q6 10 14 6M9 10a3 3 0 0 0 5 5',
+ tap:'M10 13V5a1.8 1.8 0 0 1 3.6 0v5l6 2v4a5 5 0 0 1-5 5h-2L5 14q-1-4 2-3l3 2M6 6a6 6 0 0 1 12 0',
+ check:'M4 12l5 5L20 6',swap:'M4 8h16l-4-4m4 12H4l4 4',
+ pin:'M12 21v-5M5 16l4-5V5H7V3h10v2h-2v6l4 5Z',
+ line:'M3 17l5-5 4 4 9-10M16 6h5v5'
+}
+function icon(name,size=19){
+ return '<svg class="symbol" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[name]+'"/></svg>'
+}
+for(const b of document.querySelectorAll('[data-symbol]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.symbol))
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+function announce(msg){
+ let n=el('notice')
+ if(!n){n=document.createElement('div');n.id='notice';n.setAttribute('role','status');document.body.append(n)}
+ n.textContent=msg;n.hidden=false;clearTimeout(n.timeout);n.timeout=setTimeout(()=>n.hidden=true,2100)
+}
+bind('theme',()=>{
+ const dark=document.body.classList.toggle('dark')
+ el('theme').innerHTML=icon(dark?'sun':'moon')
+ el('theme').setAttribute('aria-pressed',dark)
+ if(typeof repaint==='function')repaint()
+})
+function setStage(on){
+ document.body.classList.toggle('immersive',on)
+ el('full').setAttribute('aria-pressed',on)
+}
+async function toggleStage(){
+ if(document.body.classList.contains('immersive')){
+  setStage(false)
+  if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+ }else{
+  setStage(true)
+  scrollTo(0,0)
+  try{await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{/* Page layout alone still offers presentation mode. */}
+ }
+}
+bind('full',toggleStage);bind('exitStage',toggleStage)
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setStage(false)})
+bind('menu',()=>{stop();el('catalog').showModal();el('catalog').querySelector('.on')?.scrollIntoView({block:'nearest'})})
+el('catalog').addEventListener('click',e=>{
+ if(e.target!==el('catalog'))return
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+})
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||$('dialog[open]'))return
+ if(!$('aside').hidden)el('board').click()
+ else if($('.zoomOn'))$('.zoomOn .lensButton')?.click()
+ else if($('.compareOn'))el('compare').click()
+ else if(document.body.classList.contains('immersive'))toggleStage()
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+
+bind('stageBoard',()=>el('board').click())
+// Keep the pen controls reachable while the class works through a long solution.
+let dockFrame=0
+function dockTools(){
+ if(dockFrame)return
+ dockFrame=requestAnimationFrame(()=>{
+  dockFrame=0
+  const bar=el('markBar'),heading=$('.heading')
+  if(!bar||!heading)return
+  if(bar.hidden||scrollY<30){
+   heading.classList.remove('docked');heading.style.minHeight='';return
+  }
+  const rect=heading.getBoundingClientRect(),fixed=heading.classList.contains('docked')
+  if(!fixed&&rect.bottom<55){
+   heading.style.minHeight=rect.height+'px'
+   heading.classList.add('docked')
+  }else if(fixed&&rect.bottom>64){
+   heading.classList.remove('docked');heading.style.minHeight=''
+  }
+ })
+}
+window.addEventListener('scroll',dockTools,{passive:true})
+window.addEventListener('resize',dockTools)
+</script>
+<script>// Keep the existing portable {pen,p} stroke format. Camera coordinates are session-only.
+const notes={},canvas=$('aside canvas'),ctx=canvas.getContext('2d')
+let key='',line=null
+const scratch=(()=>{
+ const held=new Map(),views=new Map(),unit=640
+ let mode='ink',gesture=null,cam={x:0,y:0,z:1},frame=0
+ const bounds=(v,a,b)=>Math.min(b,Math.max(a,v))
+ const project=p=>[(p.x-cam.x)/(unit*cam.z),(p.y-cam.y)/(unit*cam.z)]
+ function position(e){
+  const box=canvas.getBoundingClientRect()
+  return {x:e.clientX-box.left,y:e.clientY-box.top}
+ }
+ function fit(){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+  for(const l of notes[key]||[])for(const [x,y] of l.p){
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)
+  }
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!Number.isFinite(x0)){cam={x:0,y:0,z:1}}
+  else{
+   const z=bounds(Math.min((w-48)/((x1-x0)*unit||1),(h-48)/((y1-y0)*unit||1)),0.0000001,1.5)
+   cam={x:w/2-(x0+x1)*unit*z/2,y:h/2-(y0+y1)*unit*z/2,z}
+  }
+  views.set(key,cam);schedule()
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+ function paint(){
+  frame=0
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  if(!views.has(key))fit()
+  const d=Math.min(devicePixelRatio,2)
+  if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d)
+  if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d)
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+  ctx.lineCap=ctx.lineJoin='round'
+  const scale=unit*cam.z,blue=document.body.classList.contains('dark')?'#88bdff':'#2061c3'
+  for(const l of notes[key]||[]){
+   ctx.globalCompositeOperation=l.pen?'source-over':'destination-out'
+   ctx.strokeStyle=blue;ctx.lineWidth=(l.pen?2.6:27)*Math.max(.15,cam.z);ctx.beginPath()
+   for(const [x,y] of l.p)ctx.lineTo(cam.x+x*scale,cam.y+y*scale)
+   ctx.stroke()
+  }
+  let gap=23*cam.z
+  while(gap<14)gap*=2
+  while(gap>36)gap/=2
+  canvas.style.backgroundSize=gap+'px '+gap+'px'
+  canvas.style.backgroundPosition=(cam.x%gap-gap/2)+'px '+(cam.y%gap-gap/2)+'px'
+  el('actual').textContent=(cam.z<.01?'<1':Math.round(cam.z*100))+'%'
+  el('undo').disabled=el('clearBoard').disabled=!notes[key]?.length
+ }
+ function zoom(z,c={x:canvas.clientWidth/2,y:canvas.clientHeight/2},anchor=project(c)){
+  cam.z=bounds(z,Math.min(cam.z,.08),8)
+  cam.x=c.x-anchor[0]*unit*cam.z;cam.y=c.y-anchor[1]*unit*cam.z;schedule()
+ }
+ function pair(){
+  const [a,b]=held.values()
+  return {center:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ }
+ function cancel(){held.clear();gesture=null;line=null}
+ function change(page){
+  cancel();key=page;notes[key]??=[]
+  cam=views.get(key)||{x:0,y:0,z:1}
+  schedule()
+ }
+ function setMode(next){
+  mode=next;cancel()
+  for(const id of ['ink','rub','pan']){
+   el(id).classList.toggle('on',id===mode);el(id).setAttribute('aria-pressed',id===mode)
+  }
+  canvas.style.cursor=mode==='pan'?'grab':'crosshair'
+ }
+ for(const id of ['ink','rub','pan'])bind(id,()=>setMode(id))
+ setMode('ink')
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||held.size>=2||[...held.values()].some(p=>p.pen))return
+  if(e.pointerType==='pen'&&held.size){if(line)notes[key].pop();cancel()}
+  e.preventDefault();canvas.setPointerCapture(e.pointerId)
+  const p=position(e);p.pen=e.pointerType==='pen';held.set(e.pointerId,p)
+  if(held.size===2){
+   if(line){if(line.p.length<=4||performance.now()-gesture.time<160)notes[key].pop();line=null}
+   const {center,distance}=pair()
+   gesture={distance,z:cam.z,anchor:project(center)};schedule();return
+  }
+  gesture={time:performance.now(),anchor:project(p)}
+  if(mode==='pan')return
+  const pt=project(p)
+  line={pen:mode==='ink',p:[pt,pt]}
+  notes[key].push(line);schedule()
+ }
+ canvas.onpointermove=e=>{
+  if(!held.has(e.pointerId))return
+  const p=position(e);Object.assign(held.get(e.pointerId),p)
+  if(held.size===2){
+   const {center,distance}=pair()
+   zoom(gesture.z*distance/gesture.distance,center,gesture.anchor)
+  }else if(line){
+   const pts=e.getCoalescedEvents?.()
+   for(const pt of pts?.length?pts:[e])line.p.push(project(position(pt)))
+   schedule()
+  }else if(gesture)zoom(cam.z,p,gesture.anchor)
+ }
+ function finish(e){
+  if(!held.has(e.pointerId))return
+  if(line&&e.type==='pointerup')line.p.push(project(position(e)))
+  held.delete(e.pointerId);line=null
+  gesture=held.size?{anchor:project(held.values().next().value)}:null;schedule()
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finish
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault();zoom(cam.z*Math.exp(-e.deltaY*.0015),position(e))
+ },{passive:false})
+ bind('zoomIn',()=>zoom(cam.z*1.3));bind('zoomOut',()=>zoom(cam.z/1.3))
+ bind('actual',()=>zoom(1));bind('fitBoard',fit)
+ bind('undo',()=>{cancel();notes[key]?.pop();schedule()})
+ bind('clearBoard',()=>{if(confirm('清空当前页板书？')){cancel();notes[key]=[];fit()}})
+ function toggle(){
+  stop();cancel()
+  const a=$('aside');a.hidden=!a.hidden
+  el('board').classList.toggle('on',!a.hidden);el('board').setAttribute('aria-pressed',!a.hidden)
+  if(!a.hidden){if($('.compareOn'))el('compare').click();schedule()}
+ }
+ bind('board',toggle);bind('exitBoard',toggle)
+ new ResizeObserver(schedule).observe(canvas)
+ return {schedule,change,clear(){cancel();views.clear();setMode('ink');el('board').setAttribute('aria-pressed','false')}}
+})()
+function repaint(){scratch.schedule()}
+function pageKey(k){scratch.change(k)}
+</script>
+<script>const chapters=['图形的相似','锐角三角函数','一元二次方程','二次函数','反比例函数','圆']
+const levels=['基础','进阶','挑战']
+const labs=[
+[0,'平行线与比例','截线沿三角形的两边移动，哪些比始终相等？',['截取百分比',20,90,55,5],'DE ∥ BC 时，AD/AB = AE/AC = DE/BC。','同一个顶点出发，分清整条边与余下的部分。','三条平行线截两条直线，第一条的相邻两段长 3、5，另一条全长 24。与 5 对应的段有多长？','把 24 按 3∶5 分配。','24 × 5/8 = 15。','分母用总份数 8。'],
+[0,'相似判定与面积','同一个三角形按倍数放大，面积会按同样倍数变化吗？',['放大倍数',1,3,2,0.1],'相似比为 k，周长比为 k，面积比为 k²。','两角分别相等、三边对应成比例或两边对应成比例且夹角相等，均能判定相似。','两相似三角形周长相差 12，相似比小比大为 3∶5。较大三角形周长是多少？','差 2 份。','每份 6，大三角形占 5 份，周长为 30。','周长与边长同倍变化。'],
+[0,'位似与测量','以 O 为中心放大三角形，顶点沿什么方向运动？',['位似比',0.5,2.5,1.5,0.1],'中心、原像点和像点共线。对应边平行或共线。','以原点为中心，同侧位似将两个坐标同乘 k，异侧同乘 −k。','照片里 1.8 m 的人高 3 cm，同一竖直平面内旗杆高 20 cm。正面拍摄时旗杆实际多高？','实际高度比等于照片高度比。','1.8 × 20 ÷ 3 = 12 m。','比较前先确认比例尺相同。'],
+[1,'边角关系','固定斜边，改变锐角，哪条直角边越来越长？',['角度',10,80,37],'sin A = 对边/斜边，cos A = 邻边/斜边，tan A = 对边/邻边。','先标直角找斜边，再站在角 A 的位置分清对边、邻边。','直角三角形中，∠C = 90°，AC = 12，AB = 13。求 sin B。','相对角 B 的边是 AC。','sin B = AC/AB = 12/13。','换一个锐角，对边和邻边互换。'],
+[1,'特殊角与互余','角度从 30° 切换到 60°，正弦和余弦发生什么变化？',['角度',30,60,45,15],'sin A = cos(90° − A)，sin²A + cos²A = 1。','正方形的一半给出 45°，等边三角形的一半给出 30° 和 60°。','若 sin(2α) = cos 20°，且 2α 是锐角，求 α。','将右边换成正弦。','sin(2α) = sin 70°，所以 α = 35°。','确认 2α 在锐角范围内。'],
+[1,'仰角、坡度与测高','站在离树 12 m 的位置测量，仪器高 1.5 m，树顶仰角能告诉我们什么？',['仰角',15,65,40],'高度差 = 水平距离 × tan α。','坡度是竖直高度与水平距离的比，仰角从水平线向上量。','坡度为 1∶2.4 的直坡长 13 m。坡顶比坡底高多少？','将比化为 5∶12。','两直角边和斜边之比为 5∶12∶13，高 5 m。','坡长是斜边。'],
+[2,'因式分解与配方','固定一个零点 2，移动另一个零点。什么时候只有一个交点？',['第二个根',-4,5,-1],'积为零时，至少一个因式为零。','分解、开方、配方和公式法都可以求解。先检查是否能提取公因式。','解 (x + 1)² = 3(x + 1)。','移项后提取 x + 1。','(x + 1)(x − 2) = 0，得 x = −1 或 2。','直接约去 x + 1 会丢根。'],
+[2,'根的判别与关系','上下移动 y = x² − 2x + c，实根个数何时改变？',['常数 c',-4,5,1],'Δ = b² − 4ac。两实根之和为 −b/a，积为 c/a。','先验 a ≠ 0，再判断 Δ 的符号。只有存在实根时，才在实数范围内使用根与系数关系。','x² + 2x − 7 = 0 的两根互为相反数吗？','相反数相加为 0。','Δ = 32，两根之和为 −2，不互为相反数。','根的和与一次项系数在首项系数为 1 时互为相反数。'],
+[2,'方程建模','基数 100 连续两期按同一比率变化，第二期的增量还一样吗？',['每期变化率',-30,50,20,5],'两期后的量 = 初始量 × (1 + r)²。','下降时 r 为负数。应用题应检验单位、范围与实际意义。','某校社团成员每两人互送一张贺卡，共送 72 张。共有几人？','每人送出 n − 1 张。','n(n − 1) = 72，解得 9 或 −8，取 9。','互送和握手计数不同。'],
+[3,'顶点、对称与平移','拖动顶点，观察 y = (x − h)² − 2 的对称轴。',['水平位移',-3,3,1,0.5],'y = a(x − h)² + k 的顶点是 (h, k)，对称轴是直线 x = h。','a 决定开口方向与宽窄。顶点式里，令括号为零可确定横坐标。','y = 3(x + 1)² + 5 和 y = 3x² 的开口大小相同吗？','比较二次项系数。','两者二次项系数都是 3，图象可通过平移重合。','平移不改变形状。'],
+[3,'图象、方程与不等式','水平线 y = m 在什么高度与抛物线相遇两次？',['直线高度',-3,6,2],'两图象交点的横坐标满足两个函数值相等。','比较高低判断不等式，交点是区间的分界点。','y = x² 与 y = x + 2 在哪里相交？','令 x² = x + 2。','(x − 2)(x + 1) = 0，交点为 (−1,1) 和 (2,4)。','交点坐标还要代入求纵坐标。'],
+[3,'实际问题与最值','周长 20 m 的矩形，如何选一条边使面积最大？',['一边长',1,9,3,0.5],'S = x(10 − x) = 25 − (x − 5)²。','先写出自变量的实际范围，再看顶点能否取到。','某商品单价 x 元，销量 80 − x，成本 20 元。何时利润最大？','用每件利润乘销量。','利润 = (x − 20)(80 − x) = 900 − (x − 50)²，定价 50 元。','收入和利润要分清。'],
+[4,'反比例函数的性质','把点 P 沿双曲线移动，矩形的面积跟着变化吗？',['横坐标',1,8,3,0.5],'y = k/x，k ≠ 0，x ≠ 0。坐标乘积恒为 k。','k 为正时，两支在第一、三象限，每支递减。k 为负时，两支在第二、四象限，每支递增。','y = (m − 2)/x 的图象在第二、四象限，m 能否取 2？','系数应为负数。','m − 2 < 0，即 m < 2，不能取 2。','判断增减性必须限定在同一支上。'],
+[4,'一次与反比例综合','直线 y = x 与双曲线 y = k/x 的两个交点有什么关系？',['系数 k',1,16,4],'联立时先排除 x = 0，解后代回检验。','直线过原点时，若有两个交点，它们关于原点对称。','y = −2x 与 y = 8/x 能相交吗？','比较两张图象经过的象限。','直线过第二、四象限及原点，双曲线在第一、三象限，没有交点。','乘以 x 解不等式必须分正负。'],
+[5,'弦、弧与圆周角','半径为 5，弦所对的圆心角逐渐增大，圆周角如何改变？',['圆心角',30,180,110,5],'同弧所对圆周角等于圆心角的一半。','过圆心且垂直弦的直线平分弦。直径所对的圆周角是直角。','弦 AB 长为半径，点 P 在优弧 AB 上，求 ∠APB。','连接 OA、OB 判定等边三角形。','∠AOB = 60°，所以 ∠APB = 30°。','看清圆周角所对的是哪一段弧。'],
+[5,'切线、弧长与扇形','半径为 6 的扇形沿圆周展开，如何由弧长算面积？',['展开角',30,330,90,15],'ℓ = nπr/180，S = ℓr/2。切点处的半径垂直于切线。','先辨认题目中的半径和角度，再区分长度与面积。','扇形弧长是半径的 2 倍，面积 49 cm²，求半径。','将 ℓ = 2r 代入面积公式。','49 = r²，取正值 r = 7 cm。','弧长不等于扇形周长。']
+]
+const parentLab=[-1,0,1,-1,3,3,-1,6,6,7,9,9,-1,12,1,14]
+
+// Stable question IDs. Append to preserve classroom records.
+const papers=[
+["2024 湖南省","https://kaosj.com/papers/2024/07/2024-zhongkao-math-hunan-7599321075-paper/"],
+["2025 湖南长沙","https://kaosj.com/papers/2025/07/2025-zhongkao-math-hunan-changsha-c3362502e9-paper/"],
+["2023 湖南长沙","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-changsha-fc80c7f755-paper/"],
+["2023 湖南邵阳","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-0bb8fb9bd2-paper/"],
+["2023 湖南张家界","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-5213290517-paper/"],
+["2023 湖南郴州","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-1e32c99763-paper/"],
+["2023 湖南娄底","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-b93aa91dcd-paper/"],
+["2023 湖南岳阳","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-0c46e48cee-paper/"],
+["2023 湖南常德","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-e4b97d1b56-paper/"],
+["2023 湖南衡阳","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-3bfbfbf14c-paper/"],
+["2022 湖南邵阳","https://kaosj.com/papers/2022/07/2022-zhongkao-math-hunan-68377fdadc-paper/"],
+["2022 湖南张家界","https://kaosj.com/papers/2022/07/2022-zhongkao-math-hunan-97c0039ae5-paper/"],
+["2023 湖南怀化","https://kaosj.com/papers/2023/07/2023-zhongkao-math-hunan-93a75b64da-paper/"]
+]
+const reviewRows=[
+[0,0,"平行截线","在 △ABC 中，D、E 分别在 AB、AC 上，DE ∥ BC。AD = 3，DB = 2，BC = 15，求 DE。",["9","6","10"],0,"先求整边 AB。","AB = 3 + 2 = 5，DE/BC = AD/AB = 3/5，所以 DE = 9。"],
+[0,0,"中位与面积","D、E 分别为 △ABC 的边 AB、AC 的中点。若 △ADE 的面积为 6，四边形 DBCE 的面积是多少？",["18","12","24"],0,"先求大三角形的面积。","相似比为 1∶2，总面积是 6 × 4 = 24，剩余 24 − 6 = 18。","0:9"],
+[0,1,"等腰中点","AB = AC，D、E 分别为 AB、BC 的中点。四边形 ADEC 的周长为 19，BC = 6，求 AB。",["8","6.5","10"],0,"用 AC 表示 DE。","AD = DE = AB/2，EC = 3。周长等于 2AB + 3，所以 AB = 8。","7:23"],
+[0,1,"平行分比","在 △ABC 内，D 在 AB 上，E 在 AC 上，DE ∥ BC。AD∶DB = 2∶3，EC 比 AE 长 4，求 AC。",["12","10","20"],2,"先求 AE 与 EC 的份数差。","AE∶EC = 2∶3，相差一份为 4。整边共 5 份，AC = 20。"],
+[0,2,"梯形交点","梯形 ABCD 中 AB ∥ CD，AB = 4，CD = 10，对角线交于 O。若 AC = 21，则 OC 是多少？",["15","6","14"],0,"找以 O 为顶点的两个相似三角形。","△AOB ∽ △COD，AO∶OC = 4∶10，所以 OC = 21 × 10/14 = 15。"],
+[0,2,"平行等宽","在 △ABC 中沿着从 A 到 BC 的方向作两条平行于 BC 的截线，三段高度相等。三个区域从上到下的面积比是多少？",["1∶2∶3","1∶3∶5","1∶4∶9"],1,"先求三个共顶点三角形的面积比。","高度比为 1∶2∶3，累计面积比为 1∶4∶9。依次相减，得到 1∶3∶5。"],
+[1,0,"夹角判定","△ABC 的边 AB、AC 内分别有点 D、E。补充哪个条件一定能得到 △ADE ∽ △ABC（按所写顺序对应）？",["AD = AE","DE = BC/2","AD/AB = AE/AC"],2,"两个三角形共用哪个角？","∠A 是两组对应边的夹角。夹角相等且两边对应成比例即可判定。","10:18"],
+[1,0,"对应顶点","已知 △PQR ∽ △XYZ，∠Q = 54°，∠Z = 71°，则 ∠P 为多少度？",["54°","55°","71°"],1,"先找 R 的对应角。","R 对应 Z，∠P = 180° − 54° − 71° = 55°。"],
+[1,1,"三边辨形","下列哪组三边能组成与边长为 4、6、7 的三角形相似的三角形？",["6、8、9","8、12、13","9、10.5、6"],2,"从短到长排序后再比较。","6/4 = 9/6 = 10.5/7 = 1.5，三边对应成比例。"],
+[1,1,"同高线比","两个相似三角形的面积分别是 18 和 50。较大三角形最长边上的高为 15，较小三角形最长边上的高是多少？",["5.4","12","9"],2,"对应高之比与相似比相同。","面积比为 9∶25，相似比为 3∶5，对应高为 15 × 3/5 = 9。"],
+[1,2,"直角射影","在 Rt△ABC 中，∠C = 90°，CD 垂直斜边 AB 于 D。AD = 4，DB = 9，则 CD 是多少？",["√13","6.5","6"],2,"比较 △ACD 和 △CBD 的锐角。","两三角形有一组相等的锐角和直角，故相似。AD/CD = CD/DB，CD² = 36，取 6。"],
+[1,2,"双解相似","两个相似的等腰三角形中，第一个的腰为 6、底为 8。第二个有一边长 12，它所有可能的周长之和是多少？",["70","60","80"],0,"分别让 12 对应腰或底。","原周长为 20。若 12 是腰，放大 2 倍；若为底，放大 1.5 倍。两周长相加为 40 + 30 = 70。"],
+[2,0,"同侧位似","把 P(−2,3) 以原点为中心放大为原来的 3 倍，像点与 P 在原点同侧。像点坐标为？",["(6,−9)","(−6,9)","(−5,6)"],1,"同侧时乘正数。","原点为中心，两个坐标分别乘 3，得到 (−6,9)。"],
+[2,0,"模型比例","一座桥的模型按 1∶500 制作，主跨在模型中长 32 cm，实际主跨长多少米？",["16","160","1600"],1,"先统一长度单位。","实际长度为 32 × 500 = 16000 cm，换成米为 160 m。"],
+[2,1,"旋转放大","一个等边三角形每步绕一个顶点顺时针转 60°，同时把边长变为上一步的 2 倍。三步后，面积是原来的几倍？",["8","64","12"],1,"旋转会改变面积吗？","旋转不改变面积，三步后边长扩大 8 倍，面积扩大 8² = 64 倍。","12:16"],
+[2,1,"镜面测高","地面小镜子距塔底 12 m。小华距镜子 1.6 m，眼高 1.5 m，恰好从镜子看到塔尖。小华与塔分居镜子两侧，三者在同一竖直平面内，地面水平。塔高多少米？",["12.8","11.25","10.5"],1,"入射角等于反射角，画两个直角三角形。","两个直角三角形相似，塔高/12 = 1.5/1.6，故高为 11.25 m。"],
+[2,2,"位似中心","A(1,2) 变为 A′(7,8)，B(3,2) 变为 B′(11,8)。若是一次位似，位似中心在哪里？",["(4,5)","(−5,−4)","(−6,−6)"],1,"向量 A′B′ 与 AB 同向且长 2 倍。","设中心为 P，A′ = P + 2(A − P)，所以 P = 2A − A′ = (−5,−4)。代入 B 也成立。"],
+[2,2,"灯影视角","路灯高 6 m，身高 1.5 m 的学生从灯下沿直线匀速走远。学生每秒走 1.2 m，影子的最远端每秒向外移动多少米？",["1.6","0.4","4.8"],0,"区分影长和影端到灯脚的距离。","设人距灯脚 x，影长 s。由相似知 (x + s)/s = 6/1.5 = 4。影端距离为 4x/3，速度是 1.6 m/s。"],
+[3,0,"余弦定位","Rt△ABC 中，∠C = 90°，AC = 6，BC = 8。哪一个值等于 cos A？",["3/5","4/5","3/4"],0,"先用勾股定理求斜边。","AB = 10，cos A = AC/AB = 6/10 = 3/5。","5:14"],
+[3,0,"正切识边","从点 P 沿水平线到 Q 再竖直向上到 R，PQ = 7，QR = 4，则 tan∠QPR 等于多少？",["7/4","4/√65","4/7"],2,"正切只用两条直角边。","相对 P，QR 是对边，PQ 是邻边，所以 tan∠QPR = 4/7。"],
+[3,1,"已知比求比","锐角 α 的正切为 5/12，求 sin α。",["5/13","12/13","5/12"],0,"不妨设两条直角边为 5 和 12。","斜边为 13，正弦等于对边除以斜边，即 5/13。"],
+[3,1,"折叠找边","矩形 ABCD 中，BC = 10。折叠时 D 落在 BC 上的 F，A 在折痕上，sin∠AFB = 3/5。求 FC。",["4","2","6"],1,"折叠保长，AF 等于 AD。","AF = AD = 10，AB = 6，BF = √(100 − 36) = 8，FC = 2。","6:15"],
+[3,2,"面积求比","一直角三角形斜边为 10，面积为 24。设较小的锐角是 α，则 tan α 是多少？",["3/4","4/3","3/5"],0,"设两直角边为 a、b，求它们的和与差。","ab = 48，a² + b² = 100，故 a + b = 14，差的绝对值为 2。两直角边是 6、8，取 6/8。"],
+[3,2,"角平分与正切","在 Rt△ABC 中，∠C = 90°，AC = 8，BC = 6，AD 平分 ∠BAC，D 在 BC 上。求 tan∠CAD。",["3/8","1/3","1/2"],1,"从 D 向 AB 作垂线，比较分成的两个三角形面积。","D 到 AB 和 AC 的距离均为 CD。△ABC 面积 24 = (AB + AC) × CD/2 = 9CD。故 CD = 8/3，再除以 AC 得 1/3。"],
+[4,0,"特殊角抵消","计算 √2 − 2sin45° + (1/2)⁻¹。",["1/2","2","2√2"],1,"先分别化简三角函数和负指数幂。","2sin45° = √2，前两项抵消，(1/2)⁻¹ = 2。","2:17"],
+[4,0,"互余转换","不查表，与 cos 28° 相等的是哪一个？",["sin 28°","tan 62°","sin 62°"],2,"想一想哪个角与 28° 互余。","28° + 62° = 90°，互余两角的正弦和余弦相等。"],
+[4,1,"根式求值","计算 2² − tan60° + 1 − (√3 − 1)⁰。",["3 − √3","4","4 − √3"],2,"确认零次幂的底数不为 0。","tan60° = √3，(√3 − 1)⁰ = 1。代入得 4 − √3。","7:17"],
+[4,1,"反求锐角","锐角 A 满足 2cos A = √3 tan45°。求 sin A + tan A。",["√3/2 + 1","3/2","1/2 + √3/3"],2,"先由余弦确定 A。","cos A = √3/2，所以 A = 30°。sin30° = 1/2，tan30° = √3/3。"],
+[4,2,"平方关系","若 α 是锐角，sin α + cos α = 7/5，则 sin α · cos α 为多少？",["12/25","24/25","7/10"],0,"把已知等式两边平方。","49/25 = 1 + 2sin α cos α，所以乘积为 12/25。"],
+[4,2,"互余乘积","在 △ABC 中，∠C = 90°，tan A + tan B = 5/2，且 A < B。求 tan A。",["2","2/5","1/2"],2,"令 tan A = t，tan B = 1/t。","t + 1/t = 5/2，化为 (2t − 1)(t − 2) = 0。A 较小，故 t < 1，取 1/2。"],
+[5,0,"仪器读高","仪器高 1.6 m，距气球正下方 20 m，观测顶部仰角 21.8°。取 tan21.8° ≈ 0.4，顶部距地面约多少米？",["8","51.6","9.6"],2,"先求顶端与仪器的高度差。","高度差约为 20 × 0.4 = 8 m，另加仪器高得 9.6 m。","7:15"],
+[5,0,"火箭测距","雷达站与发射点在同一水平面。火箭垂直上升到某点时，雷达测得斜距 8 km，仰角 30°。此刻火箭离地多高？",["4√3 km","8√3 km","4 km"],2,"8 km 是斜边。","高度 = 8sin30° = 4 km。","2:19"],
+[5,1,"坡道水平距","坡道从底端向上升高 3 m，坡面与水平面夹角 30°。坡道的水平投影长多少米？",["3√3","6","√3"],0,"用高度除以坡角的正切。","设水平距离 d，3/d = tan30° = √3/3，解得 d = 3√3。"],
+[5,1,"俯角测楼","无人机在离地 48 m 处悬停，测得同一竖直楼房同一侧的楼顶和楼底的俯角依次为 30°、60°。楼高多少米？",["16","24","32"],2,"两次观测的水平距离相同。","水平距离 48/tan60° = 16√3。无人机高出楼顶 16√3 × tan30° = 16 m，楼高为 32 m。","9:23"],
+[5,2,"两站测碑","在纪念碑同侧同一直线上，远近两测点相隔 20 m，仪器等高 1.5 m。测得碑顶仰角为 30° 和 60°，碑高多少米？",["20√3 + 1.5","10√3 + 1.5","10√3"],1,"设近点距碑底 x 米。","x√3 = (x + 20)/√3，得 x = 10，高度差 10√3，加仪器高 1.5。","12:20"],
+[5,2,"航向定位","船从 A 向正东航行 12 km 到 B。灯塔在 A 的北偏东 60° 方向，在 B 的北偏西 45° 方向。灯塔到航线的垂距为多少千米？",["6(√3 + 1)","6√3","6(√3 − 1)"],2,"画垂线分割 AB，设垂距为 h。","两段水平距离为 h tan60° 与 h tan45°。故 h(√3 + 1) = 12，有理化得 6(√3 − 1)。","10:25"],
+[6,0,"开方双根","方程 (x − 3)² = 16 的全部实数解是哪一组？",["1，7","−7，1","−1，7"],2,"开平方时保留两种符号。","x − 3 = ±4，所以 x = 7 或 −1。"],
+[6,0,"二次项识别","关于 x 的方程 (m − 1)x² + 3x = 2 是一元二次方程，m 应满足什么条件？",["m ≠ 1","m ≠ 0","m > 1"],0,"检查二次项的系数。","m − 1 不能为 0，因此 m ≠ 1。负的二次项系数也允许。"],
+[6,1,"配方常数","将 2x² − 12x + 7 = 0 配成 (x − 3)² = a，a 等于多少？",["2","11/2","25/2"],1,"先除以二次项系数。","x² − 6x = −7/2，两边同时加 9，得 a = 11/2。"],
+[6,1,"整式降次","实数 t 满足 t² − 3t + 1 = 0。求 4t² − 12t + 7 的值。",["7","3","11"],1,"不要急着求 t，提取公因数。","t² − 3t = −1，原式等于 4 × (−1) + 7 = 3。","10:16"],
+[6,2,"倒数平方","m 是 x² − 2x − 1 = 0 的一个根。求 m² + 1/m²。",["6","2","4"],0,"先把方程两边同除以非零数 m。","m − 1/m = 2，两边平方得 m² − 2 + 1/m² = 4，所以结果为 6。","6:14"],
+[6,2,"换元根数","方程 (x² − 3x)² − 2(x² − 3x) − 3 = 0 有几个不同的实数解？",["2","4","3"],1,"把相同的二次式整体记为 t。","(t − 3)(t + 1) = 0。x² − 3x = 3 或 −1，判别式分别为 21、5，各有两个实根且不重复。"],
+[7,0,"重根求参","方程 x² − 4x + 2k = 0 有两个相等的实数根。求 k。",["2","4","−2"],0,"令 Δ = 0。","16 − 8k = 0，解得 k = 2。此时左边恰为 (x − 2)²。","0:15"],
+[7,0,"根积反推","x² + mx − 20 = 0 的一个根是 −4。另一个根是多少？",["−5","5","4"],1,"两根乘积与 m 无关。","两根之积是 −20，另一个根为 (−20) ÷ (−4) = 5。","9:16"],
+[7,1,"判别范围","关于 x 的方程 x² − 2x − m = 0 有两个不同的实数根，m 的范围是？",["m ≥ −1","m < 1","m > −1"],2,"“不同”对应严格大于。","Δ = 4 + 4m > 0，所以 m > −1。","4:11"],
+[7,1,"对称式求值","方程 2x² − 5x + 1 = 0 的两个根为 u、v，则 u² + v² 等于多少？",["21/4","23/4","25/4"],0,"用和的平方减两倍的积。","Δ = 17 > 0。u + v = 5/2，uv = 1/2，因此 u² + v² = 25/4 − 1 = 21/4。"],
+[7,2,"韦达筛参","方程 x² + 2mx + m² − m + 2 = 0 有两个不同实根，且两根之和加两根之积为 2。求 m。",["0","0 或 3","3"],2,"由根与系数的关系求候选值，再验 Δ。","−2m + m² − m + 2 = 2，得 m = 0 或 3。Δ = 4m − 8 > 0，故只能取 3。","7:14"],
+[7,2,"两组根排序","已知 m > n > 0。方程 x² + 2x − 3 = m 的根为 a < b，右端改为 n 后根为 c < d。四根顺序如何？",["c < a < b < d","a < b < c < d","a < c < d < b"],2,"配方后，两根离 −1 的距离分别是多少？","(x + 1)² = 4 + m 或 4 + n。前者离 −1 更远，左根更小，右根更大。","9:12"],
+[8,0,"复合增长","校园绿地原有 1000 m²，计划连续两年按相同增长率 r 增至 1440 m²。应列哪个方程？",["1000(1 + 2r) = 1440","1000(1 + r)² = 1440","1000r² = 1440"],1,"第二年以第一年末的面积为基数。","每年乘一次 1 + r，两年后面积是 1000(1 + r)²。","3:17"],
+[8,0,"矩形建模","长方形相框的长比宽多 5 cm，外框围成的面积是 84 cm²。宽是多少厘米？",["12","6","7"],2,"设宽 x，长为 x + 5。","x(x + 5) = 84，整理为 (x − 7)(x + 12) = 0，宽为正，取 7。"],
+[8,1,"客流反推","某景区 2 月接待 1.6 万人，4 月接待 2.5 万人，其间每月增长率相同。3 月接待多少万人？",["2","2.05","1.9"],0,"中间月份人数的平方有何特点？","设 3 月人数为 x 万，x/1.6 = 2.5/x，所以 x² = 4，取正数 2。","5:22"],
+[8,1,"古算运费","一批同价木料共 1800 元。若少取 1 根，用节省的钱恰好支付剩余木料每根 5 元的运费。原有 x 根，应列哪个方程？",["5(x − 1) = 1800","5x(x − 1) = 1800","5x² = 1800"],1,"一根木料的价格是 1800/x。","剩下 x − 1 根。由 5(x − 1) = 1800/x 得 5x(x − 1) = 1800。","4:6"],
+[8,2,"小路重叠","长 30 m、宽 20 m 的矩形花园内修两条互相垂直、分别贯通长和宽的等宽直路，路边平行于花园边。余下绿地 504 m²，路宽多少米？",["1.92","4","2"],2,"把剩余的四块绿地平移拼合。","(30 − x)(20 − x) = 504，得 (x − 2)(x − 48) = 0。路宽小于 20，取 2。"],
+[8,2,"传播层次","首轮有 2 名同学各教会 x 名新同学，第二轮所有已会的同学又各教会 x 名不同的新同学。此后共 50 人会做。第二轮新增多少人？",["32","40","48"],1,"先求每轮总人数的倍数。","2(1 + x)² = 50，得 x = 4。第一轮结束有 10 人，第二轮新增 50 − 10 = 40 人。"],
+[9,0,"识别顶点","抛物线 y = −2(x + 3)² + 4 的顶点和开口方向是哪一组？",["(−3,4)，向下","(3,4)，向下","(−3,−4)，向上"],0,"让平方项等于零。","x = −3 时 y 取最大值 4，二次项系数为负，图象开口向下。"],
+[9,0,"固定对称轴","抛物线 y = ax² + 4ax + 3（a ≠ 0）上两点纵坐标相同，横坐标不同。它们的横坐标之和是多少？",["−2","−4","4"],1,"两点横坐标的平均数就是对称轴的横坐标。","对称轴为 x = −4a/(2a) = −2，横坐标之和为 −4。","3:10"],
+[9,1,"平移两步","将 y = 2x² 先向右平移 3 个单位，再向下平移 5 个单位。新图象与 y 轴交于哪一点？",["(0,−5)","(0,23)","(0,13)"],2,"先写出平移后的顶点式，再令 x = 0。","y = 2(x − 3)² − 5，令 x = 0 得 18 − 5 = 13。"],
+[9,1,"跨轴比较","抛物线 y = −x² + c 上，横坐标为 −3、1、2 的三点纵坐标依次记为 p、q、r。它们的大小顺序为？",["p < q < r","q < r < p","p < r < q"],2,"比较各点到对称轴的距离。","开口向下，离 y 轴越远，纵坐标越小。三点距离依次为 3、1、2，所以 p < r < q。","0:25"],
+[9,2,"系数定号","y = ax² + bx + c 的图象开口向下，对称轴为 x = −1，与 y 轴的交点在原点上方。下列哪个结论正确？",["abc > 0","b > 0","a + c = 0"],0,"把对称轴条件化为 a 与 b 的关系。","a < 0，c > 0。由 −b/(2a) = −1 得 b = 2a < 0，所以 abc > 0。","6:10"],
+[9,2,"互换系数","把 y = 2x² + bx + 3 的二次项系数与常数项交换，一次项不变。若两条抛物线的对称轴相距 1，求两轴距离原点的长度之和。",["6","5","12"],1,"先求出两条轴的横坐标。","两轴为 x = −b/4 和 x = −b/6。两轴间距为 |b|/12 = 1，故 |b| = 12。两轴距原点分别为 3 和 2，和为 5。"],
+[10,0,"交点位置","y = (x − 4)(x + 2) 的图象在 x 轴下方时，x 在什么范围？",["−2 < x < 4","x < −2 或 x > 4","−2 ≤ x ≤ 4"],0,"先找两个零点，判断开口方向。","零点为 −2 和 4，开口向上，两根之间 y < 0，不含端点。"],
+[10,0,"相切常数","抛物线 y = x² − 6x + c 与 x 轴只有一个公共点，这个点的坐标是？",["(6,0)","(0,9)","(3,0)"],2,"唯一交点一定是顶点。","配方得 y = (x − 3)² + c − 9，最低点落在 x 轴上，所以 c = 9，交点为 (3,0)。","5:12"],
+[10,1,"两点定式","直线 y = 2x + 2 与两坐标轴交于 A、B。抛物线 y = x² + bx + c 也过 A、B。求 b + c。",["3","5","1"],1,"先求直线与坐标轴的交点。","截距点为 (−1,0)、(0,2)。代入得 c = 2，1 − b + 2 = 0，所以 b + c = 5。","10:26"],
+[10,1,"平行弦","抛物线的两个零点为 −2 和 6。若图象上 P(1,5) 和 Q 不重合，且 PQ 平行于 x 轴，则 OQ² 为多少？O 为原点。",["26","50","34"],2,"先由两个零点确定对称轴，再反射 P。","对称轴 x = 2，Q 为 (3,5)。所以 OQ² = 3² + 5² = 34。","6:17"],
+[10,2,"交点间距","直线 y = m 与抛物线 y = (x − 1)² − 4 相交于两点，两点距离为 6。求 m。",["9","2","5"],2,"两点各离对称轴 3 个单位。","两点横坐标为 1 ± 3，代入得 m = 3² − 4 = 5。"],
+[10,2,"斜线切触","直线 y = 2x + b 与抛物线 y = x² − 4x + 5 只有一个交点。若把直线上移 2 个单位，新交点的横坐标之差的绝对值是多少？",["2","2√2","4"],1,"把两函数的差配成平方。","联立得 (x − 3)² = 4 + b。原来相切，b = −4。上移 2 后 (x − 3)² = 2，两根之差的绝对值为 2√2。"],
+[11,0,"最高点","小球抛出后 t 秒的高度为 h = −5(t − 2)² + 21（米）。从抛出到最高点，小球上升了多少米？",["20","21","2"],0,"先求初始高度。","t = 0 时高度为 1 m，最高为 21 m，故上升 20 m。"],
+[11,0,"区间最小","当 1 ≤ x ≤ 3 时，y = (x − 5)² + 2 的最小值是多少？",["6","2","18"],0,"顶点的横坐标在允许范围内吗？","区间内离 5 最近的是 3，所以最小值为 4 + 2 = 6。"],
+[11,1,"拱桥净高","桥拱是抛物线，水面处跨度 12 m，拱顶高出水面 6 m。在离拱顶正下方水平距离 3 m 处，净高是多少米？",["3","5","4.5"],2,"把水面中点设为原点。","设 y = ax² + 6。代入 (6,0) 得 a = −1/6。x = 3 时 y = 6 − 9/6 = 4.5。"],
+[11,1,"整数决策","小组制作 x 件展品的评分为 S = −2x² + 14x + 10，x 为 1 至 6 的整数。有几种件数能使评分最高？",["2 种","1 种","3 种"],0,"对称轴可能落在两个整数之间。","对称轴 x = 3.5，开口向下，3 和 4 同样接近对称轴，均取得最高分 34。"],
+[11,2,"竖切面积","抛物线 y = x² + 2x − 8 交 x 轴负半轴于 A(−4,0)，交 y 轴于 C。动点 P 在第三象限的抛物线上，△APC 的最大面积是多少？",["8","4","16"],0,"过 P 作竖线交 AC 于 Q。用 PQ 分割三角形。","AC 为 y = −2x − 8。PQ = −x² − 4x，最大为 4。两侧到 PQ 的水平距离和为 4，面积最大为 4 × 4/2 = 8。","12:24"],
+[11,2,"定底动点","抛物线 y = −x² + 5x 上有点 P，0 < x < 5。其与 x 轴的交点为 O、B。若 △OPB 的面积至少为 15，则 P 的横坐标范围为？",["2 ≤ x ≤ 3","1 ≤ x ≤ 4","0 < x ≤ 2 或 3 ≤ x < 5"],0,"OB = 5，把面积条件转成纵坐标条件。","5y/2 ≥ 15，即 −x² + 5x ≥ 6。整理得 (x − 2)(x − 3) ≤ 0，所以 2 ≤ x ≤ 3。","6:26"],
+[12,0,"弦长频率","同一种弦的振动频率 f 与弦长 L 成反比例。当 L = 0.9 m 时 f = 200 Hz。将弦长调到 0.6 m，频率是多少？",["150 Hz","300 Hz","180 Hz"],1,"两次的 fL 相同。","fL = 200 × 0.9 = 180，新频率为 180/0.6 = 300 Hz。","0:16"],
+[12,0,"分支单调","反比例函数 y = −6/x 上，下列哪一对横坐标从小到大时，函数值反而减小？",["−3 到 −1","−1 到 2","1 到 3"],1,"只在同一支上使用增减性。","在每一支上 y 都递增。从 −1 到 2 跨过 y 轴，函数值从 6 变为 −3。"],
+[12,1,"垂足求积","P 在第二象限的反比例函数 y = k/x 图象上，过 P 作 PM 垂直 x 轴于 M。若 △OPM 面积为 7.5，求 k。",["−15","15","−7.5"],0,"面积只给出绝对值，符号看象限。","两条直角边长的积为 15，等于 k 的绝对值。第二象限 k < 0，故 k = −15。","2:14"],
+[12,1,"矩形与正方形","双曲线 y = k/x 经过点 (2,8)。以原点为一个顶点、两边沿坐标轴正半轴的正方形，对角顶点也在该曲线上。正方形周长是多少？",["8","32","16"],2,"第一象限正方形对角顶点的两个坐标相等。","k = 16。设边长 a，则 a² = 16，a = 4，周长 16。","3:8"],
+[12,2,"中心矩形","矩形 OABC 的 O 是原点，A、C 分别在 y、x 轴正半轴上。D 在 AB 上且 AD = AB/4，M 为矩形中心。若 D、M 都在 y = k/x 上，且 △ODM 面积为 6，求 k。",["12","8","16"],1,"设 B(a,b)，从 △OAB 中扣去 △OAD 和 △MDB。","D(a/4,b)，M(a/2,b/2)，k = ab/4。从 △OAB 中扣去 △OAD 和 △MDB。△ODM 面积为 ab/2 − ab/8 − 3ab/16 = 3ab/16 = 6，故 k = 8。","4:8"],
+[12,2,"动点弦中","第一象限的双曲线 y = 12/x 上有 A、B 两点，横坐标之比为 1∶3。线段 AB 中点为 M，经过 M 的反比例函数系数是多少？",["12","16","24"],1,"设 A 的横坐标为 t，求中点的两个坐标。","A(t,12/t)，B(3t,4/t)，中点为 (2t,8/t)，坐标乘积为 16。"],
+[13,0,"交点求式","直线 y = −x + m 和双曲线 y = k/x 都过点 (2,5)。m + k 等于多少？",["10","17","13"],1,"把点的坐标分别代入两个式子。","5 = −2 + m，得 m = 7；k = 2 × 5 = 10，所以和为 17。","8:20"],
+[13,0,"中心对称","直线 y = 2x 与双曲线 y = 8/x 已有交点 A(2,4)。另一个交点是？",["(−2,4)","(−2,−4)","(4,2)"],1,"两个图象都关于原点中心对称。","A 关于原点的对称点为 (−2,−4)，同时满足两个函数。","7:19"],
+[13,1,"正支交点","直线 y = 4x/3 与 y = 12/x 在第一象限交于 A。线段 OA 的长度是多少？",["7","3","5"],2,"先求出正的横坐标。","4x² = 36，x = 3，y = 4。由勾股定理得 OA = 5。","9:22"],
+[13,1,"直线高低","当 x > 0 时，直线 y = 7 − x 在双曲线 y = 10/x 上方的范围是？",["0 < x < 2 或 x > 5","2 ≤ x ≤ 5","2 < x < 5"],2,"因为 x > 0，可以同乘 x。","7x − x² > 10，化为 (x − 2)(x − 5) < 0，所以在两根之间。","8:20"],
+[13,2,"轴上定面积","直线 y = 3x 与 y = 12/x 相交于 A、B。C 在 y 轴负半轴上，且 △ABC 的面积为 14。求 C 的纵坐标。",["−3.5","−14","−7"],2,"连接 OC，把面积分成两份。","A、B 的横坐标为 ±2。两小三角形以 OC 为底，高均为 2，故 2OC = 14。C 在负半轴，纵坐标为 −7。","7:19"],
+[13,2,"跨支不等式","实数 x 满足 6/x > x + 1，则 x 的范围是？",["x < −3 或 0 < x < 2","−3 < x < 2","−3 < x < 0 或 x > 2"],0,"除交点外还要把 x = 0 作为分界。","作差得 −(x + 3)(x − 2)/x。按 −3、0、2 分段判断符号，第一和第三段为正。"],
+[14,0,"垂径与半径","圆心 O 到弦 AB 的垂线交弦于 M。若 AB = OA，AM = 4，则该圆的直径是多少？",["16","8","4"],0,"先用垂径定理求整条弦。","AB = 2AM = 8，而半径 OA = AB，直径为 16。","1:14"],
+[14,0,"等弧叠加","圆上 A、B、C、D 依次排列，弧 AB 和弧 BC 相等，∠ADB = 26°。求 ∠ADC。",["52°","13°","104°"],0,"用 DB 把所求角拆为两个角。","等弧所对圆周角相等，所以 ∠BDC = 26°，∠ADC = 52°。"],
+[14,1,"半径夹角","A、B、C 依次在圆上，B 在劣弧 AC 内。若 ∠AOB = 40°，∠OCA = 30°，求 ∠BCO。",["50°","40°","70°"],0,"先算 ∠AOC，再看等腰三角形 BOC。","OA = OC，所以 ∠AOC = 120°。∠BOC = 80°，于是 ∠BCO = (180° − 80°)/2 = 50°。","1:8"],
+[14,1,"垂直等弦","半径为 5 的圆中，两条相互垂直的弦均长 8，M、N 分别为它们的中点。求 MN。",["4√2","6","3√2"],2,"连接 OM、ON。半弦、半径与弦心距构成直角三角形。","OM = ON = √(25 − 16) = 3。两弦垂直，故 OM ⊥ ON。于是 MN = √(3² + 3²) = 3√2。"],
+[14,2,"交弦相似","圆中两弦 AB、CD 在圆内交于 P，PA = 3，PB = 8，PC = 4。求 PD。",["5","32/3","6"],2,"连接 AC、DB，找一对对顶角和一对同弧所对的圆周角。","△PAC ∽ △PDB，所以 PA/PD = PC/PB。由 PA × PB = PC × PD，得 PD = 6。"],
+[14,2,"弦长反推角","圆中一条弦长为半径的 √3 倍。顶点在圆上且不在弦端时，这条弦所对的两个不同大小的圆周角相差多少？",["30°","90°","60°"],2,"作弦心距，把圆心角平分。","半弦与半径之比为 √3/2，半个劣弧圆心角为 60°。两圆周角分别为 60° 和 120°，相差 60°。"],
+[15,0,"切线斜边","P 是圆 O 外一点，PT 切圆于 T。若 OP = 13，PT = 12，则圆的周长是多少？",["10π","5π","24π"],0,"连接 OT 后，哪条边是斜边？","OT ⊥ PT，所以半径为 √(13² − 12²) = 5，周长为 10π。"],
+[15,0,"扇形占比","半径为 9 的扇形面积为 27π。这个扇形的圆心角是多少度？",["60°","120°","90°"],1,"把扇形面积与整圆面积相比。","扇形占整圆的 27π/(81π) = 1/3，故圆心角为 120°。"],
+[15,1,"环形步道","两同心圆半径分别为 8 m 和 6 m。一条环形步道占整个圆环的 135°，它的面积是多少平方米？",["10.5π","7π","21π"],0,"先算完整圆环面积。","整环面积为 (64 − 36)π = 28π。135° 占 3/8，面积为 10.5π。"],
+[15,1,"切线周长","△ABC 的内切圆与 AB、AC、BC 分别相切于 D、E、F。AB = 8，AC = 9，BC = 11。求 AD。",["3","4","6"],0,"同一点引出的两条切线段相等。","设 AD = AE = x，则 BF = 8 − x，CF = 9 − x。两者之和为 11，得 x = 3。"],
+[15,2,"角内切圆","半径为 3 的圆与一个 60° 角的两边相切于 A、B，圆心为 O，角顶点为 P。求四边形 PAOB 的面积。",["18√3","9√3","9"],1,"连接 OP，分成两个全等的直角三角形。","∠APO = 30°，PA = 3√3。两三角形面积和为 PA × OA = 9√3。"],
+[15,2,"滚动轨迹","半径为 1 的圆沿边长为 5 的正方形外侧滚一圈，始终与正方形接触，绕过顶点时绕该顶点转弯。圆心走过的路程是多少？",["20 + 4π","20 + 2π","28"],1,"圆心经过每个角时走四分之一圆弧。","沿四边共走 20，四个拐角共走一整圈半径为 1 的圆弧，合计 20 + 2π。"],
+[3,1,"正弦边比","在 △ABC 中，BC = 8，∠A = 30°，∠B = 45°。作 CD ⊥ AB，AC 的长度是多少？",["4√2","8√2","8√3"],1,"依次在两个直角三角形里表示同一条高。","CD = 8sin45° = 4√2，AC = CD/sin30° = 8√2。","11:21"],
+[5,2,"变站俯角","无人机在同一高度沿水平线向楼靠近 40 m。先在远处测得楼顶俯角 30°，后在近处测得楼底俯角 45°。已知飞行高度 80 m，楼高多少米？",["80 − 40√3","80 − 40√3/3","40"],0,"后一次观测可求出近处的水平距离。","近处水平距离 80 m，远处为 120 m。高出楼顶 120tan30° = 40√3 m，楼高为 80 − 40√3 m。","4:20"],
+[12,0,"直线判象限","若直线 y = kx + 1 不经过第三象限，k ≠ 0，则双曲线 y = k/x 位于哪两个象限？",["第一、三象限","第二、四象限","第一、二象限"],1,"先由直线确定 k 的符号。","若 k > 0，直线延伸到左下方一定进入第三象限。故 k < 0，双曲线在第二、四象限。","11:7"],
+[13,2,"垂分交轴","第一象限内，直线 y = 12x/5 与双曲线 y = 60/x 的交点为 A。OA 的垂直平分线交 x 轴于 D，求 OD。",["169/10","13/2","169/24"],0,"先求出 A 的坐标，再用 DO = DA。","在第一象限，联立解得 A(5,12)。设 D(d,0)，d² = (d − 5)² + 144，得 d = 169/10。","9:22"],
+[15,1,"角弦互推","圆 O 的切线在切点 A 处与弦 AE 形成 35° 的锐角，∠AOE 为劣弧所对圆心角。以 10 为半径，求劣弧 AE 的长。",["35π/18","55π/9","35π/9"],2,"先在等腰三角形 AOE 中求顶角。","∠OAE = 55°，故 ∠AOE = 70°，弧长为 70 × 10π/180 = 35π/9。","0:26"],
+[15,0,"切线判据","A、B、C 在圆 O 上，AB 为直径，∠BAC = 32°。过 C 作直线 l。若要使 l 与圆相切，l 与直线 AB 的较小夹角是多少？",["32°","26°","64°"],1,"连接 OC，确定 OC 与直径所成的角。","∠BOC = 64°。过 C 的切线必须垂直 OC，故它与 AB 的较小夹角为 90° − 64° = 26°。","4:22"],
+[1,2,"相似时刻","在矩形 ABCD 中，AB = 8，AD = 6。M 从 A 沿 AB 以每秒 1 个单位移动，N 从 D 沿 DA 以每秒 2 个单位移动。何时 △AMN ∽ △ABD（顺序对应，时间 t 满足 0 < t < 3）？",["12/7 秒","24/11 秒","2 秒"],1,"AM = t，AN 是剩余长度。","两直角三角形相似时 t/(6 − 2t) = 8/6，解得 t = 24/11，在允许区间内。","11:23"],
+[7,1,"双根距离","方程 x² − 2x + k = 0 有两个不同的实根，且两根相差 4。求 k。",["−3","−4","5"],0,"配方后两根关于 1 对称。","(x − 1)² = 1 − k。半个根距为 2，故 1 − k = 4，得 k = −3。","8:13"]
+]
+const sources=[],families=[],exampleFamilies=[]
+const bank=reviewRows.map(([topic,level,family,question,choices,right,hint,solution,ref])=>{
+ families.push(family)
+ const row=[topic,level,question,choices,right,hint,solution]
+ if(ref){
+  const [paper,no]=ref.split(':'),[label,url]=papers[paper]
+  row.push(sources.push([label+'中考 · 第'+no+'题',url])-1)
+ }
+ return row
+})
+const isHunan=q=>q[7]!=null
+</script>
+<script>// Schematic figures use only givens. They are independent of the answer key.
+function hnSketch(id){
+ const blue='var(--blue)',green='var(--green)',gold='var(--orange)',mut='var(--mut)'
+ let s=''
+ const seg=(p,q,color=blue,dash=false)=>s+='<path d="M'+p+' L'+q+'" stroke="'+color+'" stroke-width="2.4" fill="none" '+(dash?'stroke-dasharray="6 5"':'')+'/>'
+ const tri=(p,q,t)=>{seg(p,q);seg(q,t);seg(t,p)}
+ const label=(p,x,dx=0,dy=0,c='var(--ink)')=>s+='<text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" font-size="15" font-weight="600" text-anchor="middle" fill="'+c+'">'+x+'</text>'
+ const tag=(p,x,a=0,b=-8)=>{s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.1" fill="'+green+'"/>';label(p,x,a,b)}
+ const mid=(p,q,t=.5)=>p.map((v,j)=>v+(q[j]-v)*t)
+ const loop=(o,r)=>s+='<circle cx="'+o[0]+'" cy="'+o[1]+'" r="'+r+'" stroke="'+blue+'" stroke-width="2" fill="var(--pale)" fill-opacity=".3"/>'
+ if([0,1,2,3,5,6].includes(id)){
+  const a=[137,26],b=[35,147],c=[255,147],t=id===0?.6:id===3?.4:id===5?1/3:.5,d=mid(a,b,t),e=id===2?mid(b,c):mid(a,c,id===6?.62:t)
+  if(id===2){a[0]=145;d[0]=90}
+  tri(a,b,c);seg(d,e,gold)
+  if(id===5)seg(mid(a,b,2/3),mid(a,c,2/3),gold)
+  tag(a,'A');tag(b,'B',-8,18);tag(c,'C',8,18)
+  if(id!==5){tag(d,'D',-14,1);tag(e,'E',id===2?0:14,id===2?18:3)}
+  if(id===0){label(mid(a,d),'3',-15);label(mid(b,d),'2',-14);label(mid(b,c),'15',0,18)}
+ }else if(id===4){
+  const a=[100,27],b=[180,27],c=[240,147],d=[40,147]
+  seg(a,b);seg(b,c);seg(c,d);seg(d,a);seg(a,c,gold);seg(b,d,green)
+  tag(a,'A',-12,0);tag(b,'B',12,0);tag(c,'C',9,14);tag(d,'D',-9,14);tag([140,61],'O',0,19)
+ }else if([10,18,19,20,22,23,32,96].includes(id)){
+  const a=[38,146]
+  const w=({10:77.333333,18:87,19:203,20:216,22:155,23:155,96:126})[id]||201
+  const b=[38+w,30],c=[38+w,146]
+  tri(a,b,c);seg([c[0]-11,146],[c[0]-11,135],green);seg([c[0]-11,135],[c[0],135],green)
+  if(id===10){
+   const p=mid(a,b,4/13);seg(c,p,gold);tag(p,'D',-10,-7)
+  }
+  if(id===23){const p=mid(c,b,4/9);seg(a,p,gold);tag(p,'D',14,5)}
+  if(id===96){const q=[280,146];seg(b,q);seg(c,q);tag(c,'D',0,18);tag(a,'A',0,18);tag(q,'B',6,18);tag(b,'C')}
+  else if(id===32){label(a,'30°',55,-8);label(c,'3 m',21,-50)}
+  else if(id===20||id===22)label(a,'α',46,-8)
+  else{tag(a,id===19?'P':'A',0,19);tag(b,id===19?'R':'B');tag(c,id===19?'Q':'C',0,19)}
+ }else if([15,17,30,31,33,34,35,97].includes(id)){
+  if(id===15){seg([24,151],[262,151],mut);seg([40,151],[40,22]);seg([40,22],[205,151],gold);seg([205,151],[248,117],gold);seg([248,151],[248,117]);tag([205,151],'镜',0,18);label([121,151],'12 m',0,17)}
+  if(id===17){tri([38,25],[38,148],[257,148]);seg([202,148],[202,117],gold);label([66,91],'6 m');label([235,112],'1.5 m')}
+  if([30,31,34].includes(id)){
+   const a=[39,131],b=[240,131],p=[240,id===30?50.6:15]
+   tri(a,p,b)
+   if(id!==31){seg([26,151],[263,151],mut);seg(a,[39,151],mut);seg(b,[240,151],mut)}
+   if(id===34){seg([173,131],p,gold);label([173,131],'60°',21,-7);label(a,'20 m',69,17)}
+   label(a,id===30?'21.8°':'30°',54,-6)
+  }
+  if([33,97].includes(id)){
+   const a=[id===33?170:56,29],b=[242,29],c=[242,153],t=[242,id===33?70.57:136.4]
+   seg(a,b,mut,true);seg(b,t,mut,true);seg(t,c,green);seg(a,t,blue)
+   const u=id===97?[116,29]:a;seg(u,c,gold)
+   tag(a,'P');if(id===97)tag(u,'Q');tag(t,'顶',17,4);tag(c,'底',17,4)
+  }
+  if(id===35){const a=[28,148],b=[251,148],p=[169.4,66.4];tri(a,p,b);seg(p,[169.4,148],gold,true)
+   for(const v of [a,b]){seg(v,[v[0],27],mut,true);label([v[0],21],'北')}
+   tag(a,'A',0,18);tag(b,'B',0,18);tag(p,'灯塔')}
+ }else if(id===21||id===102){
+  const a=[64,26],b=[id===21?136:224,26],c=[id===21?136:224,146],d=[64,146]
+  seg(a,b);seg(b,c);seg(c,d);seg(d,a)
+  if(id===21){seg(a,[136,122],gold);tag([136,122],'F',13,3)}
+  else{const m=[108,26],n=[64,69];seg(m,n,gold);seg(b,d,green,true);tag(m,'M');tag(n,'N',-15,4)}
+  tag(a,'A');tag(b,'B');tag(c,'C',0,18);tag(d,'D',0,18)
+ }else if(id===52){
+  s+='<rect x="44" y="23" width="198" height="132" fill="var(--pale)" stroke="'+blue+'" stroke-width="2"/><path d="M143 23V155 M44 89H242" stroke="'+gold+'" stroke-width="14" opacity=".65"/>'
+  label([144,18],'30 m');label([265,90],'20 m')
+ }else if(id===68){
+  s+='<path d="M24 151 Q144 -89 264 151" fill="none" stroke="'+blue+'" stroke-width="3"/>'
+  seg([24,151],[264,151]);seg([144,151],[144,31],mut,true);seg([204,151],[204,61],gold)
+  label([118,94],'6 m');label([174,170],'3 m');label([220,112],'?')
+ }else if([70,71,74,75,76,80,82,99].includes(id)){
+  const o=[74,137]
+  if(id===70){seg([15,77],[272,77],mut);seg([178,13],[178,165],mut);s+='<path d="M38 77 Q143 245 248 77" stroke="'+blue+'" fill="none" stroke-width="2.5"/>';tri([38,77],[178,152],[108,152]);tag([38,77],'A',-6,-10);tag([178,152],'C',16,7);tag([108,152],'P',-9,17)}
+  else if(id===71){seg([17,142],[274,142],mut);s+='<path d="M32 142 Q142 -94 252 142" stroke="'+blue+'" fill="none" stroke-width="2.5"/>';tri([32,142],[252,142],[87,53.5]);tag([87,53.5],'P');tag([32,142],'O',0,18);tag([252,142],'B',0,18)}
+  else if(id===82){seg([17,85],[270,85],mut);seg([140,10],[140,167],mut);tri([195,20],[85,150],[140,129]);tag([195,20],'A',15,6);tag([85,150],'B',-13,5);tag([140,129],'C',10,14);tag([140,85],'O',-13,-7)}
+  else if(id===74){const p=[82,35],m=[82,137];seg([25,137],[259,137],mut);seg([217,12],[217,164],mut);tri(p,m,[217,137]);tag(p,'P');tag(m,'M',0,19);tag([217,137],'O',10,17)}
+  else{
+   seg([47,137],[268,137],mut);seg([74,10],[74,165],mut);tag(o,'O',-14,13)
+   if(id===76){
+    const d=[114,33],m=[154,85];seg([74,33],[234,33]);seg([234,33],[234,137]);tri(o,d,m);seg(m,[234,33],mut,true)
+    tag(d,'D');tag(m,'M',13,4);tag([74,33],'A',-13,2);tag([234,33],'B');tag([234,137],'C',0,18)
+   }else if(id===75){seg([74,85],[126,85]);seg([126,85],[126,137]);tag([100,33],'P',13,1);tag([126,85],'Q',13,2)}
+   else{const p=id===99?[124,17]:[152,33];seg(o,p);tag(p,'A');if(id===99){seg([34,49.92],[263,145.33],gold);tag([243,137],'D',-3,17)}}
+   const k=id===76?4160:id===75?2704:id===99?6000:8112
+   let d='';for(let x=Math.ceil(k/121);x<189;x++)d+=(d?'L':'M')+(74+x)+','+(137-k/x)
+   s+='<path d="'+d+'" fill="none" stroke="'+green+'" stroke-width="2.4"/>'
+  }
+ }else if([84,85,86,87,88,89,90,94,100,101].includes(id)){
+  const o=[144,87],r=62,p=t=>[144+r*Math.cos(radLab(t)),87+r*Math.sin(radLab(t))]
+  loop(o,r)
+  const mark=(t,name)=>tag(p(t),name,14*Math.cos(radLab(t)),14*Math.sin(radLab(t))+5)
+  if(id===84||id===89){
+   const t=id===84?30:60
+   seg(p(270-t),p(270+t),gold);seg(o,p(270-t));seg(o,[144,p(270-t)[1]],green);mark(270-t,'A');mark(270+t,'B')
+   if(id===84)tag([144,p(270-t)[1]],'M',0,17)
+
+  }
+  if(id===87){
+   const m=[144,49.8],n=[181.2,87]
+   seg([94.4,49.8],[193.6,49.8],gold);seg([181.2,37.4],[181.2,136.6],gold);seg(m,n,green);tag(m,'M');tag(n,'N',12,6)
+  }
+  if(id===85){for(const [t,n] of [[185,'A'],[247,'B'],[309,'C']]){seg(p(80),p(t));mark(t,n)}mark(80,'D')}
+  if(id===86){for(const [t,n] of [[210,'A'],[250,'B'],[330,'C']]){seg(o,p(t));mark(t,n)}seg(p(210),p(330),gold);seg(p(250),p(330),gold)}
+  if(id===88){seg(p(180),p(0));seg(p(214),p(66),gold);mark(180,'A');mark(0,'B');mark(214,'C');mark(66,'D');tag([119,87],'P',0,17)}
+  if(id===90||id===94){
+   const t=id===94?60:67,end=[144+62/Math.cos(radLab(t)),87]
+   for(const ang of (id===94?[-t,t]:[-t])){seg(o,p(ang));seg(p(ang),end,gold)}
+   seg(o,end,mut,true);mark(-t,id===94?'A':'T');if(id===94)mark(t,'B');tag(end,'P',0,-11)
+  }
+  if(id===100){seg([206,12],[206,163],mut);seg(p(0),p(290),gold);seg(o,p(0));seg(o,p(290));mark(0,'A');mark(290,'E')}
+  if(id===101){seg(p(0),p(180));seg(p(180),p(296));seg(o,p(296),gold);mark(180,'A');mark(0,'B');mark(296,'C')}
+  if(id!==85&&id!==88)tag(o,'O',-10,15)
+ }else if(id===92){
+  s+='<path d="M96 15 A90 90 0 0 1 159.64 168.64 L143.73 152.73 A67.5 67.5 0 0 0 96 37.5Z" fill="'+blue+'" fill-opacity=".2" stroke="'+blue+'" stroke-width="2"/>'
+  seg([96,105],[96,15],mut,true);seg([96,105],[159.64,168.64],mut,true);label([126,93],'135°')
+ }else if(id===95){s+='<rect x="95" y="42" width="90" height="90" stroke="'+blue+'" fill="var(--pale)" stroke-width="2"/><rect x="77" y="24" width="126" height="126" rx="18" stroke="'+gold+'" stroke-dasharray="5 5" fill="none" stroke-width="2"/>';loop([203,73],18);tag([203,73],'O',0,4)}
+ if(!s)return ''
+ return '<svg class="examGraph" role="img" aria-label="'+families[id]+' 示意图，以题干条件为准" viewBox="0 0 320 180"><g transform="translate(10 0)" stroke-linecap="round" stroke-linejoin="round">'+s+'</g></svg>'
+}
+</script>
+<script>const causes=['概念不清','漏看条件','思路受阻','计算失误','前置知识薄弱']
+const advice=['复述定义，再操作一次实验。','圈出限制条件，尝试举反例。','从例题第一步出发，自己补出后续推理。','逐项复算，核对单位和数量级。','先回顾前置知识并进行口头检测。']
+function stem(s){
+ return s.normalize('NFKC').replace(/[A-Za-z]+/g,'@').replace(/\d+(?:\.\d+)?/g,'#').replace(/[\s，。、,？?：:！!]/g,'')
+}
+function similar(a,b,fa,fb){
+ if(fa&&fa===fb)return true
+ const x=stem(a),y=stem(b)
+ if(x===y)return true
+ if(Math.min(x.length,y.length)<13)return false
+ const pairs=s=>new Set([...s].slice(1).map((_,i)=>s.slice(i,i+2)))
+ const m=pairs(x),n=pairs(y)
+ return 2*[...m].filter(z=>n.has(z)).length/(m.size+n.size)>=.86
+}
+
+const conflicts=bank.map((q,i)=>({
+ example:labs.some((l,j)=>similar(q[2],l[6],families[i],exampleFamilies[j])),
+ ids:bank.flatMap((r,j)=>j!==i&&similar(q[2],r[2],families[i],families[j])?[j]:[])
+}))
+function blocked(id){
+ if(answers[id])return answers[id].skip?'本课跳过':'本课已答'
+ if(seenBefore(id))return '历史已答'
+ if(conflicts[id].example)return '与例题相似'
+ if(conflicts[id].ids.some(j=>answers[j]||seenBefore(j)))return '近似题已答'
+ return ''
+}
+function eligible(id){return !blocked(id)}
+function failCount(topic){
+ return history.filter(j=>bank[j][0]===topic).slice(-3).filter(j=>answers[j].choice!==bank[j][4]).length
+}
+function reviewLab(id,a){
+ const lab=bank[id][0]
+ return a?.cause===4&&parentLab[lab]>=0?parentLab[lab]:lab
+}
+function diagnostics(id,a){
+ if(!a||a.choice===bank[id][4])return ''
+ return `<div class="coach"><b>刚才卡在哪里？</b> <small>可选，由师生确认</small><div class="row">${causes.map((c,i)=>'<button class="'+(a.cause===i?'on':'soft')+'" data-cause="'+i+'" onclick="noteCause('+i+')">'+c+'</button>').join('')}</div>
+ <p>${a.cause!=null?advice[a.cause]:'先说说自己的第一步，再对照上面的解析。'}</p>
+ ${failCount(bank[id][0])>=2?'<b>最近三次同知识点练习中至少两次答错，建议先回看实验。</b>':''}
+ <button class="soft" onclick="jump(${reviewLab(id,a)})">回顾 · ${labs[reviewLab(id,a)][1]}</button></div>`
+}
+function noteCause(i){
+ const a=answers[current]
+ if(a.cause===i)delete a.cause
+ else a.cause=i
+ showQuiz();queueSave()
+}
+function causeSummary(t){
+ const tags=causes.map((c,i)=>[c,t.history.filter(j=>t.answers[j].cause===i).length]).filter(x=>x[1])
+ return tags.length?'<div class="coach"><b>已确认的错因</b><p>'+tags.map(([c,n])=>c+' × '+n).join('　')+'</p></div>':''
+}
+function poolView(){
+ html('#inside',`<div class="row bar"><h2>九上期末复习 · 课堂题库</h2><span class="tag">${bank.length} 道 · 中考改编 ${bank.filter(q=>q[7]!=null).length} 道</span></div>
+ <div class="filters"><select aria-label="专题" id="topicFilter">${opts(chapters,-1,'全部专题')}</select><select aria-label="难度" id="hardFilter">${opts(levels,-1,'全部难度')}</select><select aria-label="题源" id="sourceFilter">${opts(['中考改编','原创','湖南中考'],-1,'全部题源')}</select><select aria-label="状态" id="statusFilter">${opts(['可练','已过滤'],-1,'全部状态')}</select></div>
+ <input id="wordFilter" placeholder="搜索题干、知识点、题型或地区" aria-label="搜索题库"><div id="poolList"></div>`)
+ function refresh(){
+  const out=[],word=el('wordFilter').value.trim().toLowerCase()
+  let count=0
+  displayBank.forEach((q,i)=>{
+   const reason=blocked(i),src=sources[q[7]],tag=src?'改编自 '+src[0]:'原创'
+   if(![labs[q[0]][1],q[2],families[i],tag].join(' ').toLowerCase().includes(word))return
+   if([['topic',labs[q[0]][0]],['hard',q[1]],['source',el('sourceFilter').value==='2'&&isHunan(q)?2:src?0:1],['status',reason?1:0]].some(([f,v])=>+el(f+'Filter').value>=0&&+el(f+'Filter').value!==v))return
+   if(!reason)count++
+   out.push(`<details><summary>${num(i)} · ${families[i]}　${levels[q[1]]}　<small>${tag}　${reason||'可练'}</small></summary><p>${q[2]}</p>${hnSketch(i)}<p>${q[3].map((v,j)=>'ABC'[j]+'　'+v).join('　　')}</p><details><summary>教师解析</summary>${q[6]}</details><div class="row">${src?'<a target="_blank" rel="noopener" href="'+src[1]+'">试卷转载页 ↗</a>':''}${reason?'':'<button class="primary" data-question="'+i+'">选用这道题</button>'}</div></details>`)
+  })
+  html('#poolList','<small>筛选结果 '+out.length+' 道，可练 '+count+' 道。手动选题后恢复全册智能推荐。</small>'+out.join(''))
+  desk.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{
+   const id=+b.dataset.question
+   if(!eligible(id))return
+   desk.close();hnOnly=false;scope=level=-1;quiz=true;current=id;k=bank[id][0];recommendation="教师选题";active=0;render()
+  })
+ }
+ for(const e of desk.querySelectorAll('#inside select,#wordFilter'))e.oninput=refresh
+ refresh()
+}
+</script>
+<script>// Keep scoring/search text literal. Only the display copy can enter the HTML templates.
+function mathText(value){
+ return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  .replace(/e\^\((−\d?x)\)/g,'e<sup>$1</sup>')
+  .replace(/e²ˣ/g,'e<sup>2x</sup>')
+}
+const displayBank=bank.map(([topic,difficulty,text,options,answer,hint,solution,...src])=>[
+ topic,difficulty,mathText(text),options.map(mathText),answer,mathText(hint),mathText(solution),...src])
+
+// Each colored symbol in the equation is a real control for its diagram.
+function fraction(a,b){
+ return '<span class="frac"><span>'+a+'</span><span class="mathSlash">/</span><span>'+b+'</span></span>'
+}
+
+function stepContent(i,v,index){
+ const [title,expr,line,part]=derivation(i,v)[index]
+ return '<div class="stepText" data-phase="'+index+'"><b>'+title+'</b><div class="deduce">'+expr+'</div><p>'+line+'</p></div>'
+}
+
+const valueText=(x,places=4)=>String(+x.toFixed(places))
+const indexed=(prefix,n)=>prefix+String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])
+const power=(x,n)=>x+String(n).replace(/[\d-]/g,d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])
+function readableRatio(a,b,mixed=false){
+ if(!b)return '无定义'
+ if(!a)return '0'
+ const neg=a*b<0?'−':''
+ a=Math.abs(a);b=Math.abs(b)
+ let m=a,n=b
+ while(n){const rem=m%n;m=n;n=rem}
+ const p=a/m,q=b/m
+ return neg+(q===1?p:mixed?fraction(p,q):p+'/'+q)
+}
+// Render only expressions authored in the local course, never student input.
+function linkedMath(items,make,layout=''){
+ const linked=(pos,content)=>{
+  const [part,name,tone]=items[pos]
+  return '<button type="button" data-link="'+part+'" class="term '+tone+'" title="在图中突出'+name+'" aria-label="'+name+' '+String(content).replace(/<[^>]+>/g,'')+'">'+content+'</button>'
+ }
+ const [symbol,expr]=make(linked)
+ const legends=items.map(([part,name,tone])=>'<button class="legend '+tone+'" data-link="'+part+'"><i></i>'+name+'</button>').join('')
+ return '<div class="equation sharedEquation '+layout+'">'+(symbol?'<div class="symbolic">'+symbol+'</div>':'')+'<div class="mathLine">'+expr+'</div></div><div class="legendRow">'+legends+'</div>'
+}
+
+</script>
+<script>// Pure SVG in logical screen pixels. Every plot and its lens have separate IDs.
+const clipNumber=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
+const vecAt=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]
+const across=(p,dx=0,dy=0)=>[p[0]+dx,p[1]+dy]
+function makeDiagram(W,H,id){
+ const ink='var(--ink)',mut='var(--mut)',teal='var(--green)',blue='var(--blue)',orange='var(--orange)',white='var(--card)'
+ const mint='var(--pale)',sky='var(--ice)',sand='var(--peach)',border='var(--border)',axis='var(--axis)',solid='var(--solidText)'
+ const small=W<425,tiny=W<350,scale=clipNumber(Math.min(W/500,H/310),.8,1.35),font=Math.round(scale*16)
+ let svg=''
+ const val=n=>+n.toFixed(2),xy=p=>val(p[0])+','+val(p[1])
+ function raw(s){svg+=s}
+ function open(part='',attr=''){raw('<g '+(part?'data-part="'+part+'" ':'')+attr+'>')}
+ function close(){raw('</g>')}
+ function text(p,s,c=ink,size=font,weight=600,align='middle',attr=''){
+  raw('<text x="'+val(p[0])+'" y="'+val(p[1])+'" text-anchor="'+align+'" dominant-baseline="central" fill="'+c+'" font-size="'+val(size)+'" font-weight="'+weight+'" '+attr+'>'+s+'</text>')
+ }
+ function box(x,y,w,h,fill,r=8,stroke='none',extra=''){
+  raw('<rect x="'+val(x)+'" y="'+val(y)+'" width="'+val(Math.max(w,0))+'" height="'+val(Math.max(h,0))+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" '+extra+'/>')
+ }
+ function path(d,stroke=ink,width=2,fill='none',extra=''){
+  raw('<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="'+fill+'" '+extra+'/>')
+ }
+ function polygon(points,fill,c='none',width=1,extra=''){path('M'+points.map(xy).join('L')+'Z',c,width,fill,extra)}
+ function line(p,q,c=ink,width=2,dash='',extra=''){path('M'+xy(p)+'L'+xy(q),c,width,'none',(dash?'stroke-dasharray="'+dash+'" ':'')+extra)}
+ function circle(p,r,fill='none',c='none',width=1,extra=''){
+  raw('<circle cx="'+val(p[0])+'" cy="'+val(p[1])+'" r="'+val(Math.max(0,r))+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>')
+ }
+ function oval(p,rx,ry,fill,alpha=1){
+  raw('<ellipse cx="'+val(p[0])+'" cy="'+val(p[1])+'" rx="'+val(rx)+'" ry="'+val(ry)+'" fill="'+fill+'" opacity="'+alpha+'"/>')
+ }
+ function dot(p,c=ink,sz=5.5,halo=false){
+  if(halo)circle(p,sz+6,c,'none',0,'opacity=".16"')
+  circle(p,sz,c,white,2)
+ }
+ function approx(s,z){
+  return [...String(s)].reduce((m,ch)=>m+(ch===' '?0.31:/[.·:]/.test(ch)?.31:/[㐀-鿿（）]/.test(ch)?1.02:/[₀-₉]/.test(ch)?.43:.64)*z,0)
+ }
+ function pill(pt,s,c=ink,z=font,bg=white,weight=600,pad=7){
+  const w=approx(s,z)+2*pad,h=z+10,x=clipNumber(pt[0],w/2+2,W-w/2-2),y=clipNumber(pt[1],h/2+2,H-h/2-2)
+  box(x-w/2,y-h/2,w,h,bg,Math.min(9,h/2),'none','opacity=".96"')
+  text([x,y],s,c,z,weight)
+ }
+ function arrow(p,q,c=mut,width=1.8,sz=6){
+  const a=Math.atan2(q[1]-p[1],q[0]-p[0])
+  line(p,q,c,width)
+  for(const b of [a+.59,a-.59])line(q,across(q,-Math.cos(b)*sz,-Math.sin(b)*sz),c,width)
+ }
+ function fade(key,from,to,vertical=false){
+  const name=id+key
+  raw('<defs><linearGradient id="'+name+'" x1="0" x2="'+(vertical?0:1)+'" y1="0" y2="'+(vertical?1:0)+'"><stop stop-color="'+from+'"/><stop offset="1" stop-color="'+to+'"/></linearGradient></defs>')
+  return 'url(#'+name+')'
+ }
+ function scene(msg,p=[W/2,H/2],map=null){return [svg,msg,{x:p[0],y:p[1]},map]}
+ return {ink,mut,teal,blue,orange,white,mint,sky,sand,border,axis,solid,small,tiny,scale,font,val,xy,raw,open,close,text,box,path,polygon,line,circle,oval,dot,approx,pill,arrow,fade,scene}
+}
+
+</script>
+<script>const demoNames=['平行截线','放大与面积','同侧位似','旋转斜边','互余的角','仪器测高','两根合并','判别式','连续两期','水平平移','水平截线','矩形围栏','定积矩形','双曲线交点','同弧两角','展开扇形']
+const controlNames=labs.map(l=>l[3][0])
+const alternative=[75,1.5,2,60,30,60,2,3,-20,-2,-2,5,6,9,180,240]
+const choiceSet=()=>null
+const lessonMode={
+ id:'final9',icon:'graph',nudge:i=>i===4,
+ param:(i,v)=>valueText(v,1)+([0,8].includes(i)?'%':[3,4,5,14,15].includes(i)?'°':''),
+ demo({min,max,set,tick,startRecord}){
+  set(min);startRecord()
+  tick(5400,t=>set(min+(max-min)*(1-Math.cos(Math.PI*t/5400))/2),'demo')
+ }
+}
+</script>
+<script>// Coordinates in one 480 × 274 drawing plane, including on the comparison stage.
+function figure(i,v,W=540,H=305,id='revision'){
+ const z=Math.min(W/480,H/274),dx=(W-z*480)/2,dy=(H-z*274)/2
+ const blue='var(--blue)',orange='var(--orange)',ink='var(--ink)',mut='var(--mut)',teal='var(--green)'
+ let a='',focus=[240,137],map=null
+ const pt=p=>p.join(','),L=(p,q,c=ink,w=2.6,dash=false)=>a+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="6 6"':'')+'/>'
+ const T=(p,s,c=ink,size=18)=>a+='<text x="'+p[0]+'" y="'+p[1]+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-weight="650">'+s+'</text>'
+ const dot=(p,c=orange,r=5)=>a+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="var(--card)" stroke-width="2"/>'
+ const poly=(ps,c,fill=.11)=>a+='<polygon points="'+ps.map(pt).join(' ')+'" fill="'+c+'" fill-opacity="'+fill+'" stroke="'+c+'" stroke-width="2.7"/>'
+ const group=(name,fn)=>{a+='<g data-part="'+name+'">';fn();a+='</g>'}
+ const M=fn=>group('main',fn),K=fn=>group('key',fn)
+ const A=(p,x,y)=>[p[0]+x,p[1]+y],B=(p,q,k)=>[p[0]+k*(q[0]-p[0]),p[1]+k*(q[1]-p[1])]
+ const rounded=x=>roundLab(x,2)
+ if(i===0){
+  const t=[214,30],l=[50,232],r=[430,232],d=B(t,l,v/100),e=B(t,r,v/100)
+  poly([t,l,r],teal,.045);T(A(t,0,-9),'A');T(A(l,-8,24),'B');T(A(r,8,24),'C')
+  M(()=>{poly([t,d,e],blue);T([240,257],'BC = 20',blue);T(A(d,-23,4),'D',blue)})
+  K(()=>{L(d,e,orange,4);dot(e);T(A(e,23,4),'E',orange)})
+  focus=e;map=(x,y)=>(y-30)*100/202
+ }else if(i===1||i===2){
+  const o=[42,225],base=i===1?[[0,0],[82,0],[0,-61.5]]:[[64,-32],[151,-32],[89,-75]]
+  const tri=k=>base.map(([x,y])=>A(o,x*k,y*k)),p=tri(1),q=tri(v)
+  if(i===2){L([16,225],[453,225],mut,1.4);L([42,256],[42,14],mut,1.4);T([25,249],'O')
+   for(const end of tri(2.6))L(o,end,mut,1.6,true)}
+  K(()=>{poly(q,orange);dot(q[1]);if(i!==2||v>=1.3)T(A(q[2],0,-12),i===1?'S′ = '+rounded(6*v*v):'C′',orange)})
+  M(()=>{poly(p,blue);T(A(p[1],0,25),i===1?'底 4':'B',blue);T(A(p[0],-22,i===2?-15:0),'A',blue)})
+  if(i===1)T([64,205],'6',blue)
+  if(i===2){T([370,254],'k = '+v,orange);T(A(p[2],-20,-4),'C',blue);if(v!==1){if(v>=1.3){T(A(q[0],0,20),'A′',orange);T(A(q[1],16,-4),'B′',orange)}}}
+  focus=q[1];map=x=>(x-o[0])/base[1][0]
+ }else if(i>=3&&i<=5){
+  const alpha=radLab(v),o=i===5?[92,218]:[106,234],b=i===5?92:205*Math.cos(alpha),h=i===5?92*Math.tan(alpha):205*Math.sin(alpha)
+  const c=A(o,b,0),p=A(c,0,-h)
+  poly([o,p,c],teal,.05)
+  L(A(c,-11,0),A(c,-11,-11),mut,1.4);L(A(c,-11,-11),A(c,0,-11),mut,1.4)
+  M(()=>{L(o,p,blue,3);L(o,c,blue,3);T(A(o,-25,4),v+'°',blue)
+   if(i!==5)T(A(B(o,p,.5),-21,-10),i===3?'10':'1',blue)})
+  K(()=>{L(p,c,orange,4);dot(p);T(A(B(c,p,.5),62,6),i===4?(90-v)+'° 的邻边':(i===5?'差 ':'对边 ')+rounded(i===5?12*h/92:h/20.5),orange)})
+  if(i===5){L([34,244],[427,244],teal);L(o,[92,244]);L(c,[184,244]);T([138,238],'12 m');T([281,237],'仪器高 1.5 m',mut,16);T([305,78],'树顶高度',ink);T([305,107],rounded(12*h/92+1.5)+' m',teal,23)}
+  else{T(A(o,-4,24),'A');T(A(c,0,24),'C');T(A(p,11,-10),'B')}
+  focus=p;map=(x,y)=>Math.atan2(o[1]-y,x-o[0])*180/Math.PI
+ }else if(i===8){
+  const vals=[100,100+v,100*(1+v/100)**2]
+  L([30,230],[450,230],mut,1)
+  vals.forEach((y,j)=>group(j===2?'key':'main',()=>{
+   const x=104+136*j,c=[blue,teal,orange][j]
+   a+='<rect x="'+(x-40)+'" y="'+(230-y*.86)+'" width="80" height="'+y*.86+'" fill="'+c+'" rx="6" opacity=".86"/>'
+   T([x,219-y*.86],rounded(y),c);T([x,257],['期初','第一期','第二期'][j])
+  }));focus=[376,230-vals[2]*.86];map=(x,y)=>(Math.sqrt(Math.max(0,230-y)/86)-1)*100
+ }else if(i===11){
+  const w=v*23,h=(10-v)*23,org=[240-w/2,137-h/2],q=A(org,w,h)
+  M(()=>{poly([org,A(org,w,0),q,A(org,0,h)],blue,.13);T([240,143],rounded(v*(10-v)),blue,20)})
+  K(()=>{L(A(org,w,0),q,orange,4);dot(q);T(A(q,29,-h/2+6),rounded(10-v),orange);T(A(q,-w/2,21),v,teal)})
+  focus=q;map=x=>(x-240)*2/23
+ }else if(i===14||i===15){
+  const o=[240,138],r=106,c=t=>A(o,r*Math.cos(radLab(t)),r*Math.sin(radLab(t)))
+  const u=c(-90-v/2),w=c(-90+v/2),p=c(90)
+  a+='<circle cx="240" cy="138" r="106" fill="none" stroke="'+mut+'" stroke-width="1.8"/>'
+  const arc='M'+pt(u)+' A106,106 0 '+(v>180?1:0)+' 1 '+pt(w)
+  M(()=>{a+='<path d="'+arc+' L240,138 Z" fill="'+blue+'" fill-opacity=".15" stroke="'+blue+'" stroke-width="3"/>';T([240,v<55?70:91],v+'°',blue)})
+  K(()=>{if(i===14){L(p,u,orange);L(p,w,orange);T([240,266],'P',orange)}else a+='<path d="'+arc+'" fill="none" stroke="'+orange+'" stroke-width="5"/>';dot(w)})
+  T(A(u,-18,v>280?17:v<60?-9:4),'A');T(A(w,18,v>280?17:v<60?-9:4),'B');dot(o,ink,3);T([240,v>245?124:162],'O');focus=w
+  map=(x,y)=>2*Math.abs(Math.atan2(x-240,138-y)*180/Math.PI)
+ }else{
+  const sx=i===12?24:32,sy=i===6?10:i===12?13:i===13?22:19,oy=i===6?112:i===12||i===13?137:i===7?148:174
+  const C=(x,y)=>[240+sx*x,oy-sy*y]
+  for(let j=-9;j<=9;j++){
+   const x=C(j,0)[0],y=C(0,j)[1]
+   if(x>22&&x<458)L([x,16],[x,254],'var(--border)',1)
+   if(y>16&&y<254)L([22,y],[458,y],'var(--border)',1)
+  }
+  L([20,oy],[459,oy],mut,1.6);L([240,10],[240,258],mut,1.6);T([467,oy-6],'x');T([224,21],'y')
+  for(const x of [-6,-4,-2,2,4,6])T(C(x,-19/sy),x,mut,14)
+  const curve=(fn,c,from=-9,to=9)=>{
+   let d='',show=false
+   for(let j=0;j<=360;j++){
+    const x=from+(to-from)*j/360,[X,Y]=C(x,fn(x))
+    if(X<19||X>460||Y<6||Y>264){show=false;continue}
+    d+=(show?'L':'M')+rounded(X)+','+rounded(Y);show=true
+   }
+   a+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3.3"/>'
+  }
+  if(i===6){
+   K(()=>curve(x=>(x-2)*(x-v),orange))
+   M(()=>{dot(C(2,0),blue);dot(C(v,0),blue);T(A(C(v,0),0,-13),v,blue)})
+   focus=C(v,0);map=x=>(x-240)/sx
+  }else if(i===12||i===13){
+   const k=i===12?8:v,p=C(v,8/v)
+   if(i===12){
+    // Keep the whole positive branch experiment visible even at x = 1.
+    M(()=>{const y=8/v;poly([C(0,0),C(v,0),p,C(0,y)],blue)})
+    K(()=>{dot(p);T(A(p,v>=7?-20:20,-8),'P',orange)})
+    focus=p;map=x=>(x-240)/sx
+   }else{
+    K(()=>{curve(x=>x,orange);for(const sign of [-1,1])dot(C(sign*Math.sqrt(v),sign*Math.sqrt(v)))})
+    focus=C(Math.sqrt(v),Math.sqrt(v));map=x=>((x-240)/sx)**2
+   }
+   M(()=>{curve(x=>k/x,blue,-10,-.04);curve(x=>k/x,blue,.04,10)})
+  }else{
+   const h=i===9?v:i===7?1:0,d=i===9?-2:i===7?v-1:-1
+   M(()=>{curve(x=>(x-h)**2+d,blue);if(i===9)L(C(h,7.8),C(h,-4),blue,2,true)})
+   if(i===10){
+    K(()=>{L([20,oy-v*sy],[455,oy-v*sy],orange,3);if(v>=-1)for(const sign of [-1,1])dot(C(sign*Math.sqrt(v+1),v))})
+    focus=C(0,v);map=(x,y)=>(oy-y)/sy
+   }else{
+    focus=C(h,d);K(()=>{dot(focus);T(A(focus,h>1?-66:62,Math.abs(d)<1.1?-17:4),'('+h+', '+d+')',orange)})
+    map=(x,y)=>i===9?(x-240)/sx:1+(oy-y)/sy
+   }
+  }
+ }
+ const out=readout(i,v)
+ return ['<g transform="translate('+dx+' '+dy+') scale('+z+')" stroke-linejoin="round" stroke-linecap="round">'+a+'</g>',out[1]+(i===4?' = ':' · ')+out[2],[dx+focus[0]*z,dy+focus[1]*z],map?(x,y)=>map((x-dx)/z,(y-dy)/z):null]
+}
+</script>
+<script>// Each writing surface belongs to a stable lesson block, independent of the scratchpad.
+const markPages=new Map(), markBar=el('markBar')
+let markMode='move',markList=[],markLayers=[],drawing=null
+const markObserver=new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)paintMarks(target)
+})
+function finishMark(){
+ const l=drawing
+ drawing=null
+ if(l?.mode!=='high')return
+ const list=markList
+ setTimeout(()=>{
+  const start=performance.now()
+  function fade(){
+   const i=list.indexOf(l)
+   if(i<0)return
+   l.alpha=Math.max(0,1-(performance.now()-start)/650)
+   if(!l.alpha)list.splice(i,1)
+   if(list===markList&&markLayers[l.zone]){
+    paintMarks(markLayers[l.zone])
+    markButtons()
+   }
+   if(l.alpha)requestAnimationFrame(fade)
+  }
+  fade()
+ },1500)
+}
+function detachMarks(){
+ finishMark()
+ markObserver.disconnect()
+ markLayers=[];drawing=null;markBar.hidden=true
+ document.body.classList.remove('marking')
+}
+function markButtons(){
+ el('backMark').disabled=el('cleanMark').disabled=!markList.length
+}
+function chooseMark(mode){
+ finishMark();markMode=mode
+ if(mode!=='move'){stop();displays.forEach(stage=>stage.closeLens())}
+ document.body.classList.toggle('marking',mode!=='move')
+ for(const b of markBar.querySelectorAll('[data-tool]')){
+  b.classList.toggle('on',b.dataset.tool===mode)
+  b.setAttribute('aria-pressed',String(b.dataset.tool===mode))
+ }
+}
+for(const b of markBar.querySelectorAll('[data-tool]'))b.onclick=()=>chooseMark(b.dataset.tool)
+bind('backMark',()=>{finishMark();markList.pop();markLayers.forEach(paintMarks);markButtons()})
+bind('cleanMark',()=>{
+ if(confirm('清空本知识点的手写和荧光笔批注？分屏板书会保留。')){
+  drawing=null;markList.length=0;markLayers.forEach(paintMarks);markButtons()
+ }
+})
+function markFrame(c){
+ const w=c.clientWidth,h=c.clientHeight
+ if(!c.diagram)return [0,0,w,h]
+ return [w/2,h/2,w/432,h/380]
+}
+function paintMarks(c){
+ const w=c.clientWidth,h=c.clientHeight
+ if(!w||!h)return
+ const ratio=Math.min(devicePixelRatio,2)
+ if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){
+  c.width=Math.round(w*ratio);c.height=Math.round(h*ratio)
+ }
+ const d=c.getContext('2d'),[ox,oy,sx,sy]=markFrame(c)
+ d.setTransform(ratio,0,0,ratio,0,0);d.clearRect(0,0,w,h)
+ d.lineCap=d.lineJoin='round'
+ for(const l of markList){
+  if(l.zone!==c.zone)continue
+  d.globalCompositeOperation=l.mode==='erase'?'destination-out':'source-over'
+    const glow=l.mode==='high'
+  d.globalAlpha=l.alpha??1
+  d.shadowColor='#ff9b00'
+  d.shadowBlur=glow?6*ratio:0
+  d.lineWidth=l.mode==='pen'?3:glow?2.5:31
+  d.strokeStyle=glow?'#ffed00':'#347af0'
+  d.beginPath()
+  for(const [x,y] of l.points)d.lineTo(ox+x*sx,oy+y*sy)
+  if(glow){d.strokeStyle="#ff9700";d.lineWidth=4;d.stroke();d.shadowBlur=0;d.lineWidth=2.5;d.strokeStyle="#fff526"}
+  d.stroke()
+ }
+}
+function attachMarks(id){
+ markBar.hidden=false
+ if(!markPages.has(id))markPages.set(id,[])
+ markList=markPages.get(id)
+ // Give the explanations their own anchors so opening an example does not stretch ink.
+ for(const d of document.querySelectorAll('article details')){
+  for(const n of [...d.childNodes])if(n.nodeType===3&&n.textContent.trim()){
+   const p=document.createElement('p');p.className='explanation';n.replaceWith(p);p.append(n)
+  }
+ }
+ ;[...document.querySelectorAll('#titleBlock h1,#stageA .grid,article h2,article .fact,article .explanation'),document.querySelector('#stageB .grid'),document.querySelector('.formulaCard')].forEach((block,zone)=>{
+  const c=document.createElement('canvas')
+  c.className='markLayer';c.zone=zone;c.diagram=block.classList.contains('grid')
+  c.setAttribute('aria-hidden','true')
+  block.classList.add('markZone');block.append(c);markLayers.push(c);markObserver.observe(c)
+  function record(e){
+   if(!drawing||drawing.pointer!==e.pointerId||drawing.zone!==zone)return
+   const r=c.getBoundingClientRect(),[ox,oy,sx,sy]=markFrame(c)
+   const points=e.getCoalescedEvents?.()
+   for(const pt of points?.length?points:[e])drawing.points.push([(pt.clientX-r.left-ox)/sx,(pt.clientY-r.top-oy)/sy])
+   paintMarks(c)
+  }
+  c.onpointerdown=e=>{
+   if(drawing||markMode==='move'||e.button!==0)return
+   e.preventDefault();stop();c.setPointerCapture(e.pointerId)
+   drawing={zone,pointer:e.pointerId,points:[],mode:markMode}
+   markList.push(drawing);record(e);record(e);markButtons()
+  }
+  c.onpointermove=record
+  c.onpointerup=e=>{record(e);if(drawing?.pointer===e.pointerId)finishMark()}
+  c.onlostpointercapture=e=>{if(drawing?.pointer===e.pointerId)finishMark()}
+  c.oncontextmenu=e=>e.preventDefault()
+ })
+ chooseMark(markMode);markButtons()
+}
+</script>
+<script>const legendNames=['截取比例 平行线段','放大倍数 面积','原图 像图','锐角 对边','锐角 互余角','水平距离 高度差','零点 图象','抛物线 顶点','期初 期末','对称轴 顶点','抛物线 水平线','矩形 边长','矩形面积 动点','双曲线 直线','圆心角 圆周角','扇形 弧']
+function linkedItems(i){
+ const [a,b]=legendNames[i].split(' ')
+ return [['main',a,'blue'],['key',b,'orange']]
+}
+const factDisplay=(i,s)=>s
+const roundLab=(x,n=2)=>valueText(x,n)
+const radLab=a=>a*Math.PI/180
+function readout(i,v){
+ const n=roundLab,angle=radLab(v),sin=Math.sin(angle),cos=Math.cos(angle),fmt=x=>n(x,3),square=x=>n(x*x)
+ switch(i){
+ case 0:return ['BC = 20','AD/AB = '+n(v/100),'DE = '+n(v/5),'同一个比例分别乘整边，得到小三角形的对应边。']
+ case 1:return ['原面积 6','k = '+v,'新面积 '+n(6*v*v),'底和高分别乘 k，面积共乘两次。']
+ case 2:return ['A(2, 1)','k = '+v,'A′('+n(2*v)+', '+v+')','沿 OA 延长或缩短，每个坐标都乘 k。']
+ case 3:return ['斜边长 10','A = '+v+'°','对边 ≈ '+n(10*sin),'对边为 10sin A，邻边约为 '+n(10*cos)+'。']
+ case 4:return ['斜边长 1','sin '+v+'°','cos '+(90-v)+'°','两个值都等于 '+({30:'1/2',45:'√2/2',60:'√3/2'})[v]+'。']
+ case 5:return ['仪器高 1.5 m','水平 12 m','高度差 ≈ '+n(12*Math.tan(angle))+' m','树高还要加仪器高度，约为 '+n(1.5+12*Math.tan(angle))+' m。']
+ case 6:return ['(x − 2)(x '+(v<0?'+ ':'− ')+Math.abs(v)+') = 0','x = 2',v===2?'重根':'x = '+v,'图象与横轴的不同公共点共有 '+(v===2?1:2)+' 个。']
+ case 7:return ['x² − 2x + c = 0','Δ = '+n(4-4*v),'顶点 (1, '+n(v-1)+')',v>1?'最低点在横轴上方，无实根。':v===1?'最低点落在横轴上，有两个相等的实根。':'最低点在横轴下方，有两个不相等的实根。']
+ case 8:return ['每期乘 '+n(1+v/100),'期初 100','期末 '+n(100*(1+v/100)**2),'一期后为 '+n(100+v)+'，再乘相同倍数。']
+ case 9:return ['y = (x − h)² − 2','x = '+v,'顶点 ('+v+', −2)','h 的符号决定向左还是向右平移，顶点的纵坐标保持不变。']
+ case 10:return ['y = x² − 1','x² = '+n(v+1),'y = '+v,v< -1?'平方不可能为负，没有公共点。':v===-1?'平方为 0，只有一个交点。':'两点横坐标约为 ±'+fmt(Math.sqrt(v+1))+'。']
+ case 11:return ['周长 20 m','面积 '+n(v*(10-v))+' m²','另一边 '+n(10-v)+' m','比较 x 和 10 − x，两者相等时面积最大。']
+ case 12:return ['y = 8/x','面积 8','P('+v+', '+n(8/v)+')','把横纵坐标相乘，结果保持为 8。非整除时坐标按两位小数显示。']
+ case 13:return ['y = '+v+'/x','x² = '+v,'y = x','两交点的横坐标约为 ±'+fmt(Math.sqrt(v))+'，纵坐标分别与横坐标相同。']
+ case 14:return ['同一段弧 AB','∠AOB = '+v+'°','∠APB = '+n(v/2)+'°','两角面对同一段不含 P 的弧，圆周角取一半。']
+ case 15:return ['半径 6','S = '+n(v/10)+'π','ℓ = '+n(v/30)+'π','扇形面积是弧长数值的 3 倍，单位分别为平方单位与长度单位。']
+ }
+}
+function liveFormula(i,v){
+ const [head,a,b]=readout(i,v)
+ return linkedMath(linkedItems(i),t=>[head,t(0,a)+(i===4?' = ':'　')+t(1,b)],'compound')
+}
+function derivation(i,v){
+ const [head,a,b,reason]=readout(i,v)
+ return [['读图',head,labs[i][2],'main'],['代入',a,labs[i][5],'main'],['验证',b,reason,'key']]
+}
+</script>
+<script>document.body.dataset.course=lessonMode.id
+function stageHTML(i,side,init){
+ const secondary=side==='b',choices=choiceSet(i)
+ const [name,min,max,val,step=1]=labs[i][3]
+ const key=id=>secondary?id+'B':id
+ const stepper=lessonMode.nudge?.(i)
+ const nudge=(d,txt)=>stepper?'<button class="nudge" data-nudge="'+d+'" title="'+txt+'" aria-label="'+txt+'">'+icon(d<0?'left':'right',17)+'</button>':''
+ const tool=(id,glyph,title,cls='')=>'<button class="compact '+cls+'" id="'+key(id)+'" title="'+title+'" aria-label="'+title+'">'+icon(glyph,17)+'<span>'+title+'</span></button>'
+ return '<div class="figureHead"><div class="figTitle">'+icon(lessonMode.icon||'graph',21)+'<b>'+demoNames[i]+'</b><span class="sideLetter">'+side.toUpperCase()+'</span></div><div class="figTools">'+
+ (lessonMode.fold?.(i)?tool('foldBox','steps','折叠'):'')+tool('lens','zoom','放大镜','lensButton')+(secondary?tool('endCompare','x','结束对照'):tool('compare','compare','对照'))+
+ '</div></div><div class="grid"><svg class="scene" role="img" aria-label="'+demoNames[i]+'动态图"></svg><div class="magnifier" hidden></div></div>'+
+ '<div class="controls">'+
+ '<div class="param'+(choices?' gallery':'')+'"><label for="'+key('slider')+'">'+controlNames[i]+'</label>'+nudge(-1,'上一步')+'<input type="range" id="'+key('slider')+'" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+init+'">'+
+ (choices?'<div class="choices">'+choices.map((a,j)=>'<button data-index="'+(j+1)+'">'+a[4]+'</button>').join('')+'</div>':'')+
+ nudge(1,'下一步')+'<b id="'+key('val')+'"></b></div>'+
+ '<div class="transport"><button id="'+key('play')+'" class="primary"></button>'+tool('reset','reset','重置')+tool('replay','replay','回放')+'<output></output></div></div>'
+}
+function makeStage(root,i,state,side,onUpdate){
+ const [label,min,max,init,step=1]=labs[i][3]
+ const secondary=side==='b',choices=choiceSet(i),discrete=!!choices
+ const find=s=>root.querySelector(s),get=id=>el(secondary?id+'B':id)
+ const main=find('.scene'),grid=find('.grid'),range=get('slider'),lens=find('.magnifier'),play=get('play'),replay=get('replay')
+ let W=0,H=0,active=null,frame=0,foldFrame=0,fold=1,playing='',lastDraw=0,dead=false
+ let focus,map,lensPos=null,track=[],recording=null,recordAt=0
+ const lensBtn=get('lens')
+ let motion=null
+ const name='stage'+side
+ state.a??=50
+ const aim=document.createElement('i')
+ aim.className='lensAim';aim.hidden=true;grid.appendChild(aim)
+ function highlight(part){
+  for(const svg of root.querySelectorAll('.scene,.magnifier svg')){
+   const elements=[...svg.querySelectorAll('[data-part]')]
+   let found=false
+   for(const element of elements){
+    const yes=!!part&&element.dataset.part.split(' ').includes(part)
+    if(yes)found=true
+    element.classList.toggle('lit',yes)
+   }
+   svg.classList.toggle('spotlight',found)
+  }
+ }
+ function glass(rebuild){
+  if(lens.hidden||!W||!H)return
+  const target=lensPos?{x:lensPos.x*W,y:lensPos.y*H}:focus
+  const size=Math.min(174,Math.round(H*.56),Math.round(W*.43))
+  const zoom=2.35
+  if(rebuild){
+   const clone=main.cloneNode(true)
+   clone.setAttribute('aria-hidden','true')
+   clone.removeAttribute('role');clone.classList.remove('scene')
+   for(const d of clone.querySelectorAll('[id]'))d.id+='Glass'
+   for(const p of clone.querySelectorAll('[fill^="url"],[stroke^="url"],[clip-path^="url"]')){
+    for(const att of ['fill','stroke','clip-path']){
+     const ref=p.getAttribute(att)
+     if(ref?.startsWith('url(#'))p.setAttribute(att,ref.slice(0,-1)+'Glass)')
+    }
+   }
+   lens.replaceChildren(clone)
+  }
+  const svg=lens.firstElementChild
+  const w=size/zoom
+  svg.setAttribute('viewBox',[target.x-w/2,target.y-w/2,w,w].join(' '))
+  lens.style.width=lens.style.height=size+'px'
+  const shift=lensPos?.touch?size*.5+28:0
+  lens.style.left=Math.min(W-size-3,Math.max(3,target.x-size/2+(target.x<W/2?shift:-shift)))+'px'
+  lens.style.top=Math.min(H-size-3,Math.max(3,target.y-size/2-shift*.6))+'px'
+  aim.hidden=!shift;aim.style.left=target.x+'px';aim.style.top=target.y+'px'
+ }
+ function lensMode(enabled){
+  lensPos=null;lens.hidden=!enabled;root.classList.toggle('zoomOn',enabled)
+  lensBtn.classList.toggle('on',enabled);lensBtn.setAttribute('aria-pressed',enabled)
+  if(enabled){chooseMark('move');glass(true);announce('在图上拖动放大镜，再点一次关闭')}
+  else{lens.replaceChildren();aim.hidden=true}
+ }
+ function draw(){
+  if(dead||!W||!H)return
+  const v=state.v,[art,msg,p,info]=figure(i,v,W,H,name,fold,state.a,motion)
+  focus=p;map=info
+  main.innerHTML=art
+  main.setAttribute('aria-label',demoNames[i]+'，'+label+' '+v+'，'+msg)
+  if(!lens.hidden)glass(true)
+  range.value=v;range.style.setProperty('--fill',((v-min)/(max-min)*100)+'%')
+  get('val').textContent=discrete?choices[v-1][4]:lessonMode.param(i,v)
+  for(const b of root.querySelectorAll('[data-nudge]'))b.disabled=+b.dataset.nudge<0?v===min:v===max
+  if(choices)for(const c of root.querySelectorAll('[data-index]')){
+   const sel=+c.dataset.index===v;c.classList.toggle('on',sel);c.setAttribute('aria-pressed',sel)
+  }
+  const out=find('output')
+  const [title,...tail]=msg.split(' ')
+  if(tail.length>0&&!msg.includes('·'))out.innerHTML='<span>'+title+'</span><b>'+tail.join(' ')+'</b>'
+  else out.textContent=msg
+  onUpdate?.(v,highlight)
+ }
+ function resize(){
+  const width=grid.clientWidth,height=grid.clientHeight
+  if(width<1||height<1||width===W&&height===H)return
+  W=width;H=height;main.setAttribute('viewBox','0 0 '+W+' '+H);draw()
+ }
+ const observer=new ResizeObserver(resize);observer.observe(grid)
+ function playLabel(){
+  play.innerHTML=icon(playing?'pause':'play',16)+(playing?'暂停':'演示')
+  replay.disabled=track.length<2||!!playing
+  replay.title=replay.disabled?'操作滑块或演示后可回放':'回放最近一次操作'
+ }
+ function startRecord(){
+  recording=[[0,state.v,state.a,motion]];recordAt=performance.now()
+ }
+ function finishRecord(){
+  if(recording?.length>1)track=recording
+  recording=null;playLabel()
+ }
+ function set(value,angle=state.a,effect=null){
+  const v=+Math.max(min,Math.min(max,min+Math.round((value-min)/step)*step)).toFixed(3)
+  if(!Number.isFinite(v)||!Number.isFinite(angle)||(v===state.v&&angle===state.a&&effect===motion))return
+  state.v=v;state.a=angle;motion=effect
+  if(recording){
+   const t=performance.now()-recordAt
+   if(!discrete&&recording.length>1&&t-recording.at(-1)[0]<18)recording.pop()
+   recording.push([t,v,angle,motion])
+   if(recording.length>1000)recording.splice(0,200)
+  }
+  draw()
+ }
+ function halt(){
+  cancelAnimationFrame(frame);frame=0
+  if(playing||recording){playing='';finishRecord();if(typeof queueSave==='function')queueSave()}
+  if(foldFrame){cancelAnimationFrame(foldFrame);foldFrame=0;fold=1;draw()}
+ }
+ function tick(duration,update,mode){
+  const start=performance.now()
+  playing=mode;playLabel();lastDraw=0
+  function loop(now){
+   if(dead||!playing)return
+   const dt=Math.min(duration,Math.max(0,now-start))
+   if(now-lastDraw>=30||dt===duration){lastDraw=now;update(dt)}
+   if(dt<duration)frame=requestAnimationFrame(loop)
+   else halt()
+  }
+  frame=requestAnimationFrame(loop)
+ }
+ function demonstrate(){
+  if(playing){halt();return}
+  halt();chooseMark('move');lensPos=null
+  lessonMode.demo({i,min,max,step,discrete,state,set,tick,startRecord})
+ }
+ function trace(){
+  if(track.length<2)return
+  halt();chooseMark('move');lensPos=null
+  const total=track.at(-1)[0]||1,ms=Math.max(1600,Math.min(12500,total))
+  let j=1;set(...track[0].slice(1))
+  tick(ms,t=>{
+   const at=t/ms*total
+   while(j<track.length-1&&track[j][0]<at)j++
+   const [t0,a,alpha,fa]=track[j-1],[t1,b,beta,fb]=track[j]
+   if(t===ms||at>=t1)set(b,beta,fb)
+   else if(discrete||fa!=null||fb!=null||lessonMode.nudge?.(i))set(a,alpha,fa)
+   else{
+    const p=(at-t0)/(t1-t0||1),delta=((beta-alpha)%360+540)%360-180
+    set(a+(b-a)*p,alpha+delta*p)
+   }
+  },'replay')
+ }
+
+ play.onclick=demonstrate;replay.onclick=trace
+ get('reset').onclick=()=>{halt();lensMode(false);set(secondary?alternative[i]:init,50)}
+ lensBtn.onclick=()=>{halt();lensMode(lens.hidden)}
+ if(lessonMode.fold?.(i))get('foldBox').onclick=()=>{
+  halt();chooseMark('move');const start=performance.now()
+  function animate(now){
+   const f=Math.min(1,(now-start)/(reduceMotion()?350:2350))
+   fold=(1+Math.cos(f*2*Math.PI))/2;draw()
+   if(f<1)foldFrame=requestAnimationFrame(animate)
+   else foldFrame=0
+  }
+  foldFrame=requestAnimationFrame(animate)
+ }
+ range.onpointerdown=()=>{halt();startRecord()}
+ range.oninput=()=>{if(!recording){halt();startRecord()}set(+range.value)}
+ range.onchange=range.onpointercancel=range.onlostpointercapture=()=>{if(recording&&!playing)finishRecord()}
+ for(const b of root.querySelectorAll('[data-nudge]'))b.onclick=()=>{halt();startRecord();set(state.v+step*Number(b.dataset.nudge));finishRecord()}
+ for(const b of root.querySelectorAll('button[data-index]'))b.onclick=()=>{halt();startRecord();set(+b.dataset.index);finishRecord()}
+ function drag(e){
+  if(active!==e.pointerId)return
+  const box=main.getBoundingClientRect(),x=e.clientX-box.x,y=e.clientY-box.y
+  if(!lens.hidden){
+   lensPos={touch:e.pointerType==='touch',x:Math.max(0,Math.min(1,x/W)),y:Math.max(0,Math.min(1,y/H))}
+   glass(false);return
+  }
+  if(typeof map==='function'){
+   const update=map(x,y,state)
+   if(update!=null)set(...(Array.isArray(update)?update:[update]))
+  }else if(map)set((x-map.x0)/map.sx)
+  else set(min+(max-min)*((x-20)/(W-40)))
+ }
+ main.onpointerdown=e=>{
+  if(e.button!==0||active!=null)return
+  e.preventDefault();halt()
+  active=e.pointerId;main.setPointerCapture(active)
+  if(lens.hidden)startRecord()
+  drag(e)
+ }
+ main.onpointermove=drag
+ main.onlostpointercapture=main.onpointercancel=e=>{
+  if(active===e.pointerId){active=null;if(recording)finishRecord()}
+ }
+ main.oncontextmenu=e=>e.preventDefault()
+ playLabel();resize()
+ return {halt,highlight,resize,draw,set,closeLens(){lensMode(false)},destroy(){
+  dead=true;halt();observer.disconnect();cancelAnimationFrame(foldFrame);lens.replaceChildren()
+ }}
+}
+</script>
+<script>let hnOnly=false,k=0,quiz=false,scope=-1,level=-1,current=-1,history=[],answers={},active=0
+const states=labs.map(x=>({v:x[3][3],a:50,open:[]}))
+const num=i=>String(i+1).padStart(2,'0')
+const html=(s,t)=>$(s).innerHTML=t
+const displays=[],sessionViews=new Map()
+function jump(i){if(quiz&&current>=0&&bank[current][0]===i&&!answers[current])active=1;k=i;quiz=false;render()}
+function stop(){for(const stage of displays)stage.halt()}
+function render(){
+ stop()
+ displays.splice(0).forEach(d=>d.destroy())
+ el('catalog').close()
+ document.body.classList.toggle('quizMode',quiz)
+ document.body.classList.remove('comparing','veiled')
+ for(const id of ['learn','practice']){
+  const on=(id==='learn')!==quiz
+  el(id).classList.toggle('on',on);el(id).setAttribute('aria-current',on?'page':'false')
+ }
+ html('section',chapters.map((c,i)=>'<h2>'+num(i)+'　'+c+'</h2>'+labs.map((l,j)=>l[0]===i?'<button class="'+(j===k?'on':'')+'" onclick="jump('+j+')"><span>'+num(j)+'</span>'+l[1]+icon('right',17)+'</button>':'').join('')).join(''))
+ detachMarks()
+ if(quiz){el('titleBlock').replaceChildren();showQuiz()}
+ else{lesson();attachMarks(k)}
+ pageKey(quiz?'q'+current:'l'+k)
+ scrollTo(0,0);dockTools()
+ if(typeof trackLesson==='function')trackLesson()
+}
+function lesson(){
+ const [ch,title,question,range,fact,explain,problem,hint,solution,trap]=labs[k].map(x=>typeof x==="string"?mathText(x):x),s=states[k]
+ const page=k,bindSteps=!!lessonMode.bindSteps?.(k),lastStep=derivation(k,s.v).length-1
+ if(!sessionViews.has(k))sessionViews.set(k,{b:{v:alternative[k]===s.v?range[3]:alternative[k]},step:-1})
+ const view=sessionViews.get(k)
+ const details=(t,body,j,glyph)=>'<details '+(s.open[j]?'open':'')+'><summary>'+(glyph?'<span class="subjectIcon">'+icon(glyph,20)+'</span>':'')+t+icon('down',17)+'</summary>'+body+'</details>'
+ const prose=t=>'<p class="explanation">'+t+'</p>'
+ const example='<h2>'+problem+'</h2>'+details('第一步 · 从哪里入手？',prose(hint),2)+details('第二步 · 完整推理',prose(solution),3)+details('辨析与拓展',prose(trap),4)
+ html('#titleBlock','<div class="chapterKicker"><span>第 '+num(ch)+' 单元</span><i></i>'+chapters[ch]+'</div><h1>'+title+'</h1>')
+ html('article','<div class="split">'+
+  '<div class="panel experiment" id="stageA">'+stageHTML(k,'a',s.v)+'</div>'+
+  '<div class="panel study" id="study">'+
+   '<div class="think"><div class="thinkHead"><b>'+icon('bulb',21)+'先猜一猜</b><button id="curtain" class="compact"></button></div><h2>'+question+'</h2></div>'+
+   '<div class="revealArea"><div class="reveals">'+
+    '<div class="formulaCard"><div class="formulaHead"><b>实时算式<span class="linkTip">'+icon('tap',15)+'点按联动</span></b><button id="derive">'+icon('steps',17)+'分步推导'+icon('right',15)+'</button></div>'+
+     '<div id="liveMath"></div><div id="steps" hidden><div id="stepContent"></div><div class="stepControls"><button id="prevStep" aria-label="上一步推导">'+icon('left',17)+'</button><div class="stepDots"></div><button id="nextStep">下一步</button></div></div></div>'+
+     details('揭晓规律','<div class="fact">'+factDisplay(k,fact)+'</div>'+prose(explain),0,'book')+
+     details('配套例题',example,1,'example')+
+    '</div>'+veilHTML()+'</div></div>'+
+  '<div class="panel experiment" id="stageB" hidden>'+stageHTML(k,'b',view.b.v)+'</div></div>')
+ Array.from(document.querySelectorAll('article details')).forEach((d,j)=>d.ontoggle=()=>{if(d.isConnected)s.open[j]=d.open})
+ const last=k===labs.length-1
+ html('footer','<button id="prev" '+(k===0?'disabled':'')+'>'+icon('left')+'上一节</button>'+
+ '<div class="progress" aria-label="课程进度"><span><b>'+num(k)+'</b> / '+num(labs.length-1)+'</span><div>'+labs.map((lab,j)=>'<button aria-label="第 '+(j+1)+' 节 '+lab[1]+'" title="'+lab[1]+'" onclick="jump('+j+')" class="'+(j===k?'here':j<k?'before':'')+'"></button>').join('')+'</div></div>'+
+ '<button id="local">'+icon('edit',18)+'单元练习</button><button class="primary" id="next">'+(last?'全册练习':'下一节')+icon('right')+'</button>')
+ bind('prev',()=>jump(k-1));bind('next',()=>last?start(-1):jump(k+1));bind('local',()=>start(ch))
+ let chosen='',lastV=null,applyLight=null
+ const live=el('liveMath')
+ function light(part){
+  chosen=part
+  applyLight?.(part)
+  for(const b of live.querySelectorAll('[data-link]')){
+   const pressed=b.dataset.link===part
+   b.classList.toggle('selected',pressed);b.setAttribute('aria-pressed',pressed)
+  }
+ }
+ function update(v,glow){
+  applyLight=glow
+  if(v!==lastV){
+   lastV=v;live.innerHTML=liveFormula(page,v)
+   if(bindSteps&&view.step>=0&&view.step!==v)phase(v,false)
+   if(view.step>=0)el('stepContent').innerHTML=stepContent(page,v,view.step)
+   if(view.step>=0)chosen=derivation(page,v)[view.step][3]
+   else if(!linkedItems(page,v).some(x=>x[0]===chosen))chosen=''
+  }
+  light(chosen)
+ }
+ live.onclick=e=>{
+  const b=e.target.closest('[data-link]')
+  if(!b)return
+  stop()
+  light(chosen===b.dataset.link?'':b.dataset.link)
+  if(chosen&&!reduceMotion())for(const item of document.querySelectorAll('#stageA .scene .lit'))item.animate([{opacity:.25},{opacity:1}],{duration:360,easing:'ease-out'})
+ }
+ function phase(index,seek=true){
+  if(seek&&index>=0)stop()
+  view.step=index
+  const active=index>=0
+  if(bindSteps&&active&&seek&&s.v!==index)displays[0].set(index)
+  el('steps').hidden=!active
+  el('derive').innerHTML=icon('steps',17)+(active?'收起推导':'分步推导')+icon(active?'down':'right',15)
+  el('derive').setAttribute('aria-expanded',active)
+  if(active){
+   el('stepContent').innerHTML=stepContent(k,s.v,index)
+   el('stepContent').firstElementChild.classList.add('enterStep')
+   el('prevStep').disabled=!index
+   el('nextStep').innerHTML=index===lastStep?'完成'+icon('check',16):'下一步'+icon('right',16)
+   html('.stepDots',Array.from({length:lastStep+1},(_,j)=>'<button aria-label="推导第 '+(j+1)+' 步" data-go="'+j+'" class="'+(j===index?'current':'')+'"></button>').join(''))
+   for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>phase(+b.dataset.go)
+  }
+  light(active?derivation(k,s.v)[index][3]:'')
+ }
+ bind('derive',()=>phase(view.step<0?(bindSteps?s.v:0):-1))
+ bind('prevStep',()=>phase(view.step-1))
+ bind('nextStep',()=>phase(view.step===lastStep?-1:view.step+1))
+ displays.push(makeStage(el('stageA'),k,s,'a',update))
+ phase(view.step)
+ const curtain=useCurtain(el('study'),el('curtain'))
+ function compare(on){
+  stop()
+  if(on&&!$('aside').hidden)el('board').click()
+  if(on&&curtain.isCovered())curtain.show(1)
+  el('study').hidden=on;el('stageB').hidden=!on
+  document.body.classList.toggle('comparing',on)
+  $('.split').classList.toggle('compareOn',on)
+  const b=el('compare')
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+  b.innerHTML=icon('compare',17)+'<span>'+(on?'返回讲解':'对照')+'</span>'
+  if(on){
+   light('')
+   if(view.b.v===s.v&&!displays[1])view.b.v=s.v===alternative[k]?range[3]:alternative[k]
+   if(!displays[1])displays.push(makeStage(el('stageB'),k,view.b,'b'))
+   displays[1].resize()
+  }else if(displays[1]){displays[1].closeLens();if(view.step!==-1)light(derivation(k,s.v)[view.step][3])}
+  displays[0].resize()
+ }
+ bind('compare',()=>compare(el('stageB').hidden));bind('endCompareB',()=>compare(false))
+}
+
+function veilHTML(){
+ return '<div class="veil" hidden><button class="veilGrip" aria-label="拖动幕布，使用上下方向键也可调节"><i></i></button><div class="veilTools"><button class="revealMore">'+icon('down',17)+'揭开一段</button><button class="revealAll">全部揭开</button></div></div>'
+}
+function useCurtain(root,button){
+ const shade=root.querySelector('.veil'),content=root.querySelector('.reveals'),region=shade.parentNode
+ const handle=shade.querySelector('.veilGrip')
+ let at=1,drag=null
+ function show(fraction){
+  const v=Math.min(1,Math.max(0,fraction))
+  at=1-v<57/Math.max(1,region.clientHeight)?1:v
+  const hidden=at===1
+  shade.hidden=hidden;shade.style.top=at*100+'%'
+  shade.querySelector('.veilTools').hidden=(1-at)*region.clientHeight<103
+  button.innerHTML=hidden?icon('hide',17)+'幕布':icon('eye',17)+'全部揭开'
+  button.classList.toggle('on',!hidden);button.setAttribute('aria-pressed',!hidden)
+  root.classList.toggle('closed',!hidden)
+  document.body.classList.toggle('veiled',at===0)
+  content.inert=!hidden
+  content.style.clipPath=hidden?'':'inset(0 0 '+((1-at)*100)+'% 0)'
+ }
+ const by=e=>{
+  if(e.pointerId!==drag)return
+  const r=region.getBoundingClientRect()
+  show(Math.min((e.clientY-r.y)/r.height,1-60/r.height))
+ }
+ handle.onpointerdown=e=>{e.preventDefault();drag=e.pointerId;handle.setPointerCapture(drag)}
+ handle.onpointermove=by
+ handle.onlostpointercapture=()=>{drag=null}
+ handle.onpointerup=e=>{
+  if(drag===e.pointerId&&e.clientY>=region.getBoundingClientRect().bottom-48)show(1)
+ }
+ handle.onkeydown=e=>{
+  if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){
+   e.preventDefault();show(at+(e.key==='ArrowUp'?-.2:.2))
+  }
+ }
+ button.onclick=()=>{stop();show(at===1?0:1)}
+ shade.querySelector('.revealAll').onclick=()=>show(1)
+ shade.querySelector('.revealMore').onclick=()=>{
+  const box=region.getBoundingClientRect()
+  const candidates=[...content.querySelectorAll(':scope > *, .stepText, .fact, p, summary, h2')]
+  const heights=candidates.map(e=>e.getBoundingClientRect().bottom-box.y).filter(y=>y>at*box.height+18).sort((a,b)=>a-b)
+  show(heights.length?(heights[0]+3)/box.height:1)
+ }
+ show(1)
+ return {show,isCovered:()=>at<1}
+}
+// Preserve the classroom answer and recommendation logic. Add presentation controls to its DOM.
+function stylePractice(){
+ const panel=$('article .quiz')
+ if(!panel)return
+ document.body.classList.remove('veiled')
+ const head=panel.querySelector('h2'),tag=panel.querySelector('p.tag')
+ if(!tag||!head)return
+ const hide=document.createElement('button')
+ hide.className='compact'
+ const group=document.createElement('div')
+ group.className='quizTitle'
+ tag.before(group);group.append(tag,hide)
+ const area=document.createElement('div'),content=document.createElement('div')
+ area.className='revealArea';content.className='reveals'
+ while(head.nextSibling)content.appendChild(head.nextSibling)
+ area.appendChild(content);area.insertAdjacentHTML('beforeend',veilHTML())
+ panel.append(area)
+ for(const b of panel.querySelectorAll('.option')){
+  const first=document.createElement('span'),answer=document.createElement('div')
+  first.textContent=b.textContent.charAt(0);answer.className='choiceText'
+  b.firstChild.textContent=b.firstChild.textContent.slice(1).trimStart()
+  while(b.firstChild)answer.appendChild(b.firstChild)
+  b.append(first,answer)
+ }
+ useCurtain(panel,hide)
+}
+</script>
+<script>function start(ch){
+ scope=ch;level=-1;quiz=true;pick()
+}
+let recommendation=''
+const chapterOf=id=>labs[bank[id][0]][0]
+function pick(){
+ let candidates=bank.map((_,i)=>i).filter(i=>eligible(i)&&(!hnOnly||isHunan(bank[i]))&&(scope<0||labs[bank[i][0]][0]===scope)&&(level<0||bank[i][1]===level))
+ const prev=history.slice(-2).map(i=>answers[i]),last=history.at(-1)
+ let preferred=prev.at(-1)?.good?Math.min(2,bank[last][1]+Number(prev.length===2&&prev.every(x=>x.good)&&bank[history.at(-2)][1]===bank[last][1])):0
+  const focus=student?.target
+ const urgent=last!=null&&!answers[last].good
+ if(urgent)preferred=Math.max(0,bank[last][1]-1)
+ const exposure=chapters.map((_,j)=>history.filter(q=>chapterOf(q)===j).length)
+ const recentByTopic=new Map(history.map(id=>[bank[id][0],answers[id].good]))
+ const mastered=lab=>recentByTopic.get(lab)===true
+ function score(i){
+  const q=bank[i],same=urgent&&q[0]===reviewLab(last,answers[last]),related=urgent&&labs[q[0]][0]===labs[bank[last][0]][0]
+  const teacherFocus=q[0]===focus&&!history.some(j=>bank[j][0]===focus&&answers[j].good)
+  const repeat=failCount(q[0])>=2&&!mastered(q[0])&&q[1]<=preferred
+  const spread=scope<0?Math.min(4,exposure[chapterOf(i)])*2:0
+  return (teacherFocus&&!urgent?-30:0)+(urgent?0:focusScore(q[0])*2)+Math.abs(q[1]-preferred)*(urgent&&q[1]>preferred?30:6)+(q[7]===undefined?1:0)
+    +(urgent?0:spread+(mastered(q[0])?2:0))-(same?21:related?5:0)-(repeat&&!urgent?9:0)
+ }
+ current=candidates.sort((a,b)=>score(a)-score(b))[0]??-1;active=0
+ const item=bank[current]
+ recommendation=!item?'':urgent&&item[0]===reviewLab(last,answers[last])?'同考点换题巩固':level>=0?'按指定难度练习':item[0]===focus&&!mastered(focus)?'教师指定重点':failCount(item[0])>=2&&!mastered(item[0])?'薄弱考点再练':urgent?'换题巩固':last!=null&&item[1]>bank[last][1]?'尝试更高难度':scope===-1?'综合轮练':'专题练习'
+ if(item)k=item[0]
+ render()
+}
+const opts=(arr,v,all)=>[all,...arr].map((x,i)=>'<option value="'+(i-1)+'" '+(i-1===v?'selected':'')+'>'+x+'</option>').join('')
+function showQuiz(){
+ let q=displayBank[current],a=answers[current]
+ const counts=chapters.map((_,j)=>history.filter(id=>chapterOf(id)===j))
+ html('#titleBlock','<div class="reviewHead"><div><div class="chapterKicker">初三数学　/　湘教九上</div><h1>期末复习</h1></div><div class="reviewTrail">'+chapters.map((name,j)=>'<button data-unit="'+j+'" aria-pressed="'+(scope===j)+'" class="'+(scope===j?'on':q&&chapterOf(current)===j?'now':'soft')+'"><b>'+num(j)+'</b>'+name+'<small>'+(counts[j].length?counts[j].filter(id=>answers[id].good).length+'/'+counts[j].length:'')+'</small></button>').join('')+'</div></div>')
+ for(const b of document.querySelectorAll('[data-unit]'))b.onclick=()=>{scope=scope===+b.dataset.unit?-1:+b.dataset.unit;pick()}
+ html('article',`<div class="panel quiz"><div class="row"><select aria-label="选择单元" id="scope">${opts(chapters,scope,'六专题混练')}</select><select aria-label="难度" id="level">${opts(levels,level,'智能推荐')}</select><button id="hnOnly" class="${hnOnly?'on':'soft'}" aria-pressed="${hnOnly}">只练湖南${hnOnly?' ✓':''}</button><small>已答 ${history.length}　独立答对 ${history.filter(i=>answers[i].good).length}　·　可练 ${bank.filter((r,i)=>eligible(i)&&(!hnOnly||isHunan(r))&&(scope<0||scope===chapterOf(i))&&(level<0||r[1]===level)).length} 题</small></div>
+ ${q?`<p class="tag">${chapters[labs[q[0]][0]]}　·　${levels[q[1]]}　·　${recommendation||'继续练习'}　/　${q[7]==null?'原创':'改编自 '+sources[q[7]][0]}</p><h2>${q[2]}</h2>${hnSketch(current)}${student?.target===q[0]?'<small>本题匹配教师指定重点</small>':''}
+ ${q[3].map((o,i)=>'<button class="option '+(a&&q[4]===i?'on':a?.choice===i?'bad':'')+'" '+(a?'disabled':'')+' onclick="answer('+i+')">'+'ABC'[i]+'　'+o+(a&&q[4]===i?'　✓':a?.choice===i?'　×':'')+'</button>').join('')}
+ ${a?'<div class="fact">'+(a.choice===q[4]?'回答正确':'再看一下关键步骤')+'</div><p>'+q[6]+'</p>':active?'<p class="tag">'+q[5]+'</p>':'<button id="hint" class="soft">给我一点提示</button>'}
+ ${diagnostics(current,a)}${a&&q[7]!=null?'<a target="_blank" rel="noopener" href="'+sources[q[7]][1]+'">查看题源</a>':''}`:'<h2>当前范围没有新题了</h2><p>可换个单元、切换难度或关闭“只练湖南”。已完成的题目不会自动重复。</p>'}
+ </div>`)
+ html('footer','<button id="back">‹ 考点目录</button>'+(q?'<button id="review">回看相关知识</button><button id="more" class="primary">'+(a?'下一题':'跳过此题')+'</button>':'')+'<button id="end" class="soft">结束练习</button>')
+ stylePractice();bind('hnOnly',()=>{hnOnly=!hnOnly;pick()})
+ for(let id of ['scope','level'])el(id).onchange=e=>{if(id==='scope')scope=+e.target.value;else level=+e.target.value;pick()}
+ bind('back',()=>el('menu').click());bind('end',()=>{
+ el('titleBlock').replaceChildren()
+ html('article','<div class="panel quiz"><div class="tag">九上期末 · 本次课堂</div><h1>练习小结</h1><h2>独立首答正确 '+history.filter(i=>answers[i].good).length+' / '+history.length+'</h2><p>跳过 '+Object.values(answers).filter(a=>a.skip).length+' 题，未计入正确率。各专题独立答对 / 已答</p><div class="topicReport">'+counts.map((ids,i)=>'<button class="soft" onclick="start('+i+')">'+chapters[i]+'　'+ids.filter(j=>answers[j].good).length+' / '+ids.length+'</button>').join('')+'</div><p>错题与使用过提示的考点</p>'+[...new Set(history.filter(i=>!answers[i].good).map(i=>bank[i][0]))].map(i=>'<button class="option" onclick="jump('+i+')">'+labs[i][1]+'　↗</button>').join('')+'<button class="primary" onclick="jump(k)">返回课堂</button></div>')
+ document.body.classList.remove('veiled');html('footer','');pageKey('summary');if(student){$('footer').innerHTML='<button id="reportNow" class="primary">教师报告</button>';bind('reportNow',()=>openDesk('report'))}
+})
+ if(el('hint'))bind('hint',()=>{active=1;showQuiz()})
+ if(q){bind('review',()=>{if(!a)active=1;jump(q[0])});bind('more',()=>{if(!a)answers[current]={skip:true};pick()})}
+}
+function answer(i){
+ if(answers[current])return
+ answers[current]={choice:i,help:!!active,good:!active&&i===bank[current][4]};history.push(current);render()
+}
+bind('learn',()=>{if(quiz&&current>=0&&!answers[current])active=1;jump(quiz?bank[current]?.[0]??k:k)})
+bind('practice',()=>{if(current<0)start(-1);else{quiz=true;render()}})
+</script>
+<script>
+function homeStats(people){
+ return '<div class="hero"><div class="tag">初三数学　/　九上期末复习</div><h1>教师首页</h1><div class="row">'+
+ [['学生',people.length],['已归档课堂',people.reduce((a,p)=>a+p.count,0)],['建议回顾',people.filter(p=>p.need!=null).length]].map(([n,v])=>'<div class="datum"><b>'+v+'</b>'+n+'</div>').join('')+'</div></div>'
+}
+function sessions(){return [{history,answers,visited:[...visited],observation,opened},...student.past]}
+function evidence(i){
+ const all=sessions(),rows=[]
+ let attended=0,independent=0
+ for(const t of all){
+  const ids=t.history.filter(j=>bank[j][0]===i)
+  if(t.visited.includes(i))attended++
+  if(ids.some(j=>t.answers[j].good))independent++
+  for(const id of ids.reverse())rows.push({...t.answers[id],id})
+ }
+ const total=rows.length,good=rows.filter(x=>x.good).length,help=rows.filter(x=>x.help).length
+ const wrong=rows.filter(x=>x.choice!==bank[x.id][4]).length
+ const higher=rows.filter(x=>bank[x.id][1]>0)
+ const status=!total?(attended?'已浏览 · 待检测':'待评估'):!rows[0].good?'建议回顾':good<2?'初步通过':'独立通过'
+ return {i,rows,total,good,help,wrong,attended,status,independent,higher}
+}
+function knowledgeCard(i){
+ const e=evidence(i),prev=parentLab[i]
+ return `<div class="entry"><div class="row bar"><b>${labs[i][1]}</b><span class="tag">${e.status}</span></div>
+ <p>课堂浏览 ${e.attended} 次　·　独立首答 ${e.total?e.good+' / '+e.total:'待评估'}　·　使用辅助 ${e.help} 次　·　答错 ${e.wrong} 次</p>
+ <p>进阶与挑战独立正确　${e.higher.length?e.higher.filter(r=>r.good).length+' / '+e.higher.length:'待评估'}<br>跨课表现　${e.independent>1?e.independent+' 节课有独立答对记录':'证据不足'}</p>
+ ${e.rows.map(r=>'<details><summary>'+levels[bank[r.id][1]]+' · '+(r.good?'独立正确':r.choice===bank[r.id][4]?'辅助后正确':'答错')+'</summary>'+displayBank[r.id][2]+'</details>').join('')}
+ <div class="row"><button class="primary" onclick="desk.close();jump(${i})">打开实验</button>
+ ${prev<0?'':'<button class="soft" onclick="courseView(2,'+prev+')">回看前置知识</button>'}
+ <button class="soft" onclick="openDesk('plan');planView(${i})">用此主题备课</button></div></div>`
+}
+function courseView(mode=0,selected=k,date=new Date()){
+ html('#inside',`<div class="row">${['教材目录','授课日历','知识图谱'].map((x,i)=>'<button id="view'+i+'" class="'+(mode===i?'on':'soft')+'" onclick="courseView('+i+','+selected+')">'+x+'</button>').join('')}</div><div id="courseBody"></div>`)
+ if(mode===1)return calendar(date)
+ const item=i=>`<button class="${selected===i?'on':'soft'}" data-lab="${i}">${num(i)}　${labs[i][1]}<br><small>${evidence(i).status}</small></button>`
+ if(mode===0){
+ html('#courseBody','<div class="courseCols"><div>'+chapters.map((ch,c)=>'<details '+(labs[selected][0]===c?'open':'')+'><summary>'+num(c)+'　'+ch+'</summary>'+labs.map((l,i)=>l[0]===c?item(i):'').join('')+'</details>').join('')+'</div>'+knowledgeCard(selected)+'</div>')
+ }else{
+ const path=[selected]
+ while(parentLab[path[0]]>=0)path.unshift(parentLab[path[0]])
+ const children=parentLab.flatMap((p,i)=>p===selected?[i]:[])
+ html('#courseBody','<p>建议学习顺序 · 点任意节点查看依据</p><div class="row">'+path.map(item).join(' → ')+'</div><p>可以接着学习</p><div class="row">'+(children.map(item).join('')||'当前分支已到末端')+'</div>'+knowledgeCard(selected))
+ }
+ desk.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>courseView(mode,+b.dataset.lab))
+}
+function calendar(date){
+ const y=date.getFullYear(),m=date.getMonth(),day=date.getDate(),all=sessions()
+ const matching=n=>all.filter(t=>new Date(t.ended||t.opened).toDateString()===new Date(y,m,n).toDateString())
+ const move=(offset,d=1)=>'courseView(1,k,new Date('+y+','+(m+offset)+','+d+'))'
+ html('#courseBody',`<div class="row bar"><button onclick="${move(-1)}">‹ 上月</button><b>${y} 年 ${m+1} 月</b><button onclick="${move(1)}">下月 ›</button></div>
+ <div class="month">${[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}${Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>'<button class="'+(day===i+1?'on':'')+'" onclick="'+move(0,i+1)+'">'+(i+1)+(matching(i+1).length?' •':'')+'</button>').join('')}</div>
+ <h2>${m+1} 月 ${day} 日</h2>${matching(day).map(t=>'<details><summary>'+stamp(t.ended||t.opened)+(t.ended?' 已归档':' 当前课堂')+'</summary><p>'+safe(t.observation)+'</p>'+stats(t)+'</details>').join('')||'当天没有课堂记录'}`)
+}
+function planView(selected,draft=student.planNote){
+ const order=labs.map((_,i)=>evidence(i)).filter(e=>e.total&&!e.rows[0].good).sort((a,b)=>b.wrong-a.wrong)
+ const i=selected??student.target??order[0]?.i??k,e=evidence(i),prev=parentLab[i],lesson=labs[i]
+ const hasNew=bank.some((q,j)=>q[0]===i&&eligible(j))
+ html('#inside',`<h2>下次课堂 · ${safe(student.name)}</h2>
+ <label>建议主题，可自行调整<select id="planTopic">${labs.map((l,j)=>'<option '+(i===j?'selected':'')+' value="'+j+'">'+l[1]+'</option>').join('')}</select></label>
+ <div class="entry"><b>选择依据</b><p>${e.total?'独立首答 '+e.good+' / '+e.total+'，最近一次'+(e.rows[0].good?'独立正确。':'未独立答对，先检查理解再加题。'):'当前主题还没有答题数据，建议先做口头诊断。'}</p>
+ <small>教师记录　${safe(observation||student.past[0]?.observation||student.weakness||'尚未填写')}</small></div>
+ ${causeSummary(history.length?snapshot():student.past[0]||snapshot())}<ol><li>${prev<0?'先让学生复述本题中的已知条件':'先回顾「'+labs[prev][1]+'」'}</li><li>动手验证　${lesson[2]}</li><li>例题　${lesson[6]}</li><li>${hasNew?'用未答过的题目独立检测。':'该知识点没有剩余新题，建议补题或进行口头检测。'}</li></ol>
+ <label>教师调整<textarea id="planNote" maxlength="1200" placeholder="需要特别讲解的步骤、补题要求等">${safe(draft)}</textarea></label>
+ <div class="row"><button id="adopt" class="primary">保存为教学重点</button><button class="soft" onclick="desk.close();jump(${i})">预览讲解</button><span id="saved" role="status"></span></div>`)
+ el('planTopic').onchange=ev=>{planView(+ev.target.value,el('planNote').value)}
+ bind('adopt',()=>{student.target=i;student.planNote=el('planNote').value;if(saveStudent())el('saved').textContent='已保存，智能推荐将优先匹配该知识点。'})
+}
+</script>
+
+
+<script>// Import into fresh IDs. Never replace a live record, even if the backup has the same ID.
+function decodeArchive(raw){
+ const data=JSON.parse(raw)
+ const check=ok=>{if(!ok)throw Error('不支持的备份格式或档案损坏。原档案未修改。')}
+ const str=x=>{check(x==null||typeof x==='string');return x??''}
+ const idx=(x,a)=>Number.isInteger(x)&&x>=0&&x<a.length
+ const arr=(x,fn)=>{check(Array.isArray(x));return x.map(fn)}
+ const time=n=>{check(Number.isFinite(n)&&n>0&&n<8640000000000000);return n}
+ function paths(lines,marks){
+  return arr(lines,l=>{
+   const pts=arr(marks?l.points:l.p,p=>{check(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));return p})
+   if(!marks)return {pen:!!l.pen,p:pts}
+   check(['erase','pen'].includes(l.mode)&&Number.isInteger(l.zone)&&l.zone>=0)
+   return {zone:l.zone,mode:l.mode,points:pts}
+  })
+ }
+ function session(t){
+  check(idx(t.k,labs)&&t.answers&&Array.isArray(t.states)&&t.states.length===labs.length)
+  check(t.current===-1||idx(t.current,bank))
+  check(t.scope===-1||idx(t.scope,chapters))
+  check(t.level===-1||idx(t.level,levels))
+  const answers={},notes={}
+  for(const [id,a] of Object.entries(t.answers)){
+   check(String(+id)===id&&idx(+id,bank))
+   if(a.skip){answers[id]={skip:true};continue}
+   check(idx(a.choice,bank[id][3])&&(a.cause==null||idx(a.cause,causes)))
+   answers[id]={choice:a.choice,help:!!a.help,good:!!a.good&&a.choice===bank[id][4]&&!a.help,cause:a.cause??undefined}
+  }
+  const history=arr(t.history,i=>{check(idx(i,bank)&&answers[i]&&!answers[i].skip);return i})
+  check(new Set(history).size===history.length)
+  for(const [id,lines] of Object.entries(t.notes||{})){
+   check(/^(?:l\d+|q-?\d+|summary)$/.test(id));notes[id]=paths(lines,false)
+  }
+  const states=t.states.map((s,i)=>{
+   check(Number.isFinite(s.v)&&Number.isFinite(s.a)&&s.v>=labs[i][3][1]&&s.v<=labs[i][3][2])
+   return {v:s.v,a:s.a,open:arr(s.open,Boolean)}
+  })
+  return {k:t.k,quiz:!!t.quiz,hnOnly:!!t.hnOnly,scope:t.scope,level:t.level,current:t.current,answers,history,active:+!!t.active,states,notes,
+   opened:time(t.opened),ended:t.ended?time(t.ended):undefined,observation:str(t.observation),visited:arr(t.visited,i=>{check(idx(i,labs));return i}),
+   marks:arr(t.marks||[],([id,ll])=>{check(idx(id,labs));return [id,paths(ll,true)]})}
+ }
+ check(data.version===1&&data.course==='初三数学·九上期末复习'&&Array.isArray(data.students))
+ const rows=new Map(data.students.map(p=>[p.id,p]))
+ if(data.current)rows.set(data.current.id,data.current)
+ check(rows.size>0)
+ return [...rows.values()].map(p=>{
+  check(str(p.name).trim()&&[0,1].includes(p.grade)&&(p.target==null||idx(p.target,labs)))
+  const rec={name:p.name,grade:p.grade,target:p.target,session:session(p.session),past:arr(p.past,session)}
+  if(p.grant){
+   const {id,key,ids,examples,review}=p.grant
+   check([id,key].every(v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v))&&Array.isArray(ids)&&ids.every(i=>idx(i,labs)))
+   rec.grant={id,key,ids,examples:!!examples,review:!!review}
+  }
+  for(const f of ['score','goal','progress','weakness','preferences','planNote'])rec[f]=str(p[f])
+  return rec
+ })
+}
+function restoreView(){
+ html('#inside','<h2>恢复本机档案</h2><p>选择数境导出的 JSON。先检查内容，再勾选要恢复的学生。恢复会创建独立副本，不改动现有学生。</p><input id="archiveFile" type="file" accept=".json,application/json" aria-label="选择备份"><div id="restorePreview"></div><p id="restoreStatus" role="status"></p>')
+ const input=el('archiveFile'),box=el('restorePreview'),status=el('restoreStatus')
+ input.onchange=async()=>{
+  box.replaceChildren();status.textContent=''
+  const file=input.files[0];if(!file)return
+  try{
+   if(file.size>32*1024*1024)throw Error('文件超过 32 MB，请核对文件。')
+   const recs=decodeArchive(await file.text())
+   if(file!==input.files[0])return
+   box.innerHTML=recs.map((p,i)=>'<label class="entry check"><input type="checkbox" checked value="'+i+'">'+safe(p.name)+' · 历史课堂 '+p.past.length+' 次 · 当前已答 '+p.session.history.length+' 题</label>').join('')+'<button id="restoreNow" class="primary">恢复所选档案</button>'
+   el('restoreNow').onclick=()=>{
+    const selected=[...box.querySelectorAll(':checked')].map(b=>recs[+b.value])
+    if(!selected.length){status.textContent='请至少选择一名学生。';return}
+    if(!saveStudent())return
+    const keys=[]
+    try{
+     for(const r of selected){
+      const p={...r,id:crypto.randomUUID(),updated:Date.now(),name:r.name+'（恢复）'}
+      const key=prefix+p.id
+      if(localStorage.getItem(key)!==null)throw Error('ID')
+      localStorage.setItem(key,JSON.stringify(p));keys.push(key)
+     }
+     openDesk('list')
+    }catch{
+     for(const key of keys)localStorage.removeItem(key)
+     status.textContent='恢复未完成，已撤回本次写入。请检查浏览器存储空间。'
+    }
+   }
+  }catch{status.textContent='无法读取。请选择有效、非空的数境《九上期末复习》JSON 备份（32 MB 以内）。现有档案未修改。'}
+ }
+}
+
+</script>
+<script>// Offline teacher workspace. Each student has a separate atomic local snapshot.
+const desk=el('desk'),prefix='shujing.final9.v1.'
+let student=null,opened=Date.now(),visited=new Set(),observation='',saveTimer
+const safe=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const stamp=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})
+function problemSaving(){
+ el('warning').hidden=false
+ el('warning').textContent='无法保存到本机。请检查浏览器是否允许本地存储以及剩余空间。请勿关闭当前页。'
+}
+function records(){
+ try{return Object.keys(localStorage).filter(key=>key.startsWith(prefix)).map(key=>JSON.parse(localStorage.getItem(key))).sort((a,b)=>b.updated-a.updated)}
+ catch{problemSaving();return []}
+}
+function snapshot(){
+ return {k,quiz,hnOnly,scope,level,current,answers,history,active,states,notes,opened,observation,visited:[...visited],
+ marks:[...markPages].map(([id,lines])=>[id,lines.filter(l=>l.mode!=='high')])}
+}
+function saveStudent(){
+ clearTimeout(saveTimer)
+ if(!student)return true
+ try{
+    const stored=localStorage.getItem(prefix+student.id)
+  if(stored&&JSON.parse(stored).updated!==student.updated){
+   el('warning').hidden=false
+   el('warning').textContent='该档案已在其他页面更新，为避免覆盖已暂停保存。请先在教师工作台导出当前课堂，再重新加载。'
+   return false
+  }
+  const previous=student.updated
+  student.session=snapshot();student.updated=Math.max(Date.now(),(previous||0)+1)
+  try{localStorage.setItem(prefix+student.id,JSON.stringify(student))}catch(error){student.updated=previous;throw error}
+  el('warning').hidden=true;return true
+ }catch{problemSaving();return false}
+}
+function queueSave(){
+ if(!student)return
+ clearTimeout(saveTimer);saveTimer=setTimeout(saveStudent,180)
+}
+function switchTo(person,s=person?.session||{}){
+ clearTimeout(saveTimer);stop();detachMarks();scratch.clear();sessionViews.clear();student=person
+ hnOnly=!!s.hnOnly;k=s.k??0;quiz=s.quiz??true;scope=s.scope??-1;level=s.level??-1;current=s.current??-1
+ history=s.history||[];answers=s.answers||{};active=s.active||0
+ opened=s.opened||Date.now();visited=new Set(s.visited||[]);observation=s.observation||''
+ for(const prop of Object.keys(notes))delete notes[prop]
+ Object.assign(notes,s.notes||{});markPages.clear()
+ for(const [id,lines] of s.marks||[])markPages.set(id,lines)
+ labs.forEach((l,i)=>states[i]=s.states?.[i]||{v:l[3][3],a:50,open:[]})
+ $('aside').hidden=true;el('board').classList.remove('on')
+ chooseMark('move');desk.close()
+ el('teacher').textContent=person?'档案 · '+person.name:'教师首页'
+ recommendation='';if(quiz&&current<0)pick();else render()
+}
+function seenBefore(id){return student?.past.some(t=>t.history.includes(id))}
+const weak=t=>[...new Set([...t.history].reverse().filter(i=>!t.answers[i].good).map(i=>bank[i][0]))]
+function focusScore(lab){
+ if(student?.target===lab&&!history.some(i=>bank[i][0]===lab&&answers[i].good))return -4
+ const prev=student?.past[0]
+ if(!prev||history.some(i=>bank[i][0]===lab&&answers[i].good))return 0
+ return weak(prev).includes(lab)?-2:0
+}
+function openDesk(view='list'){
+ stop();saveStudent()
+ if(!desk.open)desk.showModal()
+ const tabs=[['list','教师首页'],['pool','智能题库'],['map','课程与学情'],['plan','个性备课'],['edit','个人档案'],['report','课堂报告'],['past','历史课堂']]
+ desk.innerHTML=`<div class="row bar"><b>数境　/　${student?safe(student.name):'教师工作台'}</b><button id="closeDesk" class="soft">返回课堂</button></div>
+ <div class="row tabs">${tabs.filter(([v])=>student||v==='list'||v==='pool').map(([v,n])=>'<button id="tab'+v+'" class="'+(view===v?'on':'')+'" onclick="openDesk(\''+v+'\')">'+n+'</button>').join('')}</div><div id="inside"></div>`
+ desk.classList.toggle('wide',['list','map','plan'].includes(view));bind('closeDesk',()=>desk.close());desk.scrollTop=0
+ if(view==='list'){
+  const people=records().map(p=>({id:p.id,name:p.name,grade:p.grade,updated:p.updated,count:p.past.length,k:p.session.k,need:weak(p.session.history.length?p.session:p.past[0]||p.session)[0]}))
+  html('#inside',`${homeStats(people)}<div class="row bar"><h2>我的学生</h2><button id="addStudent" class="primary">＋ 新建档案</button></div>
+  <small>当前课程为初三《九上期末复习》。建议只填昵称。数据仅在本机此浏览器保存，教师入口未加锁。移动文件或清理浏览器数据前，请先导出备份。</small><div class="row"><button id="exportRecords" class="soft">导出全部档案（JSON）</button><button id="restore" class="soft" onclick="restoreView()">从备份恢复</button></div>
+  ${people.length?'':'<div class="entry">当前为试讲模式，试讲记录不保存。新建档案后，从独立的课堂开始。</div>'}
+  ${people.map((p,i)=>`<div class="entry"><div class="row bar"><b>${safe(p.name)}　<small>${p.grade===0?'初三 · 湘教版':'高二 · 人教A版'}</small></b><button class="primary" data-person="${i}">${student?.id===p.id?'回到课堂':'继续上课'}</button></div><small>九上期末复习 · ${labs[p.k][1]}　/　已结课 ${p.count} 次　/　${stamp(p.updated)}</small><div class="row"><span class="tag">${p.need==null?"暂无待回顾题目":"建议回顾 · "+labs[p.need][1]}</span><button class="soft" data-view="${i}">查看学情</button></div></div>`).join('')}
+  ${student?'<button id="guest" class="soft">切回试讲</button>':''}`)
+    bind('exportRecords',()=>{
+   const all=records()
+   const content={version:1,course:'初三数学·九上期末复习',exported:new Date().toISOString(),students:all}
+   if(student)content.current={...student,session:snapshot()}
+   const url=URL.createObjectURL(new Blob([JSON.stringify(content)],{type:'application/json'}))
+   const link=document.createElement('a')
+   link.href=url;link.download='数境-本机档案-'+Date.now()+'.json';link.click()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+  })
+  bind('addStudent',()=>openDesk('new'))
+  desk.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{
+   if(!saveStudent())return
+   const p=JSON.parse(localStorage.getItem(prefix+people[+b.dataset.person].id))
+   if(p.id===student?.id)desk.close();else switchTo(p)
+  })
+  desk.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+   if(!saveStudent())return
+   const id=people[+b.dataset.view].id
+   if(student?.id!==id)switchTo(JSON.parse(localStorage.getItem(prefix+id)))
+   openDesk('map')
+  })
+  if(el('guest'))bind('guest',()=>{if(saveStudent())switchTo(null)})
+ }else if(view==='new'||view==='edit')profileForm(view==='new')
+ else if(view==='report')report()
+ 
+ else if(view==='pool')poolView()
+ else if(view==='map')courseView()
+ else if(view==='plan')planView()
+ else archiveList()
+}
+function profileForm(fresh){
+ const p=fresh?{}:student
+ const field=(key,title,placeholder='')=>'<label>'+title+'<input maxlength="80" id="profile'+key+'" placeholder="'+placeholder+'" value="'+safe(p[key])+'"></label>'
+ html('#inside',`<h2>${fresh?'建立学生档案':'编辑档案'}</h2><form id="profile">
+ <div class="pair">${field('name','学生昵称','必填')}<label>年级与教材<select id="grade"><option>初三 · 湘教版</option><option ${p.grade===1?'selected':''}>高二 · 人教A版</option></select></label></div>
+ <div class="pair">${field('score','当前成绩','如 85 / 120')}${field('goal','学习目标','如 105 分')}</div>
+ ${field('progress','学校进度')}${field('weakness','薄弱知识与能力')}
+ <label>学习特点与教学偏好<textarea id="preferences" maxlength="1200">${safe(p.preferences)}</textarea></label>
+ <p><small>年级仅记录在档案中，当前示范课程为初三《九上期末复习》。${fresh?'新建档案不会带入当前页面的笔迹与答题记录。':''}</small></p>
+ <button class="primary" id="storeProfile">${fresh?'保存并进入课堂':'保存修改'}</button></form>`)
+ el('profilename').required=true
+ el('profile').onsubmit=e=>{
+  e.preventDefault()
+  const fields={grade:el('grade').selectedIndex,preferences:el('preferences').value}
+  for(const f of ['name','score','goal','progress','weakness'])fields[f]=el('profile'+f).value.trim()
+  if(!fields.name)return el('profilename').focus()
+  if(fresh){
+   if(!saveStudent())return
+   switchTo({...fields,id:crypto.randomUUID(),past:[]})
+  }else{Object.assign(student,fields);el('teacher').textContent='档案 · '+fields.name;desk.close()}
+  saveStudent()
+ }
+}
+function stats(t){
+ const rows=t.history.map(i=>t.answers[i])
+ const correct=rows.filter(a=>a.good).length
+ return `<div class="row">${[['独立首答正确',correct+' / '+rows.length],['借助提示或回顾',rows.filter(a=>a.help).length],['跳过',Object.values(t.answers).filter(a=>a.skip).length]].map(([name,count])=>'<div class="datum"><b>'+count+'</b>'+name+'</div>').join('')}</div>
+ <p>${levels.map((name,l)=>{const group=t.history.filter(i=>bank[i][1]===l);return name+'　'+(group.length?group.filter(i=>t.answers[i].good).length+' / '+group.length:'待评估')}).join('　 ·　')}</p>
+ <small>按独立首答统计，跳过不计入分母。样本仅反映本节课堂表现。</small>
+ <h2>本节浏览</h2>${t.visited.map(i=>labs[i][1]).join('、')||'暂无'}
+ <h2>下次备课建议</h2>
+ ${weak(t).length?'<p>先用下列实验回顾，再换一道未做过的题独立检测。点击可回到讲解。</p><div class="targets">'+weak(t).map(i=>'<button class="soft" onclick="desk.close();jump('+i+')">'+labs[i][1]+' ↗</button>').join('')+'</div>':rows.length?'本节已答题目均独立答对，下次可安排新情境检测。':'尚无答题记录，暂不判断掌握程度。'}
+ ${causeSummary(t)}<h2>答题依据</h2>${t.history.map(i=>{
+ const a=t.answers[i],q=displayBank[i]
+ return '<details><summary>'+levels[q[1]]+' · '+(a.good?'独立正确':a.choice===q[4]?'辅助后正确':'答错')+'　'+q[2]+'</summary><p>学生选择　'+q[3][a.choice]+'<br>正确答案　'+q[3][q[4]]+'</p>'+(a.cause==null?'':'<b>'+causes[a.cause]+' · '+advice[a.cause]+'</b><br>')+q[6]+'</details>'
+ }).join('')||'暂无记录'}`
+}
+function report(){
+ const s=snapshot(),last=student.past[0]
+ html('#inside',`<div class="row bar"><h2>本次课堂 · 九上期末复习</h2><button id="finishClass" class="primary">结课并归档</button></div>
+ <small>${stamp(opened)} 开始　${last?'上节独立正确 '+last.history.filter(i=>last.answers[i].good).length+' / '+last.history.length:''}</small>
+ <label>课堂观察与下次重点<textarea id="observation" maxlength="1500" placeholder="例如：会套公式，但还不能解释为什么要作垂线。">${safe(observation)}</textarea></label>${stats(s)}`)
+ el('observation').oninput=e=>{observation=e.target.value;queueSave()}
+ bind('finishClass',()=>{
+  if(!confirm('将本课记录和板书归档？下节从当前知识点继续，自动排除已答题目。'))return
+  const old=structuredClone(snapshot())
+  student.past.unshift({...old,ended:Date.now()})
+  switchTo(student,{k})
+  if(!saveStudent()){
+   student.past.shift();switchTo(student,old);return
+  }
+  openDesk('past')
+ })
+}
+function archiveList(){
+ html('#inside','<h2>历史课堂</h2>'+(student.past.map((t,j)=>`<details><summary>${stamp(t.ended)}　九上期末复习 · ${t.history.length} 题</summary><div class="entry"><p>${safe(t.observation)||'无课堂笔记'}</p>${stats(t)}
+ <button class="soft" data-restore="${j}">将本次板书和批注复制到当前课堂</button></div></details>`).join('')||'<p>在课堂报告中选择「结课并归档」，可保留每节课的独立记录。</p>'))
+ desk.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{
+  if(!confirm('将替换当前课堂的板书、批注和实验参数，保留答题数据。继续吗？'))return
+  const t=student.past[+b.dataset.restore]
+  switchTo(student,structuredClone({...snapshot(),states:t.states,notes:t.notes,marks:t.marks,k:t.k,quiz:false}));saveStudent()
+ })
+}
+function trackLesson(){
+ if(!student)return
+ if(!quiz)visited.add(k)
+ queueSave()
+}
+bind('teacher',()=>openDesk(student?'report':'list'))
+for(const event of ['pointerup','click','change','toggle'])document.addEventListener(event,queueSave,true)
+window.addEventListener('pagehide',saveStudent)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveStudent()})
+
+
+desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
+
+start(-1)
+</script>
+<!--publicStudio--><style>
+#od{position:fixed;inset:0;margin:auto;width:min(1440px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:20px;background:#f3f7f6;color:#183936;font:15px/1.5 "Microsoft YaHei",sans-serif;box-shadow:0 22px 80px #09292545;color-scheme:light;overflow:hidden}
+#od::backdrop{background:#06252299;backdrop-filter:blur(4px)}
+#od[open]{display:flex;flex-direction:column}
+#od *{box-sizing:border-box;min-width:0}
+#od .rowOD{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#od .barOD{padding:14px 22px;background:white;border-bottom:1px solid #dae6e2;flex:none}
+#od .brandOD{font-size:20px;color:#006d60}
+#od #odClose{margin-left:auto}
+#od .deskOD{display:grid;grid-template-columns:clamp(330px,31%,420px) minmax(0,1fr);gap:16px;padding:16px;overflow:auto;flex:1;align-items:start}
+#od .panelOD{border:1px solid #d9e5e1;background:white;padding:18px;border-radius:16px}
+#od .panelOD>*+*{margin-top:12px}
+#od :is(button,a,select,textarea){position:static;display:inline-block;max-width:100%;height:auto;min-height:40px;white-space:normal;padding:9px 13px;border:1px solid #c8dad6;border-radius:10px;background:white;color:#164942;font:inherit;line-height:1.4;text-decoration:none;box-shadow:none}
+#od :is(button,a){cursor:pointer;font-weight:600}
+#od :is(button,a):hover{background:#edf8f5}
+#od :is(select,textarea,#odGo){display:block;width:100%}
+#od textarea{resize:vertical;min-height:108px;line-height:1.65}
+#od select{appearance:auto;white-space:nowrap;text-overflow:ellipsis}
+#od #odPass{appearance:auto;min-height:44px;font:inherit;color:#103a38;background:white}#od input{appearance:auto;width:18px;height:18px;accent-color:#007968;margin:0}
+#od #odGo,#od #odShow{background:#007968;color:white;border-color:#007968}
+#od :disabled{opacity:.5;cursor:default}
+#od small{display:block;font-size:13px;color:#526e68;line-height:1.65}
+#od label{font-weight:600}
+#od .noteOD{background:#edf8f5;padding:13px;border-radius:12px;color:#135a50}
+#od .noteOD button{padding:4px 0;min-height:32px;border:0;background:none;color:#007568;font-size:14px}
+#od #odMsg{color:#006b5e;font-weight:bold}
+#od .viewOD{display:flex;flex-direction:column;position:sticky;top:0;min-height:390px;height:calc(94dvh - 111px)}
+#od .viewOD .rowOD b{margin-right:auto;font-size:18px}
+#od iframe,#od .emptyOD{display:block;height:100%;border:1px solid #dceae5;border-radius:12px;width:100%;flex:1 1 0px;min-height:0}
+#od .emptyOD{overflow:auto;background:radial-gradient(#d5e6e2 1px,transparent 1px) 0 0/19px 19px,#f5faf9;display:flex;padding:20px}
+#od .guideOD{margin:auto;max-width:490px;padding:24px;border-radius:16px;background:white;box-shadow:0 8px 30px #1442340d}
+#od .guideOD b{font-size:20px;color:#09665a}
+#od .guideOD div{margin-top:14px}
+#od .guideOD strong{display:block;color:#006e60}
+#od [hidden],#od.present :is(.barOD,.formOD,.viewOD .rowOD>*:not(#odShow),.viewOD small,.viewOD .rowOD:last-of-type,.viewOD label){display:none}
+#od.present .deskOD,#od.present .viewOD{display:flex;width:100%;height:100%;padding:0;border:none;min-height:0}
+#od.present .viewOD .rowOD:first-child{display:flex;position:absolute;bottom:12px;right:12px}
+#od.present iframe{margin:0}
+#od.present{width:100vw;height:100dvh;border-radius:0}
+@media(max-width:900px),(max-height:620px){
+#od .deskOD{display:block;padding:10px}
+#od .viewOD{position:relative;height:auto;min-height:0;margin-top:12px}
+#od iframe,#od .emptyOD{flex:none;height:54dvh}
+#od.present iframe{height:100%}
+#od.present .viewOD{margin:0}
+#od .barOD{padding:9px 12px}
+#od #odTitle{order:3;width:100%;font-size:13px}
+#od .panelOD{padding:13px}
+#od .guideOD{padding:14px}
+#od .emptyOD{padding:8px}
+}
+</style>
+<dialog id="od" aria-label="AI 创作中心">
+<div class="rowOD barOD"><b class="brandOD">✦ AI 创作中心</b><span id="odTitle"></span><button id="odClose">返回课堂</button></div>
+<div class="deskOD">
+<div class="panelOD formOD">
+<small id="odHealth" role="status"></small><label for="odPass">教师口令</label><input type="password" id="odPass" autocomplete="off" placeholder="输入教师口令，不是 API Key" style="width:100%;height:42px;border:1px solid #aaccc6;border-radius:10px;padding:8px;font-size:16px"><label for="odSpeed">生成模式</label>
+<select id="odSpeed"><option value="fast">极速 · AI 微型实验</option><option value="standard">标准 · AI 互动动画</option><option value="fine">精细 · AI 完整课件</option><option value="offline">素材库 · 本节实验（免口令）</option></select>
+<small id="odSpeedNote"></small>
+<label for="odMode">01　想做什么？</label>
+<select id="odMode"><option>实时课堂演示</option><option>整节备课</option><option>视觉与动画设计</option><option>针对易错点讲解</option></select>
+<div class="noteOD"><div id="odHelp"></div><button id="odExample">填入示例 ↓</button></div>
+<label style="display:block" for="odText">02　描述教学需求</label>
+<textarea rows="4" id="odText" maxlength="1600"></textarea>
+<label class="rowOD"><input id="odEdit" type="checkbox">基于当前预览继续修改</label>
+<button id="odGo">生成预览</button>
+<progress id="odProgress" hidden style="width:100%;accent-color:#007968"></progress><button hidden id="odCancel">取消生成</button><small id="odMsg" role="status"></small>
+<small id="odPrivacy">课题、需求和勾选的旧稿会发送给 OpenDesign，可能消耗额度。请勿填写学生身份信息。</small>
+<div class="rowOD"><b>切换课程</b><a href="../">圆</a><a href="../final9/">九上期末</a><a href="../sequence/">等比数列</a><a href="../derivative/">导数</a></div>
+</div>
+<div class="panelOD viewOD">
+<div class="rowOD"><b>课件预览</b><button id="odSave">保存新版本</button><button id="odShow">课堂展示</button></div>
+<div class="emptyOD" id="odEmpty"><div class="guideOD"><b>从一个课堂问题开始</b>
+<div><strong>① 选功能，写需求</strong>可以直接填入示例，再补充想让学生观察的变化。</div>
+<div><strong>② 生成后在这里试一试</strong>拖动图形、点击按钮，核对公式和答案。想改细节时勾选“基于当前预览继续修改”。</div>
+<div><strong>③ 展示或保存</strong>“课堂展示”会隐藏编辑区。“保存新版本”会保留旧稿，方便下次接着用。</div></div></div>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="隔离课件预览"></iframe>
+<label for="odList">本节素材库</label>
+<div class="rowOD"><select style="flex:1 1 160px" id="odList" aria-label="本节素材库"></select><button id="odUse">设为默认版本</button></div>
+<small>选择版本即可预览。设为默认后，下次进入本节自动打开 ★ 版本。仅保存在当前浏览器。</small>
+</div></div></dialog>
+<script>
+;(()=>{
+const get=id=>document.getElementById('od'+id),d=get('');let frame=d.querySelector('iframe')
+const btn=document.createElement('button')
+btn.textContent='✦ AI 创作'
+document.getElementById('menu').after(btn)
+let draft='',key='',lib,topic
+const msg=s=>get('Msg').textContent=s
+
+const modes=[
+ ['用一个可操作的图形展示变化，适合课堂上先猜想、再验证。','用滑块改变一个关键量，实时标出数值。先让学生猜结果，点击再揭晓。'],
+ ['生成一节课的引入、知识点、例题和分层练习，适合课前备课。','从生活情境引入，配一个动画和一道分步例题，再给出基础、进阶、挑战各一道原创题和解析。'],
+ ['把抽象过程拆成动画，用颜色区分对应的公式与图形。','把推导拆成三帧，支持上一步、下一步和重播。用橙色标出变化量。'],
+ ['针对你描述的错误，给出反例和纠错练习。不会自动读取学生档案。','展示一个容易混淆的错误解法，让学生找出第一处错误。逐步提示，再用一道不同的题验证。']
+]
+function guide(){
+ const [help,example]=modes[get('Mode').selectedIndex]
+ get('Help').textContent=help
+ get('Text').placeholder=example
+ get('Example').onclick=()=>{const t=get('Text');if(speed.value==='offline'){t.value=labs[k][2];return}t.value=(t.value?t.value+'\n':'')+example;t.focus()}
+}
+guide();get('Mode').onchange=guide
+function preview(s){
+ frame.style.position=s?'static':'absolute';frame.style.opacity=s?'1':'0';frame.style.pointerEvents=s?'auto':'none';frame.style.width=s?'100%':'1px';frame.style.height=s?'':'1px';frame.tabIndex=s?0:-1;get('Empty').hidden=!!s
+ for(const id of ['Save','Show','Edit'])get(id).disabled=!s
+ draft=s;syncSpeed();if(s.startsWith('OD1:'))s=template(JSON.parse(s.slice(4)));get('Edit').checked=false
+ const old=frame;frame=old.cloneNode(false);frame.removeAttribute('srcdoc');old.replaceWith(frame)
+ frame.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">'+(s||'<h2 style="margin:8%;color:#097665">输入教学目标，生成第一份互动课件。</h2>')
+}
+function refresh(id){
+ get('List').replaceChildren(...lib.items.map((x,i)=>new Option((lib.active===i?'★ ':'')+'V'+(i+1)+' · '+x.name,i)))
+ get('Use').disabled=get('List').disabled=!lib.items.length
+ if(!lib.items.length)get('List').add(new Option('还没有保存的课件','-1'))
+ get('List').value=id
+}
+btn.onclick=()=>{
+ speed.value='fast';get('Health').textContent='正在检查云端连接…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/health',{signal:AbortSignal.timeout?.(12000)}).then(r=>r.text()).then(t=>get('Health').textContent=t==='ready'?'已连接教师服务，生成时验证口令。':'模型待配置，素材库仍可使用。').catch(()=>get('Health').textContent='云端连接失败，可切换至素材库。');topic=document.title+' · '+labs[k][1]
+ get('Title').textContent=topic
+ key='od-v1:'+location.pathname+':'+k
+ lib=JSON.parse(localStorage.getItem(key)||'{"items":[],"active":-1}')
+ const id=lib.active<0?lib.items.length-1:lib.active
+ d.showModal();refresh(id);preview(lib.items[id]?.html||'');msg('');get('Text').value='';d.querySelector('.deskOD').scrollTop=0
+}
+get('Close').onclick=()=>d.close()
+d.onclose=()=>{get('Pass').value='';d.classList.remove('present');get('Show').textContent='课堂展示';frame.srcdoc='';controller?.abort()}
+get('Show').onclick=()=>{if(draft)get('Show').textContent=d.classList.toggle('present')?'退出展示':'课堂展示'}
+get('List').onchange=e=>preview(lib.items[e.target.value].html)
+function persist(next,id){
+ try{localStorage.setItem(key,JSON.stringify(next));lib=next;refresh(id);msg('已保存到本节素材库')}
+ catch{msg('本机空间不足，未保存')}
+}
+get('Save').onclick=()=>{
+ if(!draft)return msg('请先生成课件')
+ const items=lib.items.concat({name:get('Text').value.slice(0,22)||get('Mode').value,html:draft})
+ persist({...lib,items},items.length-1)
+}
+get('Use').onclick=()=>{
+ const id=get('List').selectedIndex
+ if(id<0)return msg('请先保存版本')
+ preview(lib.items[id].html);persist({...lib,active:id},id)
+}
+const speed=get('Speed'),live=true
+function syncSpeed(){
+ const fast=speed.value==='offline'
+ get('SpeedNote').textContent=fast?'直接使用本节实验和例题。输入的文字作为课堂提问显示，不调用 AI。':speed.value==='standard'?'AI 根据你的要求设计交互动画、观察提示和例题。':speed.value==='fast'?'AI 生成简短的交互实验，适合课堂即时提问。':'AI 按要求编写完整互动网页，可设计全新动画，用时更长。'
+ get('Go').textContent=fast?'立即生成本节演示':'生成预览'
+ get('Edit').disabled=fast||!draft
+ if(fast)get('Edit').checked=false
+ get('Privacy').hidden=fast;get('Pass').disabled=fast
+ get('Text').placeholder=fast?'可留空，或写一句给学生的提问':modes[get('Mode').selectedIndex][1]
+}
+speed.onchange=syncSpeed
+get('Mode').addEventListener('change',syncSpeed)
+const escapeOD=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function template(data){
+ const {index:i,question,fact,explain,problem,hint,solution,trap,kind}=data
+ const [name,min,max,val,step=1]=labs[i][3]
+ const n=Math.min(16,Math.round((max-min)/step))
+ const vs=[...new Set([min,max,val,...Array.from({length:n+1},(_,j)=>Number((min+Math.round(j*(max-min)/step/n)*step).toFixed(6)))])].sort((a,b)=>a-b)
+ const frames=vs.map((v,j)=>{
+ const [g,m]=figure(i,v,540,305,'demo'+j,1,50)
+ return '<div '+(v===val?'':'hidden')+'><svg viewBox="0 0 540 305">'+g+'</svg><center>'+m+'</center></div>'
+ }).join('')
+ const fold=(name,text)=>'<details><summary>'+name+'</summary>'+escapeOD(text)+'</details>'
+ const items=[fold('揭晓规律',fact+' · '+explain),fold('例题',problem)+fold('提示',hint)+fold('解答',solution),fold('易错点',trap)]
+ if(kind===3)items.unshift(items.pop())
+ return '<!doctype html><style>body{--ink:#143c38;--mut:#476960;--card:white;--green:#007768;--blue:#2161bd;--orange:#c45508;--pale:#def6ee;--ice:#e6f2ff;--peach:#fff1e2;--axis:#91aaa5;--border:#d7e6e3;--solidText:white;color:var(--ink);font:18px/1.6 sans-serif;margin:16px auto;width:94%;max-width:900px}svg{display:block;width:100%;max-height:49vh}button,details{background:#edf7f4;color:#075b50;padding:10px;border:none;border-radius:10px;margin:6px 0;font:inherit}summary,button{cursor:pointer}input{width:55%;accent-color:#007768}center{font-size:16px}</style><b>'+escapeOD(labs[i][1])+'</b><div>'+escapeOD(question)+'</div><div id="frames">'+frames+'</div><button id="play">播放</button> <input aria-label="实验参数" type="range" min="0" max="'+(vs.length-1)+'" value="'+vs.indexOf(val)+'"> <button id="reset">重置</button>'+items.join('')+'<script>const r=document.querySelector("input"),b=document.querySelector("#play");let timer;function draw(){Array.from(document.querySelector("#frames").children).forEach((x,j)=>x.hidden=j!=r.value)}function stopPlay(){clearInterval(timer);timer=null;b.textContent="播放"}r.oninput=()=>{stopPlay();draw()};b.onclick=()=>{if(timer)return stopPlay();r.value=0;draw();b.textContent="暂停";timer=setInterval(()=>{r.stepUp();draw();if(r.value===r.max)stopPlay()},500)};document.querySelector("#reset").onclick=()=>{stopPlay();r.value=r.defaultValue;draw()}<\/script>'
+}
+let controller
+get('Cancel').onclick=()=>controller?.abort()
+get('Go').onclick=async()=>{
+ const prompt=get('Text').value.trim(),tier=speed.value,fast=tier==='offline'
+ if(!fast&&!/^[!-~]+$/.test(get('Pass').value.trim()))return msg('请填写英文、数字或符号组成的教师口令，勿含空格');if(!fast&&!get('Pass').value)return msg('请填写教师口令，或选择免口令素材库')
+ if(!fast&&!prompt)return msg('请写下教学需求')
+ if(!fast&&!live)return msg('请关闭旧服务，重新运行启动AI.cmd 后刷新，以启用流式进度和取消。')
+ const [,,question,,fact,explain,problem,hint,solution,trap]=labs[k]
+ const data={index:k,kind:get('Mode').selectedIndex,question:prompt||question,fact,explain,problem,hint,solution,trap}
+ const ctl=controller=new AbortController(),start=performance.now()
+ let stage='发送请求'
+ let phase=fast?'组装本节实验':'发送请求',chars=0
+ const time=()=>((performance.now()-start)/1000).toFixed(1)+' 秒'
+ const tick=()=>msg(phase+' · '+time()+(chars?' · 已接收 '+chars+' 字符':''))
+ const timer=setInterval(tick,300)
+ const lock=flag=>{for(const id of ['Go','Mode','Speed','Text','Edit','Example','Save','Use','List','Show'])get(id).disabled=flag;get('Cancel').hidden=get('Progress').hidden=!flag}
+ lock(true);tick()
+ try{
+ let result
+ if(!fast){
+ const body=JSON.stringify({topic,mode:get('Mode').value,prompt,previous:get('Edit').checked?draft:'',speed:tier})
+ const r=await fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{Authorization:'Bearer '+get('Pass').value.trim(),'Content-Type':'application/json',Accept:'application/x-ndjson'},body,signal:ctl.signal})
+ if(!r.ok){const reason=await r.text();return msg(r.status===503?'云端模型尚未配置。可选择素材库继续上课。':reason.slice(0,120))}
+ stage='接收回复'
+ async function* chunks(){
+ if(!r.body?.getReader||typeof TextDecoder==='undefined'){yield await r.text();return}
+ const reader=r.body.getReader(),decoder=new TextDecoder()
+ try{
+ while(true){
+ const {value,done}=await reader.read()
+ if(done){yield decoder.decode();break}
+ yield decoder.decode(value,{stream:true})
+ }
+ }finally{reader.releaseLock()}
+ }
+ let buf=''
+ outer:for await(const part of chunks()){
+ const lines=(buf+part).split('\n');buf=lines.pop()
+ for(const line of lines){
+ if(!line.trim())continue
+ const e=JSON.parse(line)
+ if(e.error)return msg(e.error)
+ if(e.phase)phase=e.phase
+ if(e.chars)chars=e.chars
+ if(e.result){result=e.result;break outer}
+ tick()
+ }
+ }
+ if(!result&&buf.trim()){
+ const e=JSON.parse(buf)
+ if(e.error)return msg(e.error)
+ result=e.result
+ }
+ if(!result)return msg('回复提前结束 · '+phase+' · 已接收 '+chars+' 字符')
+ stage='解析课件'
+ }
+ if(ctl.signal.aborted)return msg('已取消')
+ stage='打开预览'
+ preview(!fast?result:'OD1:'+JSON.stringify(data))
+ if(matchMedia('(max-width:900px),(max-height:620px)').matches)d.querySelector('.viewOD').scrollIntoView({block:'start'})
+ msg('预览完成 · '+time()+'，请核对后保存')
+ }catch(err){
+ if(ctl.signal.aborted)return msg('已取消 · '+time())
+ const issue=err.name==='SyntaxError'?'回复格式不完整':stage==='发送请求'?'未收到服务器响应':stage==='接收回复'?'回复传输中断':'课件显示失败'
+ if(stage==='发送请求'||stage==='接收回复'){get('Health').textContent='正在检测传输…';fetch('https://shujing-teacher.shujing-math-34s.workers.dev/create',{method:'POST',headers:{'Content-Type':'application/json','X-Classroom-Test':'stream'},body:'{}',signal:AbortSignal.timeout?.(10000)}).then(r=>r.text()).then(s=>get('Health').textContent=s.includes('传输正常')?'当前传输正常，未自动重发生成请求。':'测试请求未通过，请稍后再试。').catch(()=>get('Health').textContent='传输测试失败，请切换网络。')}msg(issue+' · '+phase+' · '+time()+' · '+chars+' 字符 · '+err.name)
+ }
+ finally{
+ clearInterval(timer);controller=null;lock(false);syncSpeed()
+ get('Save').disabled=get('Show').disabled=!draft
+ get('Use').disabled=get('List').disabled=!lib.items.length
+ }
+}
+})()
+</script></body></html>

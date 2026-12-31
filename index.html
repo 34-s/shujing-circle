@@ -635,7 +635,15 @@ body[data-course=circle] .grid .pinLabel{paint-order:stroke;stroke:var(--card);s
 }
 
 </style>
-</head><body>
+<style>.courseJump{font-size:15px;color:var(--green);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--pale);padding:6px 10px;border-radius:10px;font-weight:700;min-height:37px}
+.courseJump:hover,.courseJump:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+.identity button:not(#menu){font-size:14px;padding:5px 9px}
+@media(max-width:1320px){header #crumb{display:none}}
+@media(min-width:761px) and (max-width:1020px){body header{grid-template-columns:auto 1fr auto;padding:7px 10px}header nav{justify-self:center}header .identity strong>svg{display:none}header .identity strong{font-size:18px}header .identity #menu svg{display:none}header #menu,header .courseJump{font-size:14px;padding-inline:5px;margin:0}}
+@media(max-width:760px){body header{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:5px}header .identity{gap:5px}header .identity strong>svg{display:none}header #menu,header .courseJump,header .identity button:not(#menu){font-size:14px;min-height:34px;padding:4px 7px;margin:0}}
+@media(max-width:560px){body header{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}header .identity,header .utilities{justify-content:space-between;width:100%}header nav{grid-row:2}header .utilities{grid-row:3}body header .identity strong>svg{display:block}header .utilities button{min-height:33px}}
+@media(max-width:345px){body header .identity strong>svg{display:none}}
+</style></head><body>
 <header>
  <div class="identity">
   <strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
@@ -645,7 +653,7 @@ body[data-course=circle] .grid .pinLabel{paint-order:stroke;stroke:var(--card);s
    <circle cx="22" cy="22" r="4.2" stroke="#05786b" stroke-width="1.4" fill="#ffbd53"/>
   </svg>数境</strong>
   <span id="crumb">初三数学 <b>/</b> 圆</span>
-  <button id="menu" data-symbol="menu">目录</button>
+  <a class="courseJump" href="final9/">期末复习</a><button id="menu" data-symbol="menu">目录</button>
  </div>
  <nav aria-label="课堂"><button id="learn" data-symbol="book">知识学习</button><button id="practice" data-symbol="edit">课堂练习</button></nav>
  <div class="utilities">
@@ -2677,7 +2685,7 @@ desk.addEventListener('close',()=>{if(!desk.open)desk.replaceChildren()})
 <button id="odGo">生成预览</button>
 <progress id="odProgress" hidden style="width:100%;accent-color:#007968"></progress><button hidden id="odCancel">取消生成</button><small id="odMsg" role="status"></small>
 <small id="odPrivacy">课题、需求和勾选的旧稿会发送给 OpenDesign，可能消耗额度。请勿填写学生身份信息。</small>
-<div class="rowOD"><b>切换课程</b><a href="./">圆</a><a href="./sequence/">等比数列</a><a href="./derivative/">导数</a></div>
+<div class="rowOD"><b>切换课程</b><a href="./">圆</a><a href="./final9/">九上期末</a><a href="./sequence/">等比数列</a><a href="./derivative/">导数</a></div>
 </div>
 <div class="panelOD viewOD">
 <div class="rowOD"><b>课件预览</b><button id="odSave">保存新版本</button><button id="odShow">课堂展示</button></div>
